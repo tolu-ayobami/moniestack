@@ -1,0 +1,32 @@
+import React from "react";
+import { FieldError, UseFormRegister } from "react-hook-form";
+
+type Props = {
+  register: UseFormRegister<any>;
+  error?: FieldError;
+};
+
+export default function ConsentCheckbox({ register, error }: Props) {
+  return (
+    <>
+    <div className="mt-4 flex items-start items-center gap-3">
+      <input
+        type="checkbox"
+        id="consent"
+        {...register("consent")}
+        className="mt-1 h-6 w-6 accent-[#2A2D7C] border-gray-400 rounded"
+      />
+
+      <label className="text-sm text-[#2A2D7C] font-poppins leading-tight">
+        I consent to Moniestack <span className="font-bold">Terms & Conditions</span>
+      </label>
+      </div>
+
+      {error && (
+        <span className="text-red-500 text-sm">{error.message}</span>
+      )}
+    </>
+
+    
+  );
+}
