@@ -32,7 +32,7 @@ export default function Page() {
         <p className="font-poppins text-center">
           New user? <Link href="/signup" className="text-[#2A2D7C] italic font-semibold cursor-pointer hover:underline">Sign up</Link>
         </p>
-        <Image src="/images/logo2.svg" alt="logo" width={100} height={100} />
+        <Image src="/images/logo2.svg" alt="logo" width={100} height={100} className="h-auto w-auto" />
       </div>
 
       <Otppage isOpen={isOtpModalOpen} onClose={handleClose} email={otpEmail} type="login" />

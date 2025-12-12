@@ -23,25 +23,25 @@ export default function Page() {
 
                 <div className="mt-4 flex flex-col gap-10 md:flex-row md:items-center md:justify-center md:gap-12 lg:gap-20 ">
 
+
                     <motion.div
-                        className="flex flex-col md:w-auto"
-                        variants={fadeIn}
+                        className="flex flex-col md:w-auto h-auto"
+                        variants={fadeInRight}
                         initial="hidden"
                         animate="show"
                         data-testid="img-section"
                     >
                         <div>
-                            <Image src="/icons/noise2.png" alt="noise" width={100} height={100} />
+                            <Image src="/icons/noise2.png" alt="noise" width={100} height={100} className="h-auto" />
                         </div>
 
-
-                       <div className="flex mt-10 relative justify-center">
+                        <div className="flex relative justify-center">
                             <Image
                                 src="/icons/noise1.png"
                                 alt="noise"
                                 width={70}
                                 height={70}
-                                className="absolute right-[50px] top-[10px] z-40"
+                                className="absolute right-[50px] top-[40px] z-40 h-auto"
                             />
 
                             <Image
@@ -49,7 +49,7 @@ export default function Page() {
                                 alt="noise"
                                 width={200}
                                 height={200}
-                                className="z-50"
+                                className="z-50 h-auto"
                             />
 
                             <Image
@@ -57,7 +57,7 @@ export default function Page() {
                                 alt="noise"
                                 width={70}
                                 height={70}
-                                className="absolute left-[30px] top-[130px] z-40"
+                                className="absolute left-[30px] top-[180px] h-auto z-40"
                             />
                         </div>
                     </motion.div>

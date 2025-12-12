@@ -45,7 +45,7 @@ export const savingTypes = [
     bgColor: "#FFF9E5",
     borderColor: "#E0C76F",
     rateBg: "#F5E7A2",
-    link: "/dashboard/savings/monielock-details"
+    link: "/dashboard/savings/monie-lock"
   },
   {
     id: 3,
@@ -56,6 +56,6 @@ export const savingTypes = [
     bgColor: "#F1EEFF",
     borderColor: "#A490D9",
     rateBg: "#D7CEFF",
-    link: ""
+     link: "/dashboard/savings/monie-target"
   }
 ];

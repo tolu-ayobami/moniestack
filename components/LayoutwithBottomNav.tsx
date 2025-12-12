@@ -6,8 +6,8 @@ type Props = { children: ReactNode };
 
 export default function LayoutWithBottomNav({ children }: Props) {
   return (
-    <div className="relative min-h-screen">
-      <main className="pb-20">{children}</main> 
+    <div className="relative h-screen">
+      <main className="pb-12">{children}</main> 
       <BottomNav />
     </div>
   );

@@ -30,7 +30,7 @@ export default function Page() {
             data-testid="img-section"
           >
             <div>
-              <Image src="/icons/noise2.png" alt="noise" width={100} height={100} />
+              <Image src="/icons/noise2.png" alt="noise" width={100} height={100} className="h-auto"/>
             </div>
 
             <OnboardingImage src="/icons/onboarding1.png" />
