@@ -99,19 +99,26 @@ export default function SignupForm() {
                     error={errors.phone}
                 />
 
-                <div className="flex gap-3">
-                    <TextInput
-                        label="NIN"
-                        placeholder="747447657"
-                        error={errors.nin}
-                        register={register("nin")}
-                    />
-                    <TextInput
-                        label="Date of Birth"
-                        type="date"
-                        error={errors.dob}
-                        register={register("dob")}
-                    />
+                <div className="w-full flex justify-between gap-3">
+
+                    <div className="w-1/2 min-w-0">
+                        <TextInput
+                            label="NIN"
+                            placeholder="747447657"
+                            error={errors.nin}
+                            register={register("nin")}
+                        />
+                    </div>
+
+                    <div className="w-1/2 min-w-0">
+                        <TextInput
+                            label="Date of Birth"
+                            type="date"
+                            error={errors.dob}
+                            register={register("dob")}
+                        />
+                    </div>
+
                 </div>
 
                 <PasswordInput

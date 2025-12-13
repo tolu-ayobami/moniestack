@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 import SavingsCard from "@/components/savings/cards/Quicksavecard";
 import { transactions } from "@/utils/transaction";
-
+import LayoutWithBottomNav from "@/components/LayoutwithBottomNav";
 export default function MonieLockDetails() {
     const { id } = useParams();
 
@@ -13,6 +13,7 @@ export default function MonieLockDetails() {
     if (!saving) return <p className="p-4">Saving not found</p>;
 
     return (
+        <LayoutWithBottomNav>
         <SavingsDetailsPage
             title="Monie Target"
             subtitle="Instant savings"
@@ -31,5 +32,6 @@ export default function MonieLockDetails() {
                 autosave: "/dashboard/savings/auto-save",
             }}
         />
+        </LayoutWithBottomNav>
     );
 }

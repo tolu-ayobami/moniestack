@@ -5,7 +5,6 @@ import { useRouter, useSearchParams, } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import ClipLoader from "react-spinners/ClipLoader";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { SelectModal } from "@/components/loans/modals/Durationmodal";
 import { toast } from 'react-toastify'
@@ -128,7 +127,7 @@ const LoanPage: React.FC = () => {
                                             <Listbox.Option
                                                 key={item.label}
                                                 value={item}
-                                                className="cursor-pointer bg-[#DFF5FD] border border-b border-dashed px-3 py-2"
+                                                className="cursor-pointer bg-[#DFF5FD] border border-b border-dashed px-3 py-2 "
                                             >
                                                 {({ active, selected }) => (
                                                     <div

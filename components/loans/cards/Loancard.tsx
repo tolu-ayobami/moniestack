@@ -6,7 +6,7 @@ import { RepayModal } from "../modals/repaymentmodal";
 
 export default function Card() {
 
-    const [hasLoan, setHasLoan] = useState(true); 
+    const [hasLoan, setHasLoan] = useState(false); 
 
     const [showRepaymentModal, setShowRepaymentModal] = useState(false);
 

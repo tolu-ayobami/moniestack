@@ -49,12 +49,13 @@ const eligible = Number(searchParams.get("eligible"));
         console.log("Submitting", { ...data, loanAmount: loanAmountNum });
         toast.success("Successful");
         await new Promise((resolve) => setTimeout(resolve, 1500));
+        router.push("/dashboard/loans/loan-repayment");
     };
 
     return (
         <div className="max-w-md mx-auto px-4 pb-6 pt-6">
             <HeaderWithBack
-                title="Loan Amount<"
+                title="Loan Amount"
                 subtitle="Input the amount of your loan"
             />
             

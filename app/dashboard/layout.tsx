@@ -24,13 +24,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         "/dashboard/savings/monie-target",
     ];
 
-
-    const bottomNavOnlyRoutes = [
-        "/dashboard/savings/monielock-details",
-        "/dashboard/savings/quick-save",
-    ];
-
-    const showBottomNavOnly = bottomNavOnlyRoutes.includes(pathname);
     const showGeneralHeader = generalHeaderRoutes.includes(pathname);
     const showBackHeader = backHeaderRoutes.includes(pathname);
 
@@ -63,7 +56,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </main>
 
 
-                {(showGeneralHeader || showBackHeader || showBottomNavOnly) && (
+                {(showGeneralHeader || showBackHeader) && (
                     <div className="md:hidden">
                         <BottomNav />
                     </div>

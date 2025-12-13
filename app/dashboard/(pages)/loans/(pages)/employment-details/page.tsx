@@ -67,25 +67,22 @@ const Page = () => {
                     register={register("employerName")}
                 />
 
-                <div className="flex gap-2">
-                    <div className="flex flex-col w-full">
-                        <label className="text-sm">Start Date</label>
-                        <input type="date"
-                            id="start-date"
-                            {...register("startDate")} className="border px-3 py-3 rounded-lg outline-none" />
-                        {errors.startDate && (
-                            <span className="text-red-500 text-sm">{errors.startDate.message}</span>
-                        )}
+                <div className="w-full flex justify-between gap-3">
+                    <div className="w-1/2 min-w-0">
+                        <TextInput
+                            label="Start Date"
+                            type="date"
+                            error={errors.startDate}
+                            register={register("startDate")}
+                        />
                     </div>
-
-                    <div className="flex flex-col w-full">
-                        <label className="text-sm">End Date</label>
-                        <input type="date"
-                            id="end-date"
-                            {...register("endDate")} className="border px-3 py-3 rounded-lg outline-none" />
-                        {errors.endDate && (
-                            <span className="text-red-500 text-sm">{errors.endDate.message}</span>
-                        )}
+                    <div className="w-1/2 min-w-0 ">
+                        <TextInput
+                            label="End Date"
+                            type="date"
+                            error={errors.endDate}
+                            register={register("endDate")}
+                        />
                     </div>
                 </div>
 

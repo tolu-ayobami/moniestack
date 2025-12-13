@@ -27,11 +27,16 @@ export default function PasswordRequirements({ requirements }: Props) {
         return (
           <div
             key={item.key}
-            className={`text-sm px-3 py-2 rounded-3xl border-[2px] border-dashed ${
+            className={`text-sm px-3 py-2 rounded-3xl transition-all duration-200 ${
               met
-                ? "bg-[#2A2D7C] border-none text-white"
-                : "border-gray-300 text-gray-700"
+                ? "bg-[#2A2D7C] text-white"
+                : "text-gray-700 bg-transparent"
             }`}
+            style={
+              met
+                ? { border: "2px solid #2A2D7C" }
+                : { border: "2px dashed #d1d5db" }
+            }
           >
             {item.label}
           </div>

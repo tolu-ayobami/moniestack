@@ -45,7 +45,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
     if (!isOpen || !repayment) return null;
 
     return (
-        <div className="fixed inset-0 flex items-end justify-center z-50 px-1 backdrop-blur-sm">
+        <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 px-1 backdrop-blur-sm">
             <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
                 <h2 className="text-lg font-semibold text-center text-[#2A2D7C]">Payment Method</h2>
 
@@ -101,7 +101,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
                     )}
 
                     {selectedOption === "newCard" && (
-                        <Link href="/new-card" className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg">
+                        <Link href="dashboard/loans/new-card" className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg">
                             <Image src="/images/newcard.png" alt="new card" width={30} height={30} />
                             <p className="font-poppins font-semibold">Add New Card</p>
                         </Link>

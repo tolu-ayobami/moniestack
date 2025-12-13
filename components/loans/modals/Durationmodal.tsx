@@ -28,7 +28,7 @@ export const SelectModal: React.FC<ModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 bg-black/5 flex items-end justify-center z-50 backdrop-blur-sm px-1">
+    <div onClick={onClose} className="fixed inset-0 bg-black/5 flex items-end justify-center z-50 backdrop-blur-sm px-1">
       <div className="bg-white w-full max-w-md rounded-t-3xl p-6 animate-slide-up">
 
         <div className="mb-4 flex justify-center">
