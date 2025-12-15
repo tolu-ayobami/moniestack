@@ -34,7 +34,7 @@ export default function SavingsHome() {
             interestEarned={type.interestEarned}
             showAmount={!!showAmount[type.id]}
             toggleShow={toggleShow}
-            link={type.link}
+            link={`/dashboard/savings/${type.title}`}
           />
         ))}
       </div>

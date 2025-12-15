@@ -49,12 +49,14 @@ export default function LoanEligibilityPage() {
   };
 
   return (
-    <div className="px-4 pb-6 pt-6">
-      <HeaderWithBack
+    <div className="pt-4">
+       <HeaderWithBack
         title="Eligibility"
         subtitle="Confirm your loan eligibility"
       />
-
+  
+    <div className="px-4 pb-6 ">
+    
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-6">
         <div className="flex flex-col gap-1">
 
@@ -89,6 +91,7 @@ export default function LoanEligibilityPage() {
         </PrimaryButton>
 
       </form>
+    </div>
     </div>
   );
 }

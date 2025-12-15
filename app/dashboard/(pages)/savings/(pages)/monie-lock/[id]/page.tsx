@@ -1,20 +1,27 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { use } from "react";
 import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 import SavingsCard from "@/components/savings/cards/Quicksavecard";
 import { transactions } from "@/utils/transaction";
 import LayoutWithBottomNav from "@/components/LayoutwithBottomNav";
 
-export default function MonieLockDetails() {
+
+type PageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export default function MonieLockDetails({params}: PageProps) {
     const { id } = useParams();
 
     const saving = transactions.find((item) => item.id.toString() === id);
 
     if (!saving) return <p className="p-4">Saving not found</p>;
 
+    const type = saving.type || "monie-lock";
+
     return (
-        <LayoutWithBottomNav>
         <SavingsDetailsPage
             title="Monie Lock"
             subtitle="Instant savings"
@@ -28,11 +35,10 @@ export default function MonieLockDetails() {
             }
             transactions={transactions}
             routes={{
-                add: "/dashboard/savings/addmonie-lock",
-                withdraw: "/dashboard/savings/quick-save/withdraw",
-                autosave: "/dashboard/savings/auto-save",
+                add: `/dashboard/savings/monie-lock/${id}/add`,
+                withdraw: `/dashboard/savings/monie-lock/${id}/withdraw`,
+                autosave: `/dashboard/savings/monie-lock/${id}/auto-save`,
             }}
         />
-        </LayoutWithBottomNav>
     );
 }

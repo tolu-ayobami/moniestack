@@ -14,7 +14,7 @@ export default function MonieLockCreatePage() {
         subtitle="Make a target"
       />
       <SavingsForm
-        title="Monie Target"
+        savingsType="monie-target"
         apiEndpoint="/api/savings/monie-Target"
         
       />

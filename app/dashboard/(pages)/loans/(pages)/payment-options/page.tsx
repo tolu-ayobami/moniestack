@@ -60,12 +60,13 @@ export default function Page() {
     };
 
     return (
-        <div className="px-4 pb-6 pt-6">
-
+        <div className="pt-4">
             <HeaderWithBack
                 title="Payment Options"
                 subtitle="Select payment option"
             />
+        
+        <div className="px-4 pb-6">
 
             {repayment && (
                 <div className="mt-12 flex flex-col gap-4">
@@ -119,6 +120,7 @@ export default function Page() {
                 onSelect={(method) => handleConfirmPayment(method)}
             />
 
+        </div>
         </div>
     );
 }

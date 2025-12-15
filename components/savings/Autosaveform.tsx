@@ -11,35 +11,24 @@ import { SuccessModal } from "@/components/modals/successmodal";
 import RHFListbox from "@/components/RhflistBox";
 import Image from "next/image";
 
-const cardSchema = z.object({
+const schema = z.object({
   amount: z
-    .number({ message: "Amount must be a number" })
-    .min(5000, { message: "Minimum eligible amount is ₦5,000" })
-    .max(1000000, { message: "Maximum amount is ₦1,000,000" }),
+    .number()
+    .min(5000, "Minimum eligible amount is ₦5,000")
+    .max(1000000, "Maximum amount is ₦1,000,000"),
   duration: z.string().min(1, "Please select a duration"),
 });
 
-export type AutoSaveFormData = z.infer<typeof cardSchema>;
+type AutoSaveFormData = z.infer<typeof schema>;
 
-type AutoSaveFormProps = {
-  title: string;
-  subtitle: string;
-  successMessage?: string;
-  successRedirect?: string;
-  apiEndpoint?: string;
-  durations?: string[];
+type Props = {
+  savingsType: string;
+  savingsId?: string;
 };
 
-export default function AutoSaveForm({
-  title,
-  subtitle,
-  successMessage = "Your savings has been created successfully.",
-  successRedirect = "/dashboard",
-  apiEndpoint,
-  durations = ["1 Month", "3 Months", "6 Months", "12 Months"],
-}: AutoSaveFormProps) {
+export default function AutoSaveForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
-  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const {
     register,
@@ -47,52 +36,46 @@ export default function AutoSaveForm({
     control,
     formState: { errors, isSubmitting },
   } = useForm<AutoSaveFormData>({
-    resolver: zodResolver(cardSchema),
-    defaultValues: {
-      amount: undefined,
-      duration: "",
-    },
+    resolver: zodResolver(schema),
     mode: "onChange",
   });
 
   const onSubmit = async (data: AutoSaveFormData) => {
-    console.log("Auto save submitted:", data);
+    await fetch("/api/savings/auto-save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        savingsType,
+        savingsId, 
+      }),
+    });
 
-    if (apiEndpoint) {
-      await fetch(apiEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-    }
-
-    setIsSuccessOpen(true);
+    setOpen(true);
   };
 
   return (
     <div className="px-4 pb-6 pt-8">
-      <HeaderWithBack title={title} subtitle={subtitle} />
+      <HeaderWithBack
+        title="Auto Save"
+        subtitle="Set up automatic savings"
+      />
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
-        <div className="flex flex-col space-y-1">
-          <label className="text-sm text-gray-700 font-poppins">Amount to save</label>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
+
+        <div>
+          <label className="text-sm">Amount to save</label>
           <input
-            type="text"
             {...register("amount", {
-              setValueAs: (v) => {
-                if (v === "" || isNaN(Number(v))) return undefined;
-                return Number(v);
-              },
+              setValueAs: v => (v === "" ? undefined : Number(v)),
             })}
-            placeholder="00.00"
-            className="w-full rounded-lg border border-gray-150 px-3 py-3 text-sm outline-none"
+            className="w-full rounded-lg border px-3 py-3"
+            placeholder="₦0.00"
           />
-          {errors.amount && (
-            <span className="text-red-500 text-sm">{errors.amount.message}</span>
-          )}
+          {errors.amount && <p className="text-red-500">{errors.amount.message}</p>}
         </div>
-
-        <div className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-1 mb-12 px-3">
+        
+        <div className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-2 px-3">
           <div className="flex gap-3">
             <Image src="/icons/info 1.svg" alt="ticket" width={15} height={15} />
             <p className="text-sm text-[#2A2D7C]">
@@ -106,7 +89,7 @@ export default function AutoSaveForm({
           name="duration"
           label="Duration"
           placeholder="Choose duration"
-          options={durations}
+          options={["1 Month", "3 Months", "6 Months", "12 Months"]}
           errors={errors}
         />
 
@@ -116,16 +99,15 @@ export default function AutoSaveForm({
       </form>
 
       <SuccessModal
-        isOpen={isSuccessOpen}
+        isOpen={open}
         onClose={() => {
-          setIsSuccessOpen(false);
-          router.push(successRedirect);
+          setOpen(false);
+          router.push(`/dashboard/savings/${savingsType}`);
         }}
-        title="Savings Created"
-        message={successMessage}
-        actionLabel="Back"
-        actionHref={successRedirect}
-        iconSrc="/icons/success.svg"
+        title="Auto Save Created"
+        message="Your auto save has been set successfully"
+        actionLabel="Done"
+        actionHref={`/dashboard/savings/${savingsType}`}
       />
     </div>
   );

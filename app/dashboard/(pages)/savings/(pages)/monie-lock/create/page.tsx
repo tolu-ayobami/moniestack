@@ -14,7 +14,7 @@ export default function MonieLockCreatePage() {
         subtitle="Lock your money and start earning interest"
       />
       <SavingsForm
-        title="Monie Lock"
+        savingsType="monie-lock"
         apiEndpoint="/api/savings/monie-lock"
         
       />

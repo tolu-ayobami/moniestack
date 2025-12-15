@@ -11,9 +11,9 @@ import RecentTransactionsTable from "@/components/tables/table";
 type ChallengeDetailsProps = {
   title: string;
   subtitle?: string;
-  cardComponent?: React.ReactNode; 
-  transactions?: any[]; 
-  joinRoute: string; 
+  cardComponent?: React.ReactNode;
+  transactions?: any[];
+  joinRoute: string;
 };
 
 export default function ChallengeDetailsPage({
@@ -27,10 +27,9 @@ export default function ChallengeDetailsPage({
 
   return (
     <LayoutWithBottomNav>
+      <HeaderWithBack title={title} subtitle={subtitle} />
+      <div className="px-4 pb-6 ">
 
-      <div className="px-4 pb-6 pt-4">
-
-        <HeaderWithBack title={title} subtitle={subtitle} />
 
         {cardComponent && <div className="mt-4">{cardComponent}</div>}
 
@@ -43,9 +42,9 @@ export default function ChallengeDetailsPage({
           </button>
         </div>
 
-       <div data-testid="recent-transactions" className="mt-6">
-        <RecentTransactionsTable transactions={transactions} />
-      </div>
+        <div data-testid="recent-transactions" className="mt-6">
+          <RecentTransactionsTable transactions={transactions} />
+        </div>
       </div>
     </LayoutWithBottomNav>
   );

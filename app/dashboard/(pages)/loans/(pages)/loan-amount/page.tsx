@@ -53,11 +53,12 @@ const eligible = Number(searchParams.get("eligible"));
     };
 
     return (
-        <div className="max-w-md mx-auto px-4 pb-6 pt-6">
+        <div className="pt-4">
             <HeaderWithBack
                 title="Loan Amount"
                 subtitle="Input the amount of your loan"
             />
+        <div className="max-w-md mx-auto px-4 pb-6">
             
             <div className="relative bg-[#2A2D7C] rounded-lg shadow-md p-6 mt-10 mb-6">
                 <div className="absolute top-[-20px] right-[100px] text-sm w-fit text-gray-600 bg-black p-2 rounded-3xl m-auto">
@@ -141,6 +142,7 @@ const eligible = Number(searchParams.get("eligible"));
                     setValue("duration", duration, { shouldValidate: true })
                 }
             />
+        </div>
         </div>
     );
 };

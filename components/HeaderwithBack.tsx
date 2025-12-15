@@ -13,7 +13,7 @@ export default function HeaderWithBack({ title, subtitle }: HeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="relative flex items-center justify-center sticky top-0 bg-white w-full py-2 px-4">
+    <div className="relative flex items-center justify-center bg-white sticky top-0 w-full py-2 pt-4">
     
       <button
         onClick={() => router.back()}
@@ -22,10 +22,10 @@ export default function HeaderWithBack({ title, subtitle }: HeaderProps) {
         <Image src="/icons/arrowleft.png" alt="back" width={20} height={20} />
       </button>
 
-      <div className="flex flex-col items-center text-center">
+      <div className="flex flex-col flex-wrap items-center  text-center">
         <h1 className="text-[14px] font-poppins font-medium">{title}</h1>
         {subtitle && (
-          <p className="text-[12px] text-[#2A2D7C] font-poppins">{subtitle}</p>
+          <p className="text-[10px] text-[#2A2D7C] flex flex-wrap font-poppins">{subtitle}</p>
         )}
       </div>
     </div>

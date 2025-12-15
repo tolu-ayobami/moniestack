@@ -36,7 +36,7 @@ export default function LoginForm({ onOtpOpen }: LoginFormProps) {
             },
             onError: (err: any) => {
                 toast.error(err?.response?.data?.message || "Login failed");
-                onOtpOpen(email);
+              
             },
         });
     };

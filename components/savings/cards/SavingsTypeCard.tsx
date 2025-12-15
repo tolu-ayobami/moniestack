@@ -3,6 +3,7 @@ import React from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type SavingsTypeCardProps = {
     id: number;
@@ -31,6 +32,9 @@ export default function SavingsTypeCard({
     toggleShow,
     link,
 }: SavingsTypeCardProps) {
+
+    const router = useRouter()
+
     return (
         <Link href={link}>
             <div
@@ -39,7 +43,7 @@ export default function SavingsTypeCard({
             >
                 <div className="flex justify-between items-center">
                     <div className="flex gap-2 items-center">
-                        <p className="font-poppins font-semibold text-[#2A2D7C]">{title}</p>
+                        <p className="font-poppins font-semibold text-[#2A2D7C] text-sm">{title}</p>
                         <span
                             onClick={(e) => {
                                 e.preventDefault();
@@ -68,11 +72,12 @@ export default function SavingsTypeCard({
                                 {showAmount ? `₦${amountSaved.toLocaleString()}` : "****"}
                             </p>
                         </div>
-
-                        <button className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
-                            <p className="font-poppins text-[12px]">Add</p>
-                            <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
-                        </button>
+                        
+                            <button onClick={ ()=> router.push(`/dashboard/savings/${title}/${id}/add`)} className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
+                                <p className="font-poppins text-[12px]">Add</p>
+                                <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
+                            </button>
+                        
                     </div>
 
                     <div className=" flex flex-col gap-3">

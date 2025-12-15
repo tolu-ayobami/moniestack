@@ -13,11 +13,12 @@ const Page = () => {
 
 
     return (
-        <div className='px-4 pb-6 pt-6'>
-            <HeaderWithBack
+        <div className='pt-4'>
+        <HeaderWithBack
                 title="Loan Types"
                 subtitle="Select loan types"
             />
+        <div className='px-4 pb-6 '>
             <div data-testid="loans-section" className="mt-6 flex flex-col gap-4">
                 {loans.map((loan, index) => (
                     <Link key={index} href="/dashboard/loans/personal-info">
@@ -26,6 +27,7 @@ const Page = () => {
                 ))}
             </div>
 
+        </div>
         </div>
     )
 }

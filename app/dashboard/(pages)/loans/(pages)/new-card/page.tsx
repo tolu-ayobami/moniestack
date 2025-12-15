@@ -50,11 +50,15 @@ const Page = () => {
         //mutation.mutate(data);
     }
     return (
-        <div className="px-4 pb-6 pt-6">
-            <HeaderWithBack
+        <div className="pt-4">
+
+             <HeaderWithBack
                 title="New Card"
                 subtitle=" Fill the details below"
             />
+        
+        <div className="px-4 pb-6">
+           
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-4">
 
                 <TextInput
@@ -104,6 +108,7 @@ const Page = () => {
                     Continue
                 </PrimaryButton>
             </form>
+        </div>
         </div>
     );
 };

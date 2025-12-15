@@ -9,7 +9,7 @@ import { forgotPasswordSchema, ForgotPasswordFormData } from "./schema";
 import { useforgotMutation } from "./mutation";
 import TextInput from "../(auth)/components/TextInput";
 import PrimaryButton from "../(auth)/components/PrimaryButtons";
-import Otppage from "@/features/(auth)/components/OtpModal";
+import Otppage from "@/components/OtpModal";
 
 export default function ForgotPasswordPage() {
     const [isOtpModalOpen, setOtpModalOpen] = useState(false);
@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
             },
             onError: (err: any) => {
                 toast.error(err.response?.data?.message || "Something went wrong");
-                
+                 
             },
         });
     };

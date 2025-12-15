@@ -27,35 +27,68 @@ export const challenges = [
 export const savingTypes = [
   {
     id: 1,
-    title: "Quick Save",
+    title: "quick-save",
     rate: "15% Per Annum",
     amountSaved: 30000,
     interestEarned: 4000,
     bgColor: "#E5F3F7",
     borderColor: "#30B0C7",
     rateBg: "#CFEBE7",
-    link: "/dashboard/savings/quick-save"
   },
   {
     id: 2,
-    title: "Monie Lock",
+    title: "monie-lock",
     rate: "20% Per Annum",
     amountSaved: 150000,
     interestEarned: 45000,
     bgColor: "#FFF9E5",
     borderColor: "#E0C76F",
     rateBg: "#F5E7A2",
-    link: "/dashboard/savings/monie-lock"
   },
   {
     id: 3,
-    title: "Monie Target",
+    title: "monie-target",
     rate: "10% Per Annum",
     amountSaved: 30000,
     interestEarned: 3000,
     bgColor: "#F1EEFF",
     borderColor: "#A490D9",
     rateBg: "#D7CEFF",
-     link: "/dashboard/savings/monie-target"
+  }
+];
+
+
+
+
+export const savingdetails = [
+  {
+    id: 1,
+    title: "Grinder",
+    rate: "15% Per Annum",
+    amountSaved: 30000,
+    interestEarned: 4000,
+    bgColor: "#E5F3F7",
+    borderColor: "#30B0C7",
+    rateBg: "#CFEBE7",
+  },
+  {
+    id: 2,
+    title: "Car-tyre",
+    rate: "20% Per Annum",
+    amountSaved: 150000,
+    interestEarned: 45000,
+    bgColor: "#FFF9E5",
+    borderColor: "#E0C76F",
+    rateBg: "#F5E7A2",
+  },
+  {
+    id: 3,
+    title: "Wedding",
+    rate: "10% Per Annum",
+    amountSaved: 30000,
+    interestEarned: 3000,
+    bgColor: "#F1EEFF",
+    borderColor: "#A490D9",
+    rateBg: "#D7CEFF",
   }
 ];

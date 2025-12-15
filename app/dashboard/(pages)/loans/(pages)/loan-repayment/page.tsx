@@ -67,12 +67,13 @@ const LoanPage: React.FC = () => {
 
 
     return (
-        <div className=" px-4 pb-6 max-w-md mx-auto pt-6">
-            <HeaderWithBack
+        <div className="pt-4">
+             <HeaderWithBack
                 title="Loan Amount"
                 subtitle="Input the amount of your loan"
             />
-
+        <div className=" px-4 pb-6 max-w-md mx-auto">
+        
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 mt-12">
 
                 <div className="flex flex-col gap-1">
@@ -166,6 +167,7 @@ const LoanPage: React.FC = () => {
             />
 
             <NoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
+        </div>
         </div>
     );
 };

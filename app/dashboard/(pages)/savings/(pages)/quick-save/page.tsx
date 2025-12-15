@@ -3,12 +3,17 @@
 import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 import SavingsCard from "@/components/savings/cards/Quicksavecard";
 import { transactions } from "@/utils/transaction";
-import LayoutWithBottomNav from "@/components/LayoutwithBottomNav";
+import { useQuery } from "@tanstack/react-query";
 
 
 export default function Page() {
+
+   {/* const quickSave = transactions.find((item) => item.type === "quick-save");
+
+    if (!quickSave) return <p className="p-4">Quick Save not found</p>;*/}
+
+    
     return (
-          <LayoutWithBottomNav>
         <SavingsDetailsPage
             title="Quick Save"
             subtitle="Instant savings"
@@ -20,13 +25,13 @@ export default function Page() {
                     percentage="12"
                 />
             }
-            transactions={transactions}
+           transactions={transactions}
             routes={{
-                add: "/dashboard/savings/addquick-save",
-                withdraw: "/dashboard/savings/quick-save/withdraw",
-                autosave: "/dashboard/savings/auto-save",
+                // Use "default" as placeholder ID for Quick Save
+                add: `/dashboard/savings/quick-save/default/add`,
+                withdraw: `/dashboard/savings/quick-save/default/withdraw`,
+                autosave: `/dashboard/savings/quick-save/default/auto-save`,
             }}
         />
-        </LayoutWithBottomNav>
     );
 }

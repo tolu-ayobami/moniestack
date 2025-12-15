@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
 import LoginForm from "@/features/login/form";
-import Otppage from "@/features/(auth)/components/OtpModal";
+import Otppage from "@/components/OtpModal";
 
 export default function Page() {
   const [isOtpModalOpen, setOtpModalOpen] = useState(false);

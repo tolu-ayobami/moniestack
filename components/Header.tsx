@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function DashboardHeader() {
   return (
-    <div className="flex items-center justify-between px-4 pt-4 md:py-6">
+    <div className="flex items-center justify-between px-4 bg-white pt-4 py-2 md:py-6">
       
       <div className="flex items-center gap-3">
         <Image

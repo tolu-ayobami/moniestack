@@ -93,7 +93,7 @@ const Otppage = ({ email, isOpen, type, onClose }: VerificationProps) => {
   if (!isOpen) return null;
 
   return (
-    <div  data-testid="otp-page" className="fixed inset-0 z-50 flex items-end justify-center px-3 bg-black/2 backdrop-blur-[2px]">
+    <div onClick={onClose} data-testid="otp-page" className="fixed inset-0 z-50 flex items-end justify-center px-3 bg-black/2 backdrop-blur-[2px]">
       <div className="bg-white w-full max-w-md rounded-2xl p-6 mb-6 shadow-lg">
         {!onSuccess ? (
           <div className="bg-white  py-8 rounded-2xl w-full max-w-md relative">

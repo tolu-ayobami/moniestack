@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import LayoutWithSavings from "@/components/savings/LayoutSavings";
 import BalanceCard from "@/components/savings/cards/SavingsBalancecard";
 import SavingsTypeCard from "@/components/savings/cards/SavingsTypeCard";
-import { savingTypes } from "@/utils/savingsdata";
+import { savingdetails } from "@/utils/savingsdata";
 
 export default function MonieLockPage() {
     const [showAmount, setShowAmount] = useState<Record<number, boolean>>({});
@@ -18,7 +18,7 @@ export default function MonieLockPage() {
             
             <div className="mt-10">
                 <p className="font-poppins font-semibold text-[#858CA0] mb-3">Saving Types</p>
-                {savingTypes.map((type) => (
+                {savingdetails.map((type) => (
                     <SavingsTypeCard
                         key={type.id}
                         id={type.id}
@@ -31,7 +31,7 @@ export default function MonieLockPage() {
                         interestEarned={type.interestEarned}
                         showAmount={!!showAmount[type.id]}
                         toggleShow={toggleShow}
-                        link={type.link}
+                        link={`/dashboard/savings/monie-lock/${type.id}`}
                     />
                 ))}
             </div>

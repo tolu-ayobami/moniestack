@@ -43,12 +43,13 @@ const Page = () => {
 
     const router = useRouter()
     return (
-        <div className='px-4 pb-6 pt-6'>
-            <HeaderWithBack
+        <div className="pt-4">
+             <HeaderWithBack
                 title="Employment Details"
                 subtitle="Fill the details below to apply for loan"
             />
-
+        <div className='px-4 pb-6'>
+    
             <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-6">
 
                 <RHFListbox
@@ -105,6 +106,7 @@ const Page = () => {
                 </PrimaryButton>
             </form>
 
+        </div>
         </div>
     )
 }
