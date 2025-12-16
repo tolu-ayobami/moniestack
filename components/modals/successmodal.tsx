@@ -13,13 +13,12 @@ type SuccessModalProps = {
   actionLabel?: string;
   actionHref?: string;
 };
-
 export const SuccessModal: React.FC<SuccessModalProps> = ({
   isOpen,
   onClose,
   title,
   message,
-  iconSrc,
+  iconSrc="/icons/success.svg",
   actionLabel,
   actionHref,
 }) => {
@@ -27,7 +26,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center">
-      <div className={`${title === "Repayment Successful" ? "bg-[#0D1227]" : "bg-[white]"}  w-full h-full max-h-screen flex flex-col items-center justify-center overflow-hidden px-6`}>
+      <div className="bg-[#0D1227] w-full h-full max-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
         <div className="flex flex-col gap-4 items-center text-center max-w-md">
           {iconSrc && (
             <Image
@@ -39,24 +38,23 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
             />
           )}
 
-          <h1 className={`${title === "Repayment Successful" ? "text-white" : ""} text-2xl font-semibold `}>{title}</h1>
+          <h1 className="text-white text-2xl font-semibold">{title}</h1>
 
-          <p className={`${title === "Repayment Successful" ? "text-white" : ""} text-2xl font-semibold mt-1 text-sm max-w-xs`}>{message}</p>
+          <p className="text-white text-2xl font-semibold mt-1 text-sm max-w-xs">{message}</p>
 
           <div className="flex w-full mt-4">
             {actionHref ? (
               <Link
                 href={actionHref}
                 onClick={onClose}
-                className={`${title === "Repayment Successful" ? "text-[#0D1227] bg-white" : " text-white bg-[#0D1227]"} w-full py-3  rounded-lg font-semibold text-center`
-            }
+                className="text-[#0D1227] bg-white w-full py-3  rounded-lg font-semibold text-center"
               >
                 {actionLabel}
               </Link>
             ) : (
               <button
                 onClick={onClose}
-                className={`${title === "Repayment Successful" ? "text-[#0D1227] bg-white" : "text-white bg-[#0D1227] "} text-2xl font-semibold w-full py-3  rounded-lg font-semibold`}
+                className="text-[#0D1227] bg-white text-2xl font-semibold w-full py-3 rounded-lg font-semibold"
               >
                 {actionLabel}
               </button>

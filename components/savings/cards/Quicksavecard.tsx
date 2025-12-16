@@ -8,13 +8,15 @@ type SavingsCardProps = {
   balance: number;
   interest: number;
   percentage: string;  
+  type:string;
 };
 
 export default function SavingsCard({
   title,
   balance,
   interest,
-  percentage
+  percentage,
+  type
 }: SavingsCardProps) {
   const [showBalance, setShowBalance] = useState(false);
 
@@ -56,9 +58,8 @@ export default function SavingsCard({
               )}
             </div>
 
-            <p className="font-poppins text-center text-[#2A2D7C] text-[8px]">Savings Balance</p>
+            <p className="font-poppins text-center text-[#2A2D7C] text-[8px]">{type === "challenge"? "Total Savings" :"Savings Balance"}</p>
           </div>
-
           <div>
             <div className="flex items-center mt-2 gap-2">
               <h1 className="text-xl text-[#2A2D7C]">₦</h1>
@@ -74,8 +75,8 @@ export default function SavingsCard({
                 </div>
               )}
             </div>
-
-            <p className="font-poppins text-center text-[#2A2D7C] text-[8px]">Interest Accrued</p>
+            <p className="font-poppins text-center text-[#2A2D7C] text-[8px]">
+              {type === "challenge" ? "My Savings": "Interest Accrued"}</p>
           </div>
         </div>
       </div>

@@ -1,18 +1,14 @@
 "use client";
-
-import { useParams } from "next/navigation";
 import { use } from "react";
 import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 import SavingsCard from "@/components/savings/cards/Quicksavecard";
 import { transactions } from "@/utils/transaction";
-import LayoutWithBottomNav from "@/components/LayoutwithBottomNav";
 
-type PageProps = {
+export default function MonieTargetDetails({params
+}: {
   params: Promise<{ id: string }>;
-};
-
-export default function MonieLockDetails({params}: PageProps) {
-    const { id } = useParams();
+}) {
+    const { id } = use(params);
 
     const saving = transactions.find((item) => item.id.toString() === id);
 
@@ -31,9 +27,11 @@ export default function MonieLockDetails({params}: PageProps) {
                     balance={120000}
                     interest={5000}
                     percentage="12"
+                    type="quick-save"
                 />
             }
             transactions={transactions}
+            type="savingsdetails"
              routes={{
                 add: `/dashboard/savings/monie-target/${id}/add`,
                 withdraw: `/dashboard/savings/monie-target/${id}/withdraw`,

@@ -1,4 +1,4 @@
-import AutoSaveForm from "@/components/savings/AutosaveForm";
+import AutoSaveForm from "@/components/savings/Autosaveform"
 import { use } from "react";
 export default function Page({
    params,

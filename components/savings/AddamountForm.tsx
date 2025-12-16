@@ -28,7 +28,8 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [dailyEarning, setDailyEarning] = useState<number>(0);
-console.log({ savingsType, savingsId });
+
+
   const {
     register,
     handleSubmit,
@@ -41,27 +42,6 @@ console.log({ savingsType, savingsId });
 
   const amount = watch("amount");
 
-  // 🔹 Preview interest
-  useEffect(() => {
-    if (!amount) return;
-
-    const preview = async () => {
-      const res = await fetch("/api/savings/preview", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          savingsType,
-          savingsId,
-          amount,
-        }),
-      });
-
-      const data = await res.json();
-      setDailyEarning(data.dailyEarning ?? 0);
-    };
-
-    preview();
-  }, [amount, savingsType, savingsId]);
 
   const onSubmit = async (data: FormData) => {
     await fetch("/api/savings/add", {
@@ -78,12 +58,13 @@ console.log({ savingsType, savingsId });
   };
 
   return (
-    <div className="px-4 pb-6 pt-8">
+    <div className="pt-4">
       <HeaderWithBack
         title={savingsType.replace("-", " ").toUpperCase()}
         subtitle="Input saving amount"
       />
-
+    <div className="px-4 pb-6 pt-8">
+    
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
         <div>
           <label className="text-sm text-gray-700">Amount to save</label>
@@ -118,14 +99,15 @@ console.log({ savingsType, savingsId });
         isOpen={isSuccessOpen}
         onClose={() => {
           setIsSuccessOpen(false);
-          router.push(`/dashboard/savings/${savingsType}/${savingsId}`);
+          router.push(`/dashboard/savings/${savingsType}`);
         }}
         title="Savings Updated"
         message="Your savings has been updated successfully."
         actionLabel="Back"
-        actionHref={`/dashboard/savings/${savingsType}/${savingsId}`}
+        actionHref={`/dashboard/savings/${savingsType}`}
         iconSrc="/icons/success.svg"
       />
+    </div>
     </div>
   );
 }

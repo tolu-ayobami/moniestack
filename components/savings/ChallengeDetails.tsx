@@ -30,7 +30,6 @@ export default function ChallengeDetailsPage({
       <HeaderWithBack title={title} subtitle={subtitle} />
       <div className="px-4 pb-6 ">
 
-
         {cardComponent && <div className="mt-4">{cardComponent}</div>}
 
         <div className="mt-6">

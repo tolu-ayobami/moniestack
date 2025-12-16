@@ -20,7 +20,6 @@ type SavingsFormProps = {
     apiEndpoint: string;
 };
 
-
 const savingsSchema = z.discriminatedUnion("savingsType", [
     z.object({
         savingsType: z.literal("monie-lock"),
@@ -68,10 +67,10 @@ export default function SavingsForm({
         mode: "onChange",
         defaultValues: {
             savingsType,
-            amount: 0,       // start with 0
-            duration: "",    // must exist for string fields
+            amount: 0,       
+            duration: "",  
             name: "",
-            startDate: "",   // only needed for monie-lock
+            startDate: "",   
         },
     });
 
@@ -103,8 +102,6 @@ export default function SavingsForm({
     return (
         <div className="pb-6 pt-4">
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-
-
                 <div>
                     <label className="text-sm font-poppins text-gray-700">
                         Name your savings
@@ -193,7 +190,6 @@ export default function SavingsForm({
                         </span>
                     )}
                 </div>
-
                 <PrimaryButton type="submit" loading={isSubmitting}>
                     Continue
                 </PrimaryButton>
@@ -214,7 +210,7 @@ export default function SavingsForm({
                 title="Savings Created"
                 message={`${pageTitle} has been successfully created.`}
                 actionLabel="Back"
-                actionHref="/dashboard/savings"
+                actionHref={`/dashboard/savings/${savingsType}`}
                 iconSrc="/icons/success.svg"
             />
         </div>

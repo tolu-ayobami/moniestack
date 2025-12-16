@@ -9,7 +9,7 @@ import { forgotPasswordSchema, ForgotPasswordFormData } from "./schema";
 import { useforgotMutation } from "./mutation";
 import TextInput from "../(auth)/components/TextInput";
 import PrimaryButton from "../(auth)/components/PrimaryButtons";
-import Otppage from "@/components/OtpModal";
+import Otppage from "@/components/modals/OtpModal";
 
 export default function ForgotPasswordPage() {
     const [isOtpModalOpen, setOtpModalOpen] = useState(false);

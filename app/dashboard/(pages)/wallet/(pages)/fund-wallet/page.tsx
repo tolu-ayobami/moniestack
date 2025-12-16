@@ -6,6 +6,7 @@ import { z } from "zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import PaymentSelectModal from "@/components/wallet/modals/FundModal";
+import { useState } from "react";
 
 const schema = z.object({
     amount: z
@@ -16,9 +17,10 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-
 export default function AddSavingsForm() {
     const router = useRouter();
+
+    const [isOpen, setIsOpen] = useState(false)
 
     const {
         register,
@@ -40,16 +42,21 @@ export default function AddSavingsForm() {
                 ...data,
             }),
         });
+
+        setIsOpen(true)
     };
 
     return (
-        <div className="px-4 pb-6 pt-8">
-            <HeaderWithBack
+        <div className="">
+            
+             <HeaderWithBack
                 title="Fund Wallet"
                 subtitle="Input Fund amount"
             />
-
+        <div className="px-4 pb-6 pt-8">
+           
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
+                
                 <div>
                     <label className="text-sm text-gray-700">Amount to fund</label>
                     <input
@@ -66,8 +73,13 @@ export default function AddSavingsForm() {
                     )}
                 </div>
 
+                <PrimaryButton loading={isSubmitting} type="submit">
+                    Continue
+                </PrimaryButton>
+
             </form>
-            <PaymentSelectModal />
+            <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+        </div>
         </div>
     );
 }

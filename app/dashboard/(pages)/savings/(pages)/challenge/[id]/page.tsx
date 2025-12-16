@@ -1,33 +1,35 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import ChallengeDetailsPage from "@/components/savings/ChallengeDetails";
-import ChallengeCard from "@/components/savings/cards/ChallengeCard";
+import { use } from "react";
 import { transactions } from "@/utils/transaction";
+import SavingsCard from "@/components/savings/cards/Quicksavecard";
+import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 
-export default function MonieLockDetails() {
-    const { id } = useParams();
+export default function ChallengeDetails({params
+}: {
+  params: Promise<{ id: string }>;
+}) {
+    const { id } = use(params);
 
     const saving = transactions.find((item) => item.id.toString() === id);
 
     if (!saving) return <p className="p-4">Saving not found</p>;
 
     return (
-        <ChallengeDetailsPage
+        <SavingsDetailsPage
             title="Savings Challenge"
             subtitle="Lorem ipsum dolor acrt"
             cardComponent={
-                <ChallengeCard
+                <SavingsCard
                     title="80million challenge"
-                    totalSavings={53895000}
-                    mySavings={350000}
+                    balance={53895000}
+                    interest={350000}
                     percentage="#500,000 each"
-
-
+                    type="challenge"
                 />
             }
             transactions={transactions}
-
+            type="challenge"
             joinRoute="/dashboard/savings/promotional-savings"
         />
     );

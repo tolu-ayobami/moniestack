@@ -32,7 +32,7 @@ export default function RHFListbox<T extends string | number>({
                 name={name}
                 control={control}
                 render={({ field }) => (
-                    <Listbox value={field.value} onChange={field.onChange}>
+                    <Listbox value={field.value ?? ""} onChange={field.onChange}>
                         <div className="relative">
                             <Listbox.Button className="w-full border px-3 py-2 rounded-lg text-left flex justify-between items-center">
                                 {field.value && field.value !== ""

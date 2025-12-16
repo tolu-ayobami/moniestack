@@ -3,23 +3,28 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-
-const PaymentSelectModal = ({
-
+const PaymentSelectModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
+    isOpen,
+    onClose,
 }) => {
+
+    const router = useRouter()
 
     const [loadingCards, setLoadingCards] = useState(false);
 
     const [selectedOption, setSelectedOption] = useState("wallet");
+if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 flex items-end justify-center z-50 px-1 ">
+        <div onClick={onClose}   className="fixed inset-0 flex items-end justify-center z-50 px-1 ">
             <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
                 <h2 className="text-lg font-semibold text-center text-[#2A2D7C]">Payment Method</h2>
 
                 <div className="flex flex-col gap-4 mt-6 overflow-y-auto">
                     <button
+                    onClick={() => router.push("/dashboard/wallet/new-card")}
                         className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg"
                     >
                         <Image src="/images/wallet.png" alt="walletlogo" width={30} height={30} />
@@ -37,7 +42,7 @@ const PaymentSelectModal = ({
                                 <p className="text-[#A6A6A6] text-sm">Tap add new card to add card</p>
                             </div>
                         </div>
-                        <Link href="/dashboard/loans/new-card" className="text-[#007AFF] underline mt-2 text-sm">
+                        <Link href="/dashboard/wallet/new-card" className="text-[#007AFF] underline mt-2 text-sm">
                             Add card
                         </Link>
                     </div>

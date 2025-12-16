@@ -7,38 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from 'react-toastify'
 import { useRouter } from "next/navigation";
-
-export const repaymentSchema = z
-    .object({
-        option: z.enum(["45000", "25000", "other"], {
-            message: "Please select a repayment option",
-        }),
-        otherAmount: z.string().optional(),
-    })
-    .superRefine((data, ctx) => {
-        if (data.option === "other") {
-            if (!data.otherAmount) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Amount is required",
-                    path: ["otherAmount"],
-                });
-                return;
-            }
-
-            const num = Number(data.otherAmount);
-            if (isNaN(num) || num < 1000) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Enter a valid amount (min ₦1,000)",
-                    path: ["otherAmount"],
-                });
-            }
-        }
-    });
-
-
-type RepaymentSchema = z.infer<typeof repaymentSchema>;
+import { RepaymentSchema,repaymentSchema } from "../Schemas";
 
 
 export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({

@@ -23,9 +23,11 @@ export default function Page() {
                     balance={120000}
                     interest={5000}
                     percentage="12"
+                    type="quick-save"
                 />
             }
            transactions={transactions}
+           type="savingsdetails"
             routes={{
                 // Use "default" as placeholder ID for Quick Save
                 add: `/dashboard/savings/quick-save/default/add`,

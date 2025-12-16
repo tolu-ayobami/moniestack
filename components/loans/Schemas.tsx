@@ -31,7 +31,6 @@ export const personalInfoSchema = z.object({
 export type FormData = z.infer<typeof personalInfoSchema>;
 
 
-
 // loan-amount schema
 export const createLoanSchema = (min: number, max: number) =>
   z.object({
@@ -132,4 +131,39 @@ export const personalSchema = z.object({
 
 
 export type personalinfoform = z.infer<typeof personalSchema>;
+
+
+// repaymentmodal schema
+export const repaymentSchema = z
+    .object({
+        option: z.enum(["45000", "25000", "other"], {
+            message: "Please select a repayment option",
+        }),
+        otherAmount: z.string().optional(),
+    })
+    .superRefine((data, ctx) => {
+        if (data.option === "other") {
+            if (!data.otherAmount) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "Amount is required",
+                    path: ["otherAmount"],
+                });
+                return;
+            }
+
+            const num = Number(data.otherAmount);
+            if (isNaN(num) || num < 1000) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "Enter a valid amount (min ₦1,000)",
+                    path: ["otherAmount"],
+                });
+            }
+        }
+    });
+
+
+ export type RepaymentSchema = z.infer<typeof repaymentSchema>;
+
 

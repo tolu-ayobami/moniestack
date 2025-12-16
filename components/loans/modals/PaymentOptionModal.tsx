@@ -31,6 +31,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
         }
     }, [selectedOption]);
 
+
     const fetchSavedCards = async () => {
         setLoadingCards(true);
         await new Promise((r) => setTimeout(r, 500));
@@ -48,7 +49,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
         <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 px-1 backdrop-blur-sm">
             <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
                 <h2 className="text-lg font-semibold text-center text-[#2A2D7C]">Payment Method</h2>
-
+``
                 <div className="flex flex-col gap-4 mt-6 overflow-y-auto">
 
                     {selectedOption === "wallet" && (
