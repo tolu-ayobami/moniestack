@@ -26,17 +26,7 @@ export default function ForgotPasswordPage() {
     const mutation = useforgotMutation();
 
     const onSubmit = (data: ForgotPasswordFormData) => {
-        mutation.mutate(data, {
-            onSuccess: () => {
-                toast.success("Reset link sent successfully");
-                setOtpModalOpen(true);
-                reset();
-            },
-            onError: (err: any) => {
-                toast.error(err.response?.data?.message || "Something went wrong");
-                 
-            },
-        });
+         setOtpModalOpen(true);
     };
 
     return (

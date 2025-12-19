@@ -1,3 +1,4 @@
+"use client";
 import SendToContactForm from "@/components/wallet/WalletTransfertoContact";
 import { useRouter } from "next/navigation";
 

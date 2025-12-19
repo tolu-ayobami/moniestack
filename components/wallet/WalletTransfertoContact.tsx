@@ -50,7 +50,7 @@ export default function SendToContactForm({
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4">
+        <div className=" flex items-center justify-center px-4">
             <form
                 onSubmit={handleSubmit(submit)}
                 className="w-full max-w-md space-y-6"
