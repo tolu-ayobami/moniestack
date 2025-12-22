@@ -64,7 +64,7 @@ export default function SavingsTypeCard({
                     </div>
                 </div>
 
-                <div className="flex gap-3 mt-5">
+                <div className="flex flex-wrap gap-3 mt-5">
                     <div className=" flex flex-col gap-3">
                         <div>
                             <p className="font-poppins text-[10px] text-[#2A2D7C]">Amount saved</p>
@@ -72,8 +72,13 @@ export default function SavingsTypeCard({
                                 {showAmount ? `₦${amountSaved.toLocaleString()}` : "****"}
                             </p>
                         </div>
-                        
-                            <button onClick={ ()=> router.push(`/dashboard/savings/${title}/${id}/add`)} className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
+                         
+                        <button 
+                            onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                router.push(`/dashboard/savings/${title}/${id}/add`);
+                            }}  className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
                                 <p className="font-poppins text-[12px]">Add</p>
                                 <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
                             </button>

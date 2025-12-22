@@ -25,7 +25,7 @@ export default function SavingsCard({
   return (
     <div className="h-auto mt-8 border border-[#858CA0] rounded-xl p-4">
       <div className="rounded-xl mb-5">
-        <div className="flex justify-between">
+        <div className="flex justify-between flex-wrap">
           <div className="flex gap-2 items-center">
             <p className="font-poppins font-semibold text-[#2A2D7C]">{title}</p>
 
