@@ -52,7 +52,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
   });
 
   const onSubmit = async (data: AutoSaveFormData) => {
-    await fetch("/api/savings/auto-save", {
+    await fetch("/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
