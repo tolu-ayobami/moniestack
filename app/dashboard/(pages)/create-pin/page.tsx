@@ -4,32 +4,30 @@ import WalletPin from "@/components/wallet/pin/PinForm";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { SuccessModal } from "@/components/modals/successmodal";
 
-export default function InputPinPage() {
-
+export default function CreatePinPage() {
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
   return (
-    <div className="pt-4">
-      <HeaderWithBack title="Input Pin" subtitle="Input your pin" />
-
+    <div className="">
+      <HeaderWithBack title="Create Pin" subtitle="Input your pin" />
+      
       <WalletPin
-        title="Enter PIN"
-        description="Confirm transaction with your PIN"
-        buttonText="Confirm"
+        title="Create Transaction PIN"
+        description="This PIN will be required for wallet transactions"
+        buttonText="Create PIN"
         onSubmit={async (pin) => {
-          console.log("Transaction PIN:", pin);
-          // await api.confirmTransaction(pin)
+          console.log("Create PIN:", pin);
+          // await api.createPin(pin)
           setIsSuccessOpen(true);
         }}
       />
-
       <SuccessModal
         isOpen={isSuccessOpen}
         onClose={() => {
           setIsSuccessOpen(false);
         }}
-        title="Transaction Successfull"
-        message="Your transaction was successfull."
+        title="Pin Created"
+        message="Your pin has ben created."
         actionLabel="Back"
         actionHref={`/dashboard/wallet`}
         iconSrc="/icons/success.svg"

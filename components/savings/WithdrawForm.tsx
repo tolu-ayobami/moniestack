@@ -60,7 +60,7 @@ export default function WithdrawForm({
   };
 
   return (
-    <div className="pt-4">
+    <div className="">
       <HeaderWithBack
         title={savingsType.replace("-", " ").toUpperCase()}
         subtitle="Withdraw funds"

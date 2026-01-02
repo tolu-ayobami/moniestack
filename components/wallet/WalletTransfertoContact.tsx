@@ -91,7 +91,7 @@ export default function SendToContactForm({
                 <button
                     type="submit"
                     disabled={loading || isSubmitting}
-                    className="w-full bg-black text-white py-3 rounded-lg disabled:opacity-50"
+                    className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg disabled:opacity-50"
                 >
                     {loading ? "Processing..." : "Send Money"}
                 </button>

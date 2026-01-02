@@ -16,7 +16,7 @@ export default function Card() {
     const [showTransfer, setShowTransferModal] = useState(false);
 
     return (
-        <div className=" relative bg-card-gradient mt-6 text-white rounded-2xl p-4 md:p-8 w-full max-w-lg mx-auto shadow-lg ">
+        <div className=" relative bg-card-gradient mt-4 text-white rounded-2xl p-4 md:p-8 w-full max-w-lg mx-auto shadow-lg ">
 
             <Image
                 src="/images/wave.png"
@@ -61,8 +61,8 @@ export default function Card() {
                 <p className="font-poppins text-[#D1D1D6] text-xs">Total Saving Balance</p>
             </div>
 
-            <div onClick={() => setShowTransferModal(true)}   className="flex gap-2 mt-6 w-full">
-                <button type="button" className="w-1/2 p-3  bg-white text-[#2A2D7C] font-semibold font-poppins rounded-xl">
+            <div className="flex gap-2 mt-6 w-full">
+                <button type="button" onClick={() => setShowTransferModal(true)} className="w-1/2 p-3  bg-white text-[#2A2D7C] font-semibold font-poppins rounded-xl">
                     Transfer
                 </button>
 

@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { schema, FormData } from "./Schema";
+import { useSignupMutation } from "./Mutation";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
+import TextInput from "@/features/(auth)/components/TextInput";
+import PhoneInputField from "@/features/(auth)/components/PhoneInput";
+import HeaderWithBack from "@/components/HeaderwithBack";
+
+
+export default function ProfileForm() {
+
+    const router = useRouter();
+    const signup = useSignupMutation();
+
+    const {
+        register,
+        handleSubmit,
+        watch,
+        setValue,
+        formState: { errors, isSubmitting },
+        reset,
+    } = useForm<FormData>({
+        resolver: zodResolver(schema),
+        mode: "onChange",
+        defaultValues: { phone: "" },
+    });
+
+
+
+    const onSubmit = async (data: FormData) => {
+        console.log(data)
+        signup.mutate(data, {
+            onSuccess: () => {
+                toast.success("Account created successfully");
+                router.push("/login");
+                reset();
+            },
+            onError: (err: any) => {
+                toast.error(err?.response?.data?.message || "Signup failed");
+            },
+        });
+    };
+
+    return (
+        <>
+        <HeaderWithBack title="Profile" subtitle="Lorem ipsum dolor acrt" />
+        
+        <div className="min-h-screen flex flex-col px-4 pb-6 pt-3">
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
+                <div className="flex flex-1 w-full gap-3 ">
+                    <TextInput
+                        label="First Name"
+                        placeholder="Tolu"
+                        error={errors.firstName}
+                        register={register("firstName")}
+                    />
+
+                    <TextInput
+                        label="Last Name"
+                        placeholder="Ayobami"
+                        error={errors.lastName}
+                        register={register("lastName")}
+                    />
+                </div>
+
+                <TextInput
+                    label="Email"
+                    placeholder="you@example.com"
+                    error={errors.email}
+                    register={register("email")}
+                />
+
+                <PhoneInputField
+                    value={watch("phone")}
+                    onChange={(v) => setValue("phone", v, { shouldValidate: true })}
+                    error={errors.phone}
+                />
+
+                <div className="w-full flex justify-between gap-3">
+
+                    <div className="w-1/2 min-w-0">
+                        <TextInput
+                            label="NIN"
+                            placeholder="747447657"
+                            error={errors.nin}
+                            register={register("nin")}
+                        />
+                    </div>
+
+                    <div className="w-1/2 min-w-0">
+                        <TextInput
+                            label="Date of Birth"
+                            type="date"
+                            error={errors.dob}
+                            register={register("dob")}
+                        />
+                    </div>
+
+                </div>
+
+
+                <TextInput
+                    label="State of residence"
+                    placeholder="Lagos"
+                    error={errors.state}
+                    register={register("state")}
+                />
+
+
+                <TextInput
+                    label="Home Address"
+                    placeholder="Lekki Phase One"
+                    error={errors.address}
+                    register={register("address")}
+                />
+
+                <PrimaryButton type="submit" loading={isSubmitting}>
+                    Continue
+                </PrimaryButton>
+            </form>
+        </div>
+        </>
+    );
+}

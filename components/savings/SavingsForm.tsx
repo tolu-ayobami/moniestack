@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
-import { SelectModal } from "@/components/loans/modals/Durationmodal";
+import { SelectModal } from "@/components/modals/Durationmodal";
 import { SuccessModal } from "@/components/modals/successmodal";
-
-
+import PaymentSelectModal from "../modals/FundModal";
+import SavingsSummary from "./SavingsSummary";
 
 type SavingsType = "monie-lock" | "monie-target";
 
@@ -24,29 +23,28 @@ const savingsSchema = z.discriminatedUnion("savingsType", [
     z.object({
         savingsType: z.literal("monie-lock"),
         name: z.string().min(1, "Enter a name for your savings"),
-        amount: z.number().min(5000, "Minimum amount is ₦5,000"),
+        amount: z.union([z.number().min(5000, "Minimum amount is ₦5,000"), z.nan()])
+            .refine((val) => !isNaN(val) && val >= 5000, "Minimum amount is ₦5,000"),
         startDate: z.string().min(1, "Select a start date"),
         duration: z.string().min(1, "Select a duration"),
     }),
-
     z.object({
         savingsType: z.literal("monie-target"),
         name: z.string().min(1, "Enter a name for your savings"),
-        amount: z.number().min(5000, "Minimum amount is ₦5,000"),
+        amount: z.union([z.number().min(5000, "Minimum amount is ₦5,000"), z.nan()])
+            .refine((val) => !isNaN(val) && val >= 5000, "Minimum amount is ₦5,000"),
         duration: z.string().min(1, "Select a duration"),
     }),
 ]);
 
 type SavingsFormData = z.infer<typeof savingsSchema>;
 
-
 const durationOptions = [
-    { label: "1 Month", value: "1m" },
-    { label: "3 Months", value: "3m" },
-    { label: "6 Months", value: "6m" },
-    { label: "12 Months", value: "12m" },
+    { label: "1 Month", value: "1m", months: 1, rate: 23 },
+    { label: "3 Months", value: "3m", months: 3, rate: 23 },
+    { label: "6 Months", value: "6m", months: 6, rate: 23 },
+    { label: "12 Months", value: "12m", months: 12, rate: 23 },
 ];
-
 
 export default function SavingsForm({
     savingsType,
@@ -55,11 +53,15 @@ export default function SavingsForm({
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedDuration, setSelectedDuration] = useState<string>();
     const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const [showSummary, setShowSummary] = useState(false);
+    const [summaryData, setSummaryData] = useState<any>(null);
 
     const {
         register,
         handleSubmit,
         setValue,
+        control,
         reset,
         formState: { errors, isSubmitting },
     } = useForm<SavingsFormData>({
@@ -67,12 +69,25 @@ export default function SavingsForm({
         mode: "onChange",
         defaultValues: {
             savingsType,
-            amount: 0,       
-            duration: "",  
+            duration: "",
             name: "",
-            startDate: "",   
+            startDate: "",
         },
     });
+
+    const amount = useWatch({ control, name: "amount" });
+    const duration = useWatch({ control, name: "duration" });
+
+    const selectedOption = durationOptions.find((opt) => opt.value === duration);
+
+    const principal = !isNaN(amount) && amount > 0 ? amount : 0;
+    const monthlyRate = selectedOption ? selectedOption.rate / 100 / 12 : 0;
+    const numMonths = selectedOption ? selectedOption.months : 0;
+
+    const dailyInterest = principal * monthlyRate / 30;
+    const totalInterest = principal * (selectedOption ? selectedOption.rate / 100 : 0) * (numMonths / 12);
+    const totalValue = principal + totalInterest;
+    const days = numMonths * 30;
 
     const handleSelectDuration = (value: string) => {
         setSelectedDuration(value);
@@ -82,22 +97,44 @@ export default function SavingsForm({
 
     const onSubmit = async (data: SavingsFormData) => {
         console.log("Payload:", data);
+        
+        const summaryPayload = {
+            name: data.name,
+            amount: data.amount,
+            startDate: savingsType === "monie-lock" && "startDate" in data ? data.startDate : undefined,
+            duration: data.duration,
+            interestRate: selectedOption?.rate || 0,
+            withholdingTax: totalInterest * 0.1,
+            totalValue: totalValue,
+        };
+        
+        setSummaryData(summaryPayload);
+        setShowSummary(true);
+    };
 
-        // await fetch(apiEndpoint, {
-        //   method: "POST",
-        //   headers: { "Content-Type": "application/json" },
-        //   body: JSON.stringify(data),
-        // });
-
-        setIsSuccessOpen(true);
-        reset();
+    const handleConfirm = async () => {
+        setIsOpen(true);
+        setShowSummary(false);
     };
 
     const pageTitle =
         savingsType === "monie-lock" ? "Monie Lock" : "Monie Target";
-
     const isMonieLock = savingsType === "monie-lock";
 
+    const displayedLabel = selectedDuration
+        ? durationOptions.find((d) => d.value === selectedDuration)?.label || "Select duration"
+        : "Select duration";
+
+    if (showSummary && summaryData) {
+        return (
+            <SavingsSummary
+                savingsType={savingsType}
+                data={summaryData}
+                onConfirm={handleConfirm}
+                isSubmitting={isSubmitting}
+            />
+        );
+    }
 
     return (
         <div className="pb-6 pt-4">
@@ -128,9 +165,9 @@ export default function SavingsForm({
                     <input
                         type="number"
                         {...register("amount", {
-                            setValueAs: (v) => (v === "" ? undefined : Number(v)),
+                            valueAsNumber: true,
                         })}
-                        placeholder="00.00"
+                        placeholder="0.00"
                         className="w-full rounded-lg border px-3 py-3 text-sm"
                     />
                     {errors.amount && (
@@ -140,26 +177,25 @@ export default function SavingsForm({
                     )}
                 </div>
 
-
-                <div className="flex bg-[#E9EFF6] p-2 rounded-lg px-3">
-                    <Image src="/icons/info 1.svg" alt="info" width={15} height={15} />
-                    <p className="text-sm text-[#2A2D7C] ml-2">
-                        Interest will be calculated automatically
-                    </p>
-                </div>
+                {principal > 0 && selectedOption && (
+                    <div className="flex bg-[#E9EFF6] p-3 rounded-lg items-center">
+                        <Image src="/icons/info 1.svg" alt="info" width={20} height={20} />
+                        <p className="text-sm text-[#2A2D7C] ml-2">
+                            You will earn <strong>₦{dailyInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> daily
+                        </p>
+                    </div>
+                )}
 
                 {isMonieLock && (
                     <div>
                         <label className="text-sm font-poppins text-gray-700">
                             Start Date
                         </label>
-
                         <input
                             type="date"
                             {...register("startDate")}
                             className="w-full rounded-lg border px-3 py-3 text-sm"
                         />
-
                         {"startDate" in errors && (
                             <span className="text-red-500 text-sm">
                                 {errors.startDate?.message}
@@ -168,20 +204,16 @@ export default function SavingsForm({
                     </div>
                 )}
 
-                <div>
+                <div className="mb-6">
                     <label className="text-sm font-poppins text-gray-700">
                         How long
                     </label>
                     <button
                         type="button"
                         onClick={() => setIsModalOpen(true)}
-                        className="w-full rounded-lg border px-3 py-3 flex justify-between items-center text-sm"
+                        className="w-full rounded-lg border bg-white px-3 py-3 flex justify-between items-center text-sm"
                     >
-                        <span>
-                            {selectedDuration
-                                ? durationOptions.find((d) => d.value === selectedDuration)?.label
-                                : "Select duration"}
-                        </span>
+                        <span>{displayedLabel}</span>
                         <ChevronDownIcon className="w-5 h-5 text-gray-400" />
                     </button>
                     {errors.duration && (
@@ -190,16 +222,37 @@ export default function SavingsForm({
                         </span>
                     )}
                 </div>
+
+                {principal > 0 && selectedOption && (
+                    <div className="bg-[#E9EFF6] mb-4 border border-[#2A2D7C] p-4 rounded-lg text-sm text-[#2A2D7C]">
+                        <p className="mb-3">
+                            You will accrue <strong>₦{totalInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> interest
+                        </p>
+                        <div className="flex justify-between mb-2">
+                            <span>Interest Value</span>
+                            <span className="font-semibold">₦{totalInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span>Total Interest value from saving ₦{principal.toLocaleString()}</span>
+                            <span className="font-semibold">₦{totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                        <p className="text-xs mt-2">
+                            This is your total interest value from saving ₦{principal.toLocaleString()} for {days} Days
+                        </p>
+                    </div>
+                )}
+
                 <PrimaryButton type="submit" loading={isSubmitting}>
                     Continue
                 </PrimaryButton>
             </form>
 
+            <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
 
             <SelectModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                options={durationOptions}
+                options={durationOptions.map((opt) => ({ label: opt.label + ` - ${opt.rate}%`, value: opt.value }))}
                 onSelect={handleSelectDuration}
                 selected={selectedDuration}
             />

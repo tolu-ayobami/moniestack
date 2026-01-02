@@ -8,16 +8,20 @@ export default function MonieLockCreatePage() {
   const router = useRouter();
 
   return (
-    <div className="px-4 pb-6 pt-6">
+    <div className="">
       <HeaderWithBack
         title="Monie Lock"
         subtitle="Lock your money and start earning interest"
       />
+   
+    <div className="px-4 pb-6 pt-4">
+      
       <SavingsForm
         savingsType="monie-lock"
         apiEndpoint="/api/savings/monie-lock"
         
       />
     </div>
+     </div>
   );
 }

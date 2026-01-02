@@ -8,16 +8,19 @@ export default function MonieLockCreatePage() {
   const router = useRouter();
 
   return (
-    <div className="px-4 pb-6 pt-8">
+    <div className="">
       <HeaderWithBack
         title="Monie Target"
-        subtitle="Make a target"
+        subtitle="Lock your money and start earning interest"
       />
-      <SavingsForm
-        savingsType="monie-target"
-        apiEndpoint="/api/savings/monie-Target"
-        
-      />
-    </div>
-  );
+      <div className="px-4 pb-6 pt-4">
+
+        <SavingsForm
+          savingsType="monie-target"
+          apiEndpoint="/api/savings/monie-Target"
+
+        />
+      </div>
+      </div>
+      );
 }

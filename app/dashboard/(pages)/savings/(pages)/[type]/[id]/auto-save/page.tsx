@@ -1,11 +1,10 @@
 import AutoSaveForm from "@/components/savings/Autosaveform"
-import { use } from "react";
-export default function Page({
+export default async function Page({
    params,
 }: {
   params: Promise<{ type: string; id: string }>;
 }) {
-  const { type, id } = use(params);
+  const { type, id } = await params;
   return (
     <AutoSaveForm
       savingsType={type}

@@ -9,6 +9,7 @@ import { z } from "zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import { SuccessModal } from "@/components/modals/successmodal";
+import PaymentSelectModal from "../modals/FundModal";
 
 const schema = z.object({
   amount: z
@@ -28,7 +29,7 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [dailyEarning, setDailyEarning] = useState<number>(0);
-
+  const [isOpen, setIsOpen] = useState(false)
 
   const {
     register,
@@ -54,60 +55,64 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
       }),
     });
 
-    setIsSuccessOpen(true);
+    setIsOpen(true)
+
+    setIsSuccessOpen(false);
   };
 
   return (
-    <div className="pt-4">
+    <div className="">
       <HeaderWithBack
-        title={savingsType.replace("-", " ").toUpperCase()}
+        title={savingsType.replace("-", " ")}
         subtitle="Input saving amount"
       />
-    <div className="px-4 pb-6 pt-8">
-    
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
-        <div>
-          <label className="text-sm text-gray-700">Amount to save</label>
-          <input
-            type="text"
-            {...register("amount", {
-              setValueAs: (v) =>
-                v === "" || isNaN(Number(v)) ? undefined : Number(v),
-            })}
-            className="w-full rounded-lg border px-3 py-3 text-sm"
-          />
-          {errors.amount && (
-            <span className="text-red-500 text-sm">{errors.amount.message}</span>
-          )}
-        </div>
+      <div className="px-4 pb-6 pt-4">
 
-         <div className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-2 px-3">
-                  <div className="flex gap-3">
-                    <Image src="/icons/info 1.svg" alt="ticket" width={15} height={15} />
-                    <p className="text-sm text-[#2A2D7C]">
-                      You will earn <span className="font-poppins font-semibold"> ₦{dailyEarning.toLocaleString()}</span> daily
-                    </p>
-                  </div>
-                </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
+          <div>
+            <label className="text-sm text-gray-700">Amount to save</label>
+            <input
+              type="text"
+              {...register("amount", {
+                setValueAs: (v) =>
+                  v === "" || isNaN(Number(v)) ? undefined : Number(v),
+              })}
+              className="w-full rounded-lg border px-3 py-3 text-sm"
+            />
+            {errors.amount && (
+              <span className="text-red-500 text-sm">{errors.amount.message}</span>
+            )}
+          </div>
 
-        <PrimaryButton type="submit" loading={isSubmitting}>
-          Continue
-        </PrimaryButton>
-      </form>
+          <div className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-2 px-3">
+            <div className="flex gap-3">
+              <Image src="/icons/info 1.svg" alt="ticket" width={15} height={15} />
+              <p className="text-sm text-[#2A2D7C]">
+                You will earn <span className="font-poppins font-semibold"> ₦{dailyEarning.toLocaleString()}</span> daily
+              </p>
+            </div>
+          </div>
 
-      <SuccessModal
-        isOpen={isSuccessOpen}
-        onClose={() => {
-          setIsSuccessOpen(false);
-          router.push(`/dashboard/savings/${savingsType}`);
-        }}
-        title="Savings Updated"
-        message="Your savings has been updated successfully."
-        actionLabel="Back"
-        actionHref={`/dashboard/savings/${savingsType}`}
-        iconSrc="/icons/success.svg"
-      />
-    </div>
+          <PrimaryButton type="submit" loading={isSubmitting}>
+            Continue
+          </PrimaryButton>
+        </form>
+
+        <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+
+        <SuccessModal
+          isOpen={isSuccessOpen}
+          onClose={() => {
+            setIsSuccessOpen(false);
+            router.push(`/dashboard/savings/${savingsType}`);
+          }}
+          title="Savings Updated"
+          message="Your savings has been updated successfully."
+          actionLabel="Back"
+          actionHref={`/dashboard/savings/${savingsType}`}
+          iconSrc="/icons/success.svg"
+        />
+      </div>
     </div>
   );
 }

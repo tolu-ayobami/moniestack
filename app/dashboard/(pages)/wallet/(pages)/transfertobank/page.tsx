@@ -14,7 +14,7 @@ export default function FundWalletPage() {
       banks={banks}
       onSubmit={(data) => {
         console.log("Form data:", data);
-        router.push("/dashboard/wallet/input-pin")
+        router.push("/dashboard/input-pin")
         // later → call your API here
       }}
     />

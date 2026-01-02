@@ -1,45 +1,40 @@
-
-import {TransactionType} from "../interface/type"
+import { TransactionType } from "../interface/type";
 
 export const transactions: TransactionType[] = [
   {
     id: 1,
     type: "Deposit",
-    date: "05 Dec 2025",
-    time: "11:30 AM",
-    amount: "₦50,000",
+    createdAt: "2026-01-01T11:30:00Z",
+    amount: 50000,
     wallet: "Main Wallet",
     status: "success",
-    icons:"/icons/div (2).png"
+    icon: "/icons/div (2).png",
   },
   {
     id: 2,
     type: "Withdrawal",
-    date: "04 Dec 2025",
-    time: "03:15 PM",
-    amount: "₦12,000",
+    createdAt: "2025-12-31T15:15:00Z",
+    amount: 12000,
     wallet: "Main Wallet",
     status: "pending",
-    icons:"/icons/div.png"
+    icon: "/icons/div.png",
   },
   {
     id: 3,
     type: "Deposit",
-    date: "03 Dec 2025",
-    time: "09:45 AM",
-    amount: "₦25,000",
+    createdAt: "2025-12-30T09:45:00Z",
+    amount: 25000,
     wallet: "Main Wallet",
     status: "success",
-    icons:"/icons/div (2).png"
+    icon: "/icons/div (2).png",
   },
   {
     id: 4,
     type: "Withdrawal",
-    date: "02 Dec 2025",
-    time: "06:20 PM",
-    amount: "₦8,500",
+    createdAt: "2025-12-28T18:20:00Z",
+    amount: 8500,
     wallet: "Main Wallet",
     status: "failed",
-    icons:"/icons/div.png"
+    icon: "/icons/div.png",
   },
 ];

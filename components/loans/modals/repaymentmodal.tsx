@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from 'react-toastify'
 import { useRouter } from "next/navigation";
-import { RepaymentSchema,repaymentSchema } from "../Schemas";
+import { RepaymentSchema, repaymentSchema } from "../Schemas";
 
 
 export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
@@ -78,7 +78,7 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
 
     if (!isOpen) return null;
     return (
-        <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1">
+        <div className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1">
             <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
 
 

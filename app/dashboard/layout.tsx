@@ -14,14 +14,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         "/dashboard",
         "/dashboard/wallet",
         "/dashboard/savings",
-        "/dashboard/more",
-        "/dashboard/bills",
     ];
 
-    // ROUTES THAT MUST SHOW A **BACK HEADER + BOTTOM NAV**
+    // ROUTES THAT MUST SHOW A  BOTTOM NAV**
     const backHeaderRoutes = [
         "/dashboard/savings/monie-lock",
         "/dashboard/savings/monie-target",
+        "/dashboard/bills",
+        "/dashboard/more",
     ];
 
     const showGeneralHeader = generalHeaderRoutes.includes(pathname);
@@ -42,13 +42,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     </div>
                 )}
 
-                {/* BACK HEADER (Monie-Lock & Monie-Target) */}
+                {/* BACK HEADER  
                 {showBackHeader && (
                     <HeaderWithBack
                         title={pathname.includes("monie-lock") ? "Monie Lock" : "Monie Target"}
                         subtitle="Secure your savings"
                     />
-                )}
+                )}*/}
 
 
                 <main className="flex-1 overflow-y-auto md:pb-4">

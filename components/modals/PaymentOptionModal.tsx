@@ -49,7 +49,6 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
         <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 px-1 backdrop-blur-sm">
             <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
                 <h2 className="text-lg font-semibold text-center text-[#2A2D7C]">Payment Method</h2>
-``
                 <div className="flex flex-col gap-4 mt-6 overflow-y-auto">
 
                     {selectedOption === "wallet" && (
@@ -93,7 +92,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
                                             <p className="text-[#A6A6A6] text-sm">Tap add new card to add card</p>
                                         </div>
                                     </div>
-                                    <Link href="/new-card" className="text-[#007AFF] underline mt-2 text-sm">
+                                    <Link href="/dashboard/new-card" className="text-[#007AFF] underline mt-2 text-sm">
                                         Add card
                                     </Link>
                                 </div>
@@ -102,7 +101,7 @@ const PaymentSelectModal: React.FC<PaymentSelectModalProps> = ({
                     )}
 
                     {selectedOption === "newCard" && (
-                        <Link href="dashboard/loans/new-card" className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg">
+                        <Link href="dashboard/new-card" className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg">
                             <Image src="/images/newcard.png" alt="new card" width={30} height={30} />
                             <p className="font-poppins font-semibold">Add New Card</p>
                         </Link>

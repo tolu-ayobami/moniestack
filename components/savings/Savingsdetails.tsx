@@ -29,8 +29,9 @@ export default function SavingsDetailsPage({
   transactions,
   type,
   routes,
-  joinRoute="/dashboard/savings/promotional-savings"
+  joinRoute = "/dashboard/savings/promotional-savings"
 }: SavingsDetailsProps) {
+  
   const router = useRouter();
 
   const savingsType = title.toLowerCase();
@@ -38,67 +39,72 @@ export default function SavingsDetailsPage({
   const canWithdraw = savingsType === "quick-save";
 
   return (
-    <LayoutWithBottomNav>
+    <div className="">
       <HeaderWithBack title={title} subtitle={subtitle} />
-      <div className="px-4 pb-6">
+      <LayoutWithBottomNav>
 
-        {cardComponent}
+        <div className="px-4 pb-6">
 
-        {type === "savingsdetails" &&
-          <>
-            {routes?.autosave && (
-              <Link href={routes?.autosave}>
-                <div
-                  className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-2 px-3 cursor-pointer"
-                >
-                  <div className="flex gap-3">
-                    <Image src="/icons/ticket.svg" alt="ticket" width={15} height={15} />
-                    <p>Enable Autosave</p>
+          {cardComponent}
+
+          {type === "savingsdetails" &&
+            <>
+              {routes?.autosave && (
+                <Link href={routes?.autosave}>
+                  <div
+                    className="flex justify-between bg-[#E9EFF6] p-1 rounded-lg mt-2 px-3 cursor-pointer"
+                  >
+                    <div className="flex gap-3">
+                      <Image src="/icons/ticket.svg" alt="ticket" width={15} height={15} />
+                      <p>Enable Autosave</p>
+                    </div>
+                    <Image src="/icons/arrowright.svg" alt="ticket" width={15} height={15} />
                   </div>
-                  <Image src="/icons/arrowright.svg" alt="ticket" width={15} height={15} />
-                </div>
-              </Link>
-            )}
-
-            {routes &&
-              (<div className="flex w-full gap-2 mt-8">
-                <Link href={routes?.add} className="w-1/2">
-                  <button className="bg-white flex flex-col gap-2 justify-center rounded-lg p-2 w-full items-center">
-                    <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
-                    <p className="text-[#2A2D7C] text-sm">Add</p>
-                  </button>
                 </Link>
+              )}
 
-                {routes?.withdraw && canWithdraw && (
-                  <Link href={routes?.withdraw} className="w-1/2">
-                    <button
-                      className="w-full bg-gray-100 opacity-50 cursor-not-allowed rounded-lg p-2">
-                      <Image src="/icons/arrow-down.svg" alt="withdraw" width={20} height={20} />
-                      <p className="text-[#2A2D7C] text-sm">Withdraw</p>
+              {routes &&
+                (<div className="flex w-full gap-2 mt-8">
+                  <Link href={routes?.add} className="w-1/2">
+                    <button className="bg-white flex flex-col gap-2 justify-center rounded-lg p-2 w-full items-center">
+                      <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
+                      <p className="text-[#2A2D7C] text-sm">Add</p>
                     </button>
                   </Link>
-                )}
-              </div>
-              )}
-          </>  }
-          
-          {type === "challenge" &&
-          <>
-          <div className="mt-6">
-          <button
-            onClick={() => router.push(joinRoute)}
-            className="w-full bg-[#0D1227] text-white py-3 rounded-lg font-semibold"
-          >
-            Join
-          </button>
-        </div>
-        </>
-          }
 
-        <div data-testid="recent-transactions" className="mt-6">
-          <RecentTransactionsTable transactions={transactions} />
+                  {routes?.withdraw && canWithdraw && (
+                    <Link href={routes?.withdraw} className="w-1/2">
+                      <button
+                        className="w-full bg-gray-100 opacity-50 cursor-not-allowed rounded-lg p-2">
+                        <Image src="/icons/arrow-down.svg" alt="withdraw" width={20} height={20} />
+                        <p className="text-[#2A2D7C] text-sm">Withdraw</p>
+                      </button>
+                    </Link>
+                  )}
+                </div>
+                )}
+            </>}
+
+          {type === "challenge" &&
+            <>
+              <div className="mt-6">
+                <button
+                  onClick={() => router.push(joinRoute)}
+                  className="w-full bg-[#0D1227] text-white py-3 rounded-lg font-semibold"
+                >
+                  Join
+                </button>
+              </div>
+            </>
+          }
+          <h2 className="mt-6 font-poppins font-semibold text-[#858CA0] text-sm  ">
+            Recent Transactions
+          </h2>
+          <div data-testid="recent-transactions" className="mt-4">
+            <RecentTransactionsTable transactions={transactions} />
+          </div>
         </div>
-      </div>
-    </LayoutWithBottomNav>
+      </LayoutWithBottomNav>
+    </div>
   );
 }

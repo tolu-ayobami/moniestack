@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import HeaderWithBack from "@/components/HeaderwithBack";
-import PaymentSelectModal, { Card, PaymentOption } from "@/components/loans/modals/PaymentOptionModal";
+import PaymentSelectModal, { Card, PaymentOption } from "@/components/modals/PaymentOptionModal";
 import { SuccessModal } from "@/components/modals/successmodal";
 
 export default function Page() {
@@ -60,7 +60,7 @@ export default function Page() {
     };
 
     return (
-        <div className="pt-4">
+        <div className="">
             <HeaderWithBack
                 title="Payment Options"
                 subtitle="Select payment option"
@@ -87,7 +87,7 @@ export default function Page() {
                         <p className="font-poppins text-sm">Use saved card</p>
                     </div>
 
-                    <Link href="/dashboard/loans/new-card">
+                    <Link href="/dashboard/new-card">
                         <div className="p-4 flex items-center bg-white border border-gray-100 rounded-lg gap-2 cursor-pointer">
                             <Image src="/images/newcard.png" alt="logo" width={25} height={25} />
                             <p className="font-poppins text-sm">Pay with new card</p>

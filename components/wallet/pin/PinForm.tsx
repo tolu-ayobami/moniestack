@@ -127,7 +127,7 @@ const [isSuccessOpen, setIsSuccessOpen] = useState(false);
         <button
           type="submit"
           disabled={loading || pin.length !== 4}
-          className="w-full mt-8 bg-black text-white py-3 rounded-lg disabled:opacity-50"
+         className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg"
         >
           {loading ? "Processing..." : buttonText}
         </button>

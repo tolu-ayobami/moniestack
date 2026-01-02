@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { SelectModal } from "@/components/loans/modals/Durationmodal";
+import { SelectModal } from "@/components/modals/Durationmodal";
 import { toast } from 'react-toastify';
 import { createLoanSchema, LoanFormData } from "@/components/loans/Schemas";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
@@ -53,7 +53,7 @@ const eligible = Number(searchParams.get("eligible"));
     };
 
     return (
-        <div className="pt-4">
+        <div className="">
             <HeaderWithBack
                 title="Loan Amount"
                 subtitle="Input the amount of your loan"

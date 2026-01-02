@@ -13,8 +13,8 @@ export default function HeaderWithBack({ title, subtitle }: HeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="relative flex items-center justify-center bg-white sticky top-0 w-full py-2 pt-4">
-    
+    <div className="relative flex items-center justify-center bg-white sticky top-0 w-full py-2 pt-4 z-50">
+  
       <button
         onClick={() => router.back()}
         className="absolute left-1 p-2 flex items-center"

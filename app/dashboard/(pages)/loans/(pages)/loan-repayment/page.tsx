@@ -6,7 +6,7 @@ import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { SelectModal } from "@/components/loans/modals/Durationmodal";
+import { SelectModal } from "@/components/modals/Durationmodal";
 import { toast } from 'react-toastify'
 import { Listbox } from "@headlessui/react";
 import { NoticeModal } from "@/components/loans/modals/noticemodal";
@@ -67,14 +67,14 @@ const LoanPage: React.FC = () => {
 
 
     return (
-        <div className="pt-4">
+        <div className="">
              <HeaderWithBack
                 title="Loan Amount"
                 subtitle="Input the amount of your loan"
             />
         <div className=" px-4 pb-6 max-w-md mx-auto">
         
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 mt-12">
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 mt-8">
 
                 <div className="flex flex-col gap-1">
                     <label className="text-sm font-poppins">Loan Duration</label>
@@ -114,7 +114,7 @@ const LoanPage: React.FC = () => {
                         control={control}
                         render={({ field }) => (
                             <Listbox value={field.value || { label: "", price: 0 }} onChange={field.onChange}>
-                                <div className="relative">
+                                <div className="relative ">
                                     <Listbox.Button className="w-full border px-3 py-2 rounded-lg bg-[#DFF5FD] text-left flex justify-between">
                                         {field.value
                                             ? `${field.value.label} - ₦${field.value.price.toLocaleString()}`
@@ -123,7 +123,7 @@ const LoanPage: React.FC = () => {
                                     </Listbox.Button>
 
 
-                                    <Listbox.Options className="absolute mt-1 w-full bg-white border border-[#2A2D7C] border-[0.5px] mb-20 shadow-md z-10">
+                                    <Listbox.Options className="absolute mt-1 w-full bg-white border border-[#2A2D7C] border-[0.5px] mb-40 shadow-md z-10">
                                         {loanDurationsWithPrice.map((item) => (
                                             <Listbox.Option
                                                 key={item.label}

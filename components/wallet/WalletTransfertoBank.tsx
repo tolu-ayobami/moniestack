@@ -55,7 +55,7 @@ export default function WalletTransferForm({
   };
 
   return (
-    <div className="flex items-center justify-center px-4 overflow-hidden bg-white">
+    <div className="flex items-center justify-center px-4 overflow-hidden ">
       <form
         onSubmit={handleSubmit(submit)}
         className="w-full max-w-md space-y-6"
@@ -89,7 +89,7 @@ export default function WalletTransferForm({
             render={({ field }) => (
               <Listbox value={field.value} onChange={field.onChange}>
                 <div className="relative">
-                  <Listbox.Button className="relative w-full cursor-default rounded-lg border px-3 py-3 text-left text-sm focus:outline-none border-gray-300">
+                  <Listbox.Button className="relative bg-white w-full cursor-default rounded-lg border px-3 py-3 text-left text-sm focus:outline-none border-gray-300">
                     <span className="block truncate">
                       {field.value
                         ? banks.find((b) => b.value === field.value)?.label
@@ -166,7 +166,7 @@ export default function WalletTransferForm({
         <button
           type="submit"
           disabled={loading || isSubmitting}
-          className="w-full bg-black text-white py-3 rounded-lg disabled:opacity-50"
+          className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg disabled:opacity-50"
         >
           {loading ? "Processing..." : "Continue"}
         </button>

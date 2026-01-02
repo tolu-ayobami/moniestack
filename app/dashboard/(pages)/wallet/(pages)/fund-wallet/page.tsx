@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
-import PaymentSelectModal from "@/components/wallet/modals/FundModal";
+import PaymentSelectModal from "@/components/modals/FundModal";
 import { useState } from "react";
 
 const schema = z.object({
@@ -53,7 +53,7 @@ export default function AddSavingsForm() {
                 title="Fund Wallet"
                 subtitle="Input Fund amount"
             />
-        <div className="px-4 pb-6 pt-8">
+        <div className="px-4 pb-6 pt-4">
            
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
                 

@@ -10,12 +10,12 @@ import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import { SuccessModal } from "@/components/modals/successmodal";
 import RHFListbox from "@/components/RhflistBox";
 import Image from "next/image";
+import PaymentSelectModal from "../modals/FundModal";
 
 const schema = z.object({
-  amount: z
-    .number()
-    .min(5000, "Minimum eligible amount is ₦5,000")
-    .max(1000000, "Maximum amount is ₦1,000,000"),
+  amount: z.union([z.number({ message: "Amount must be a number" }).min(5000, "Minimum amount is ₦5,000").max(1000000, "Maximum amount is ₦1,000,000"), z.nan()])
+    .refine((val) => !isNaN(val) && val >= 5000, "Minimum amount is ₦5,000"),
+
   duration: z.string().min(1, "Please select a duration"),
 });
 
@@ -30,7 +30,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
-
+  const [isOpen, setIsOpen] = useState(false)
 
   const [hydrated, setHydrated] = React.useState(false);
 
@@ -45,7 +45,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
   } = useForm<AutoSaveFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
-      duration: ""
+      duration: "",
     },
 
     mode: "onChange",
@@ -61,20 +61,20 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
         savingsId,
       }),
     });
+    setIsOpen(true)
 
-    setOpen(true);
+    setOpen(false);
   };
 
   return (
 
-    <div className="pt-4">
-
+    <div className="">
       <HeaderWithBack
         title="Auto Save"
         subtitle="Set up automatic savings"
       />
 
-      <div className="px-4 pb-6 pt-8">
+      <div className="px-4 pb-6 pt-4">
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
 
@@ -82,7 +82,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
             <label className="text-sm">Amount to save</label>
             <input
               {...register("amount", {
-                setValueAs: v => (v === "" ? undefined : Number(v)),
+                valueAsNumber: true,
               })}
               className="w-full rounded-lg border px-3 py-3"
               placeholder="₦0.00"
@@ -113,6 +113,8 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
             Continue
           </PrimaryButton>
         </form>
+
+        <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
 
         <SuccessModal
           isOpen={open}

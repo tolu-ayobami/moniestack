@@ -8,7 +8,7 @@ type BalanceCardProps = {
   amount: number | null;
   loading?: boolean;
   backgroundImage?: string;
-  onFetch?: () => Promise<number>; 
+  onFetch?: () => Promise<number>;
 };
 
 export default function BalanceCard({
@@ -21,8 +21,7 @@ export default function BalanceCard({
 
   return (
     <div className="h-[170px] relative bg-savingscard mt-6 text-white rounded-2xl p-4 md:p-8 w-full max-w-lg mx-auto shadow-lg flex justify-center items-center">
-      
-      
+
       {backgroundImage && (
         <Image
           src={backgroundImage}

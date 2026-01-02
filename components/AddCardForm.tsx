@@ -65,10 +65,10 @@ export default function AddCardForm({
     }
 
     return (
-        <div className="pt-4">
+        <div className="">
             <HeaderWithBack title={title} subtitle={subtitle} />
 
-            <div className="px-4 pb-6">
+            <div className="px-4 pb-6 pt-4">
                 <form onSubmit={handleSubmit(submit)} className="space-y-6 mt-4">
                     <TextInput
                         label="Card Number"

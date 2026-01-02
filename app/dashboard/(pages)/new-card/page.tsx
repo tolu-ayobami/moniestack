@@ -14,7 +14,7 @@ export default function FundWalletAddCardPage() {
       onSubmit={async (data:CardFormType) => {
         console.log("Wallet card:", data);
         // await walletApi.addCard(data)
-        router.push("/dashboard/wallet/create-pin");
+        router.push("/dashboard/create-pin");
       }}
     />
   );
