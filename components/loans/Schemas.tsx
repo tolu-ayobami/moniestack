@@ -106,13 +106,10 @@ export type CardFormType = z.infer<typeof CardSchema>;
 
 //personal-info
 
+//personal-info
 export const personalSchema = z.object({
-    ageConfirmation: z.string().refine(val => val === "yes", {
-        message: "You must be at least 18 years old",
-    }),
-    gender: z.string().refine(val => val === "male" || val === "female", {
-        message: "Select your gender",
-    }),
+    ageConfirmation: z.enum(["yes", "no"]),
+    gender: z.enum(["male", "female"]),
     email: z.string().email("Invalid email address"),
     firstName: z.string().min(2, "First name is required"),
     lastName: z.string().min(2, "Last name is required"),
@@ -121,14 +118,22 @@ export const personalSchema = z.object({
         .string()
         .length(11, "BVN must be exactly 11 digits")
         .regex(/^[0-9]+$/, "BVN must be numeric"),
-    dob: z.string().refine((val) => {
-        const date = new Date(val);
+    dob: z.string().min(1, "Date of birth is required").refine((val) => {
+        const birthDate = new Date(val);
         const today = new Date();
-        const age = today.getFullYear() - date.getFullYear();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
         return age >= 18;
     }, { message: "You must be at least 18 years old" }),
+}).refine((data) => data.ageConfirmation === "yes", {
+    message: "You must be at least 18 years old",
+    path: ["ageConfirmation"],
 });
-
 
 export type personalinfoform = z.infer<typeof personalSchema>;
 

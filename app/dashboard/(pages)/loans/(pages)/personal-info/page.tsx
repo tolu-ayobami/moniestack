@@ -3,7 +3,6 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ClipLoader from "react-spinners/ClipLoader";
 import PhoneInput from "react-phone-input-2";
@@ -23,30 +22,27 @@ const Page = () => {
     const [verify, setVerify] = useState(false)
 
     const [bvnValidated, setBvnValidated] = useState(false);
-
-    const {
-        register,
-        handleSubmit,
-        formState: { errors, isSubmitting, isValid },
-        watch,
-        setValue,
-        control,
-    } = useForm<personalinfoform>({
-        resolver: zodResolver(personalSchema),
-        mode: "onChange",
-        defaultValues: {
-            phone: "",
-            ageConfirmation: "",
-            gender: "",
-            email: "",
-            firstName: "",
-            lastName: "",
-            bvn: "",
-            dob: "",
-        }
-
-    });
-
+const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid },
+    watch,
+    setValue,
+    control,
+} = useForm<personalinfoform>({  
+    resolver: zodResolver(personalSchema),
+    mode: "onChange",
+    defaultValues: {
+        phone: "",
+        ageConfirmation: "yes",
+        gender: "male",
+        email: "",
+        firstName: "",
+        lastName: "",
+        bvn: "",
+        dob: "",
+    }satisfies Partial<personalinfoform> 
+});
     const watchAge = watch("ageConfirmation");
 
 
