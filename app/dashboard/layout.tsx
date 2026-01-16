@@ -30,7 +30,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return (
         <div className="h-screen flex bg-moniestack-gradient">
 
-            <div className="hidden md:block w-64 border-r bg-white">
+            <div className="hidden md:block w-64  border-r bg-white">
                 <Sidebar />
             </div>
 

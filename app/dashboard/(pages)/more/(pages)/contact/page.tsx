@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function ContactScreen() {
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen">
+    <div className=" mx-auto bg-white min-h-screen">
       <HeaderWithBack title="Contact Us" subtitle="Lorem ipsum dolor sit amet" />
 
       <div className="px-4 mt-5">
@@ -50,7 +50,7 @@ export default function ContactScreen() {
           </div>
         </div>
 
-        <button className="fixed bottom-6 left-4 right-4 max-w-md mx-auto bg-blue-950 text-white py-3 rounded">
+        <button className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-blue-950 text-white py-3 rounded">
           Continue
         </button>
       </div>

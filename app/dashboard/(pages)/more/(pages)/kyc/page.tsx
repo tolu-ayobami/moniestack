@@ -54,7 +54,7 @@ export default function KycVerificationScreen() {
   };
 
   return (
-    <div className="max-w-md mx-auto  min-h-screen pb-24">
+    <div className=" mx-auto  min-h-screen pb-24">
       <HeaderWithBack title="KYC Verification" subtitle="Lorem ipsum dolor sit amet" />
 
       <div className="px-4 mt-5">
@@ -157,7 +157,7 @@ export default function KycVerificationScreen() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="fixed bottom-6 left-4 right-4 max-w-md mx-auto bg-blue-950 text-white py-3 rounded disabled:opacity-50"
+            className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-blue-950 text-white py-3 rounded disabled:opacity-50"
           >
             {isSubmitting ? 'Submitting...' : 'Submit'}
           </button>

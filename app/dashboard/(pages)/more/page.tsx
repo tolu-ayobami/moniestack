@@ -35,7 +35,7 @@ export default function MoreList() {
 
         </div>
 
-        <div className='mt-6 flex flex-wrap justify-between items-center'>
+        <div className='mt-6 grid grid-cols-2 gap-2 items-center'>
           {moreLinks.map((item) => (
             <MoreItem
               key={item.href}
@@ -46,7 +46,7 @@ export default function MoreList() {
           ))}
         </div>
 
-        <div className="float-right flex flex-col gap-2 shadow-lg px-4 py-6 justify-center items-center w-40">
+        <div className="float-right flex flex-col gap-2 shadow-lg px-4 py-6 justify-center items-center w-[50%]">
           <Image src="/icons/logout.svg" alt="logout" width={30} height={30} />
           <span className="text-xs">Logout</span>
         </div>

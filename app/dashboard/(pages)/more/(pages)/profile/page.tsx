@@ -3,8 +3,7 @@ import ProfileForm from '@/components/more/Profile/Form'
 
 const Page = () => {
   return (
-    <div>
-      
+    <div >
       <ProfileForm />
     </div>
   )

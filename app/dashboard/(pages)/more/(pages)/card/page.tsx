@@ -26,28 +26,29 @@ export default function CardsScreen() {
   };
 
   return (
-    <div className="max-w-md mx-auto  min-h-screen">
+    <div className="mx-auto  min-h-screen">
 
       <HeaderWithBack title="Cards" subtitle="Lorem ipsum dolor acrt" />
 
       <div className="p-4 mt-8">
 
-        <div className="flex flex-col gap-4 bg-[#2A2D7C] rounded-xl py-6 px-6 text-white mb-6">
+        <div className="flex flex-col gap-4 bg-[#293D88] rounded-2xl py-6 px-6 text-white mb-6 max-w-lg ">
           <div className="flex justify-between items-start ">
-            <div className="w-10 h-8 bg-yellow-400 rounded"></div>
-            <span className="text-xs">VISA</span>
+            <Image src="/icons/Chip.png" alt="chip" width={50} height={50}/>
+             <Image src="/icons/Mastercard.png" alt="master" width={45} height={45}/>
           </div>
-          <div className="text-lg tracking-wider ">
-            **** **** **** 1234
+          <div className="flex items-center gap-4">
+            <p className="text-3xl">****  ****  **** </p>
+            <p className="text-xl mb-2">1234</p>
           </div>
-          <div className="flex justify-between text-sm">
+          <div className="flex justify-between items-center ">
             <div>
-              <div className="text-xs opacity-80 mb-1">Cardholder Name</div>
-              <div>Kingsley Chukwuemeka</div>
+              <p className="text-[9px] opacity-80 mb-1">Cardholder Name</p>
+              <p className="text-md font-semibold">Kingsley Chukwuemeka</p>
             </div>
-            <div>
-              <div className="text-xs opacity-80 mb-1">Expiry Date</div>
-              <div>01/22</div>
+            <div className="flex flex-col items-end">
+              <p className="text-[10px] opacity-80 mb-1">Expiry Date</p>
+              <p className="font-noto text-2xl float-left">01/22</p>
             </div>
           </div>
         </div>
@@ -60,7 +61,7 @@ export default function CardsScreen() {
           <Image src="/icons/plus.svg" alt="add" width={28} height={28} />
         </button>
         
-        <div className="fixed bottom-6 left-0 right-4 flex flex-col gap-4 w-full px-4">
+        <div className="fixed bottom-6 left-0 right-4 flex flex-col gap-4 max-w-lg m-auto px-4">
           <button
             onClick={handleGetCard}
             className=" bg-blue-950 text-white py-3 rounded"

@@ -54,7 +54,7 @@ export default function ChangePinScreen() {
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen">
+    <div className="mx-auto min-h-screen">
       <HeaderWithBack title="Reset Pin" subtitle="Lorem ipsum dolor acrt" />
       <div className="p-4 pt-12">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -124,7 +124,7 @@ export default function ChangePinScreen() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg">
+            className="fixed bottom-6 left-4 right-4 max-w-lg m-auto bg-black text-white py-3 rounded-lg">
           
             {isSubmitting ? 'Processing...' : 'Continue'}
           </button>

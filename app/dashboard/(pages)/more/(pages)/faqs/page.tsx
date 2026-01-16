@@ -57,7 +57,7 @@ export default function FaqsScreen() {
   };
 
   return (
-    <div className="max-w-md mx-auto  min-h-screen pb-24">
+    <div className=" mx-auto  min-h-screen pb-24">
       <HeaderWithBack title="Faqs" subtitle="Provide the necessary details" />
 
       <div className="px-4 mt-5">
@@ -92,7 +92,7 @@ export default function FaqsScreen() {
 
         <button
           onClick={handleSupport}
-          className="fixed bottom-6 left-4 right-4 max-w-md mx-auto bg-blue-950 text-white py-3 rounded"
+          className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto m-auto bg-blue-950 text-white py-3 rounded"
         >
           Support
         </button>
