@@ -63,7 +63,7 @@ export default function TvFormPage() {
 
 
                 <label className="text-xs text-gray-500">Bill type</label>
-                <select {...register("billType")} className="w-full border py-3 mb-6 outline-none px-3">
+                <select {...register("billType")} className="w-full border bg-white py-3 mb-6 outline-none px-3">
                     <option value="DSTV Compact">DSTV Compact</option>
                     <option value="DSTV Compact + HDPVR/XtraView">
                         DSTV Compact + HDPVR/XtraView

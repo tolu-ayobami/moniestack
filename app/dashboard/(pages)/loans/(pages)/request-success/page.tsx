@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const Page = () => {
     return (
-        <div className="bg-[#0D1227] p-2 flex flex-col items-center justify-center gap-10 min-h-screen">
+        <div className="bg-[#0D1227] p-2 flex flex-col items-center justify-center gap-10 h-screen">
 
             <div className="flex flex-col items-center text-white text-center">
                 <h1 className="font-poppins text-white text-2xl">Request Successful</h1>

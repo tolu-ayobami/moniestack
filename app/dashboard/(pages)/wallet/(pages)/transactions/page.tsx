@@ -31,7 +31,7 @@ export default function TransactionHistoryPage() {
         subtitle="Lorem ipsum dolor acrt"
       />
 
-      <div className="min-h-screen bg-gray-50 p-4">
+      <div className="h-screen bg-gray-50 p-4">
         
         <button
           onClick={() => setShowFilter(true)}

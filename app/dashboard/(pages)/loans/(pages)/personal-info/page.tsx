@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ClipLoader from "react-spinners/ClipLoader";
-import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { useMutation } from "@tanstack/react-query";
 import { Listbox } from "@headlessui/react";
@@ -15,6 +14,7 @@ import { personalSchema, personalinfoform } from '@/components/loans/Schemas';
 import HeaderWithBack from '@/components/HeaderwithBack';
 import TextInput from '@/features/(auth)/components/TextInput';
 import PrimaryButton from '@/features/(auth)/components/PrimaryButtons';
+import PhoneInputField from '@/features/(auth)/components/PhoneInput';
 
 const ageConfirmation = ["yes", "no"];
 
@@ -22,27 +22,27 @@ const Page = () => {
     const [verify, setVerify] = useState(false)
 
     const [bvnValidated, setBvnValidated] = useState(false);
-const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting, isValid },
-    watch,
-    setValue,
-    control,
-} = useForm<personalinfoform>({  
-    resolver: zodResolver(personalSchema),
-    mode: "onChange",
-    defaultValues: {
-        phone: "",
-        ageConfirmation: "yes",
-        gender: "male",
-        email: "",
-        firstName: "",
-        lastName: "",
-        bvn: "",
-        dob: "",
-    }satisfies Partial<personalinfoform> 
-});
+    const {
+        register,
+        handleSubmit,
+        formState: { errors, isSubmitting, isValid },
+        watch,
+        setValue,
+        control,
+    } = useForm<personalinfoform>({
+        resolver: zodResolver(personalSchema),
+        mode: "onChange",
+        defaultValues: {
+            phone: "",
+            ageConfirmation: "yes",
+            gender: "male",
+            email: "",
+            firstName: "",
+            lastName: "",
+            bvn: "",
+            dob: "",
+        } satisfies Partial<personalinfoform>
+    });
     const watchAge = watch("ageConfirmation");
 
 
@@ -96,12 +96,9 @@ const {
         router.push("/dashboard/loans/employment-details")
     };
 
-
-
-
     const router = useRouter()
     return (
-        <div className='pt-4'>
+        <div className=''>
             <HeaderWithBack
                 title="Personal Information"
                 subtitle="Fill the details below to apply for loan"
@@ -146,7 +143,6 @@ const {
                         )}
                     </div>
 
-
                     {watchAge === "yes" && (
                         <div className='flex gap-2'>
                             <Image src="/icons/info 1.svg" alt='logo' width={20} height={20} />
@@ -154,56 +150,34 @@ const {
                         </div>
                     )}
 
-
-
-
-                    <div className="flex flex-col space-y-1">
-                        <label className="text-sm text-gray-700 font-poppins">Email</label>
-                        <input
-                            type="email"
-                            id='email'
-                            {...register("email")}
-                            placeholder="tolu@gmail.com"
-                            className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none"
-                        />
-                        {errors.email && <span className="text-red-500 text-sm">{errors.email.message}</span>}
-                    </div>
+                    <TextInput
+                        label="Email"
+                        placeholder="you@example.com"
+                        error={errors.email}
+                        register={register("email")}
+                    />
 
                     <div className="flex gap-2">
                         <TextInput
                             label="First Name"
-                            placeholder="Tolu"
+                            placeholder="firstname"
                             error={errors.firstName}
                             register={register("firstName")}
                         />
 
                         <TextInput
                             label="Last Name"
-                            placeholder="Ayobami"
+                            placeholder="lastname"
                             error={errors.lastName}
                             register={register("lastName")}
                         />
                     </div>
 
-                    <div className="flex flex-col space-y-1">
-                        <label htmlFor="email" className="text-sm  text-gray-700 font-poppins">
-                            Phone number
-                        </label>
-
-                        <PhoneInput
-                            data-testid="phonenumber"
-                            country={'ng'}
-                            value={watch("phone")}
-                            onChange={(value) => setValue("phone", value, { shouldValidate: true })}
-                            containerClass="w-full mt-2 bg-white"
-                            inputClass="!w-full px-3 py-5 !rounded-md border outline-none text-sm"
-                            buttonClass="!rounded-md bg-white"
-                            dropdownClass="text-sm bg-white"
-                        />
-                        {errors.phone && <span className="text-red-500 text-sm">{errors.phone.message}</span>}
-
-                    </div>
-
+                    <PhoneInputField
+                        value={watch("phone")}
+                        onChange={(v) => setValue("phone", v, { shouldValidate: true })}
+                        error={errors.phone}
+                    />
 
                     <div className="flex flex-col space-y-1">
                         <label className="text-sm text-gray-700 font-poppins">BVN</label>
@@ -238,7 +212,7 @@ const {
                     <div className='flex gap-2'>
                         <div className=" w-full flex flex-col space-y-1">
                             <label className="text-sm text-gray-700 font-poppins">Gender</label>
-                            <select data-testid="gender" {...register("gender")} className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none">
+                            <select data-testid="gender" {...register("gender")} className="w-full bg-white rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none">
                                 <option value="">Select an option</option>
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
@@ -247,19 +221,16 @@ const {
                         </div>
 
 
-                        <div className="w-full flex flex-col space-y-1">
-                            <label className="text-sm text-gray-700 font-poppins">Date of birth</label>
-                            <input
+                        <div className="w-full min-w-0">
+                            <TextInput
+                                label="Date of Birth"
                                 type="date"
-                                id="dob"
-                                {...register("dob")}
-                                className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none"
+                                placeholder="mm/dd/yyy"
+                                error={errors.dob}
+                                register={register("dob")}
                             />
-                            {errors.dob && <span className="text-red-500 text-sm">{errors.dob.message}</span>}
                         </div>
                     </div>
-
-
                     <PrimaryButton type="submit" loading={isSubmitting}>
                         Continue
                     </PrimaryButton>

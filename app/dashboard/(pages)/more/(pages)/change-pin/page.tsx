@@ -71,7 +71,7 @@ export default function ChangePinScreen() {
                 onClick={() => setShowOldPin(!showOldPin)}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
-                {showOldPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                {showOldPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
               </button>
             </div>
             {errors.oldPin && (
@@ -92,7 +92,7 @@ export default function ChangePinScreen() {
                 onClick={() => setShowNewPin(!showNewPin)}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
-                {showNewPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+               {showNewPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
               </button>
             </div>
             {errors.newPin && (
@@ -113,7 +113,7 @@ export default function ChangePinScreen() {
                 onClick={() => setShowConfirmPin(!showConfirmPin)}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
-                {showConfirmPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                {showConfirmPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
               </button>
             </div>
             {errors.confirmNewPin && (

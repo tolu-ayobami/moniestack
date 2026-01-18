@@ -63,7 +63,7 @@ export default function ElectricityFormPage() {
 
 
                 <label className="text-xs text-gray-500">Bill type</label>
-                <select {...register("billType")} className="w-full border py-3 mb-6 outline-none px-3">
+                <select {...register("billType")} className="w-full bg-white  border py-3 mb-6 outline-none px-3">
                     <option value="Prepaid">Prepaid</option>
                     <option value="Postpaid">Postpaid</option>
                 </select>

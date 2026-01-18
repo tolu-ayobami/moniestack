@@ -13,7 +13,7 @@ const Page = () => {
 
 
     return (
-        <div className='pt-4'>
+        <div className=''>
 
         <HeaderWithBack
                 title="Loan Types"

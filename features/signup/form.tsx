@@ -73,14 +73,14 @@ export default function SignupForm() {
                 <div className="flex flex-1 w-full gap-3 ">
                     <TextInput
                         label="First Name"
-                        placeholder="Tolu"
+                        placeholder="firstname"
                         error={errors.firstName}
                         register={register("firstName")}
                     />
 
                     <TextInput
                         label="Last Name"
-                        placeholder="Ayobami"
+                        placeholder="lastname"
                         error={errors.lastName}
                         register={register("lastName")}
                     />
@@ -104,6 +104,7 @@ export default function SignupForm() {
                     <div className="w-1/2 min-w-0">
                         <TextInput
                             label="NIN"
+                            type="number"
                             placeholder="747447657"
                             error={errors.nin}
                             register={register("nin")}
@@ -114,6 +115,7 @@ export default function SignupForm() {
                         <TextInput
                             label="Date of Birth"
                             type="date"
+                            placeholder="mm/dd/yyy"
                             error={errors.dob}
                             register={register("dob")}
                         />

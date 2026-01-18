@@ -98,7 +98,7 @@ export default function DataAirtimeFormPage() {
                 <label className="text-xs text-gray-500 mt-4 block">Bill type</label>
                 <select
                     {...register("billType")}
-                    className="w-full border py-3 outline-none px-3"
+                    className="w-full border bg-white py-3 outline-none px-3"
                 >
                     <option value="Airtime">Airtime</option>
                     <option value="Data">Data</option>
@@ -111,7 +111,7 @@ export default function DataAirtimeFormPage() {
                         <label className="text-xs text-gray-500 block">Select Data Plan</label>
                         <select
                             {...register("dataPlan")}
-                            className="w-full border py-3 outline-none px-3"
+                            className="w-full border bg-white py-3 outline-none px-3"
                         >
                             <option value="">Select plan</option>
                             {dataPlans.map((plan) => (

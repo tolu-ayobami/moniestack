@@ -20,9 +20,9 @@ export default function BillsPage() {
     <>
       <HeaderWithBack title="Bills" subtitle="Lorem ipsum dolor acrt" />
 
-      <div className="min-h-screen bg-[#F7F9FC] px-4 pb-10 mt-6">
+      <div className="h-screen bg-[#F7F9FC] px-4 pb-10 mt-6">
 
-        <div className="flex items-center gap-2 mb-4 bg-gray-100 px-3 rounded-lg">
+        <div className="flex items-center gap-2 mb-4 bg-gray-100 px-3 rounded-lg bg-white">
           <Image
             src="/icons/search.svg"
             alt="search"
@@ -34,7 +34,7 @@ export default function BillsPage() {
             placeholder="Search for anything"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg bg-gray-100 text-sm outline-none"
+            className="w-full px-4 py-3 rounded-lg bg-gray-100 bg-white text-sm outline-none"
           />
         </div>
 

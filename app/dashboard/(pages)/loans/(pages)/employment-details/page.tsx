@@ -43,70 +43,72 @@ const Page = () => {
 
     const router = useRouter()
     return (
-        <div className="pt-4">
-             <HeaderWithBack
+        <div className="">
+            <HeaderWithBack
                 title="Employment Details"
                 subtitle="Fill the details below to apply for loan"
             />
-        <div className='px-4 pb-6'>
-    
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-6">
+            <div className='px-4 pb-6'>
 
-                <RHFListbox
-                    control={control}
-                    name="organization"
-                    label="Name of Organization"
-                    placeholder="Select organization"
-                    options={organizations}
-                    errors={errors}
-                />
+                <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-6">
 
-                <TextInput
-                    label="Name of Employer"
-                    placeholder="Tolu Ayobami"
-                    error={errors.employerName}
-                    register={register("employerName")}
-                />
+                    <RHFListbox
+                        control={control}
+                        name="organization"
+                        label="Name of Organization"
+                        placeholder="Select organization"
+                        options={organizations}
+                        errors={errors}
+                    />
 
-                <div className="w-full flex justify-between gap-3">
-                    <div className="w-1/2 min-w-0">
-                        <TextInput
-                            label="Start Date"
-                            type="date"
-                            error={errors.startDate}
-                            register={register("startDate")}
-                        />
+                    <TextInput
+                        label="Name of Employer"
+                        placeholder="Tolu Ayobami"
+                        error={errors.employerName}
+                        register={register("employerName")}
+                    />
+
+                    <div className="w-full flex justify-between gap-3">
+                        <div className="w-1/2 min-w-0">
+                            <TextInput
+                                label="Start Date"
+                                type="date"
+                                placeholder="mm/dd/yyy"
+                                error={errors.startDate}
+                                register={register("startDate")}
+                            />
+                        </div>
+                        <div className="w-1/2 min-w-0 ">
+                            <TextInput
+                                label="End Date"
+                                type="date"
+                                placeholder="mm/dd/yyy"
+                                error={errors.endDate}
+                                register={register("endDate")}
+                            />
+                        </div>
                     </div>
-                    <div className="w-1/2 min-w-0 ">
-                        <TextInput
-                            label="End Date"
-                            type="date"
-                            error={errors.endDate}
-                            register={register("endDate")}
-                        />
-                    </div>
-                </div>
 
-                <TextInput
-                    label="Position Held"
-                    placeholder="Manager"
-                    error={errors.positionHeld}
-                    register={register("positionHeld")}
-                />
+                    <TextInput
+                        label="Position Held"
+                        placeholder="Manager"
+                        error={errors.positionHeld}
+                        register={register("positionHeld")}
+                    />
 
-                <TextInput
-                    label="Industry"
-                    placeholder="Healthcare"
-                    error={errors.industry}
-                    register={register("industry")}
-                />
+                    <TextInput
+                        label="Industry"
+                        placeholder="Healthcare"
+                        error={errors.industry}
+                        register={register("industry")}
+                    />
 
-                <PrimaryButton type="submit" loading={isSubmitting}>
-                    Continue
-                </PrimaryButton>
-            </form>
+                    <PrimaryButton type="submit" loading={isSubmitting}>
+                        Continue
+                    </PrimaryButton>
+                </form>
 
-        </div>
+            </div>
         </div>
     )
 }

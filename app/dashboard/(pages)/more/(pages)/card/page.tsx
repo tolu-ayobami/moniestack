@@ -26,7 +26,7 @@ export default function CardsScreen() {
   };
 
   return (
-    <div className="mx-auto  min-h-screen">
+    <div className="h-screen">
 
       <HeaderWithBack title="Cards" subtitle="Lorem ipsum dolor acrt" />
 
@@ -61,7 +61,7 @@ export default function CardsScreen() {
           <Image src="/icons/plus.svg" alt="add" width={28} height={28} />
         </button>
         
-        <div className="fixed bottom-6 left-0 right-4 flex flex-col gap-4 max-w-lg m-auto px-4">
+        <div className="fixed bottom-6 left-0 right-0 flex flex-col gap-4 max-w-lg m-auto px-4">
           <button
             onClick={handleGetCard}
             className=" bg-blue-950 text-white py-3 rounded"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +10,8 @@ import { toast } from 'react-toastify';
 import { createLoanSchema, LoanFormData } from "@/components/loans/Schemas";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import HeaderWithBack from "@/components/HeaderwithBack";
+import { ScheduleModal } from "@/components/loans/modals/repayment_shedule";
+import { NoticeModal } from "@/components/loans/modals/noticemodal";
 
 const loanDurations = ["1 month", "3 months", "6 months", "12 months"];
 
@@ -17,18 +19,29 @@ const min = 5000;
 const max = 30000;
 const eligible = 25000;
 
+// Interest rate
+const INTEREST_RATE = 0.07; // 7% interest
+
 const loanSchema = createLoanSchema(min, max);
+
+interface RepaymentScheduleItem {
+    month: number;
+    amount: number;
+}
 
 const LoanPage: React.FC = () => {
 
     const searchParams = useSearchParams();
-    {/*
+        {/*
 const min = Number(searchParams.get("min"));
 const max = Number(searchParams.get("max"));
 const eligible = Number(searchParams.get("eligible"));
 */}
     const router = useRouter();
     const [isDurationModalOpen, setIsDurationModalOpen] = useState(false);
+    const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+
+    const [isNoticeOpen, setIsNoticeOpen] = useState(false);
 
     const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } =
         useForm<LoanFormData>({
@@ -44,12 +57,31 @@ const eligible = Number(searchParams.get("eligible"));
     const watchAmount = watch("loanAmount");
     const watchDuration = watch("duration");
 
+    // Calculate repayment schedule
+    const repaymentSchedule = useMemo(() => {
+        if (!watchAmount || !watchDuration) return [];
+
+        const amount = Number(watchAmount);
+        const months = parseInt(watchDuration);
+        const totalWithInterest = amount + (amount * INTEREST_RATE);
+        const monthlyPayment = Math.round(totalWithInterest / months);
+
+        return Array.from({ length: months }, (_, index) => ({
+            month: index + 1,
+            amount: monthlyPayment,
+        }));
+    }, [watchAmount, watchDuration]);
+
     const onSubmit = async (data: LoanFormData) => {
         const loanAmountNum = Number(data.loanAmount);
-        console.log("Submitting", { ...data, loanAmount: loanAmountNum });
+        console.log("Submitting", { 
+            ...data, 
+            loanAmount: loanAmountNum,
+            repaymentSchedule
+        });
         toast.success("Successful");
         await new Promise((resolve) => setTimeout(resolve, 1500));
-        router.push("/dashboard/loans/loan-repayment");
+          setIsNoticeOpen(true)
     };
 
     return (
@@ -115,12 +147,12 @@ const eligible = Number(searchParams.get("eligible"));
                     )}
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="w-full flex flex-col gap-1">
                     <label className="text-sm font-poppins">Repayment Start Date</label>
                     <input
                         type="date"
                         min={new Date().toISOString().split("T")[0]}
-                        className="border px-3 py-3 rounded-lg outline-none"
+                        className="border px-3 py-3 rounded-lg outline-none bg-white w-full"
                         {...register("repaymentDate")}
                     />
                     {errors.repaymentDate && (
@@ -128,11 +160,28 @@ const eligible = Number(searchParams.get("eligible"));
                     )}
                 </div>
 
+               
+                <div className="flex flex-col gap-1">
+                    <label className="text-sm font-poppins">Repayment Schedule</label>
+                    <button
+                        type="button"
+                        onClick={() => watchDuration && setIsScheduleModalOpen(true)}
+                        disabled={!watchDuration}
+                        className="w-full border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-white disabled:bg-gray-50"
+                    >
+                        <span className={watchDuration ? "text-black" : "text-gray-400"}>
+                            {watchDuration ? `${watchDuration.split(' ')[0]} months` : "Select duration first"}
+                        </span>
+                        <ChevronDownIcon className="w-5 h-5 text-gray-500" />
+                    </button>
+                </div>
+
                 <PrimaryButton type="submit" loading={isSubmitting}>
                     Apply
                 </PrimaryButton>
             </form>
 
+         
             <SelectModal
                 isOpen={isDurationModalOpen}
                 onClose={() => setIsDurationModalOpen(false)}
@@ -142,7 +191,17 @@ const eligible = Number(searchParams.get("eligible"));
                     setValue("duration", duration, { shouldValidate: true })
                 }
             />
+
+            
+            <ScheduleModal
+                isOpen={isScheduleModalOpen}
+                onClose={() => setIsScheduleModalOpen(false)}
+                duration={watchDuration}
+                schedule={repaymentSchedule}
+            />
         </div>
+
+        <NoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
         </div>
     );
 };

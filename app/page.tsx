@@ -46,8 +46,8 @@ export default function Page() {
               initial="hidden"
               animate="show"
             >
-              <h1 className="text-[24px] font-semibold font-poppins">Welcome to</h1>
-              <h1 className="text-[24px] font-semibold font-poppins">Moniestack</h1>
+              <h1 className="text-[24px] font-semibold font-poppins">Welcome to Moniestack</h1>
+              
             </motion.div>
 
             <p className="font-poppins text-sm text-gray-600">

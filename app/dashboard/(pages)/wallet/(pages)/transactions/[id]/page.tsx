@@ -35,7 +35,7 @@ export default function TransactionReceiptPage({
         <div className="">
             <HeaderWithBack title="Receipt" subtitle="Lorem ipsum dolor acrt" />
 
-            <div className="min-h-screen bg-gray-50 px-2">
+            <div className="h-screen bg-gray-50 px-2">
 
                 <div className=" rounded-lg p-4 space-y-4 ">
                     <div className="border-b-[1px] py-2">
@@ -82,18 +82,21 @@ export default function TransactionReceiptPage({
                     </div>
                 </div>
 
-                <div className="mt-6 space-y-3 px-3">
-                    <button onClick={() => router.push("/dashboard/wallet/transfertobank")} className="w-fit px-6 m-auto flex justify-center items-center border border-gray-600 rounded-md py-2 mb-6">
-                        <Image src="/icons/Send.svg" alt="transfer" width={20} height={20} className="inline-block mr-2" />
-                        Transfer
+                <div className="fixed bottom-0 left-0 right-0 flex items-center justify-center gap-3 px-3 pb-6">
+                    <button
+                        onClick={() => router.push("/dashboard/wallet/transfertobank")}
+                        className="flex items-center justify-center gap-2 border border-gray-600 rounded-md px-4 py-2"
+                    >
+                        <Image src="/icons/Send.svg" alt="transfer" width={20} height={20} />
+                        Transfer Again
                     </button>
-                    <button className="mb-3 fixed bottom-6 left-4 right-4 bg-[#0D1227]  text-white rounded-md py-3">
+                    <button className="bg-[#0D1227] text-white rounded-md px-5 py-2">
                         Share receipt
                     </button>
                 </div>
             </div>
 
-    
+
         </div>
     );
 }
