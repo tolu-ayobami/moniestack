@@ -3,19 +3,20 @@ import { use } from "react";
 import SavingsDetailsPage from "@/components/savings/Savingsdetails";
 import SavingsCard from "@/components/savings/cards/Quicksavecard";
 import { transactions } from "@/utils/transaction";
+import { savingdetails } from "@/utils/savingsdata";
 
-export default function MonieTargetDetails({params
+
+export default function MonieLockDetails({ params
 }: {
-  params: Promise<{ id: string }>;
+    params: Promise<{ id: string }>;
 }) {
     const { id } = use(params);
 
-    const saving = transactions.find((item) => item.id.toString() === id);
+    const saving = savingdetails.find((item) => item.id.toString() === id);
 
     if (!saving) return <p className="p-4">Saving not found</p>;
 
-    
-  const type = saving.type || "monie-target";
+    const type = saving.title
 
     return (
         <SavingsDetailsPage
@@ -23,7 +24,7 @@ export default function MonieTargetDetails({params
             subtitle="Instant savings"
             cardComponent={
                 <SavingsCard
-                    title="Grinder"
+                    title={type}
                     balance={120000}
                     interest={5000}
                     percentage="12"
