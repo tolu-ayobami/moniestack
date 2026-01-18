@@ -16,9 +16,9 @@ export default function PhoneInputField({ value, onChange, error }: Props) {
         Phone Number
       </label>
 
-      {/* SINGLE BORDER */}
+      
       <div
-        className={`mt-2 w-full rounded-md py-1 border bg-white overflow-hidden
+        className={`mt-2 w-full rounded-md py-1 border bg-white 
           ${error ? "border-red-500" : "border-gray-300 focus-within:border-blue-500"}
         `}
       >
@@ -28,9 +28,9 @@ export default function PhoneInputField({ value, onChange, error }: Props) {
           onChange={onChange}
           enableSearch
           containerClass="!w-full "
-          inputClass="!w-full px-3 py-5 text-sm !border-0 !outline-none"
+          inputClass="!w-full px-3 py-5 text-sm !border-0 !outline-none text-sm"
           buttonClass="!border-0 !bg-transparent"
-          dropdownClass="text-sm bg-white shadow-md"
+          dropdownClass="text-sm bg-white shadow-md z-50 "
         />
       </div>
 
