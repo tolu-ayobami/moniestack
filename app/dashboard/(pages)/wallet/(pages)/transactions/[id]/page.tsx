@@ -85,15 +85,17 @@ export default function TransactionReceiptPage({
                 <div className="fixed bottom-0 left-0 right-0 flex items-center justify-center gap-3 px-3 pb-6">
                     <button
                         onClick={() => router.push("/dashboard/wallet/transfertobank")}
-                        className="flex items-center justify-center gap-2 border border-gray-600 rounded-md px-4 py-2"
+                        className="flex w-44 items-center justify-center gap-2 rounded-md border border-gray-600 py-2"
                     >
                         <Image src="/icons/Send.svg" alt="transfer" width={20} height={20} />
                         Transfer Again
                     </button>
-                    <button className="bg-[#0D1227] text-white rounded-md px-5 py-2">
+
+                    <button className="flex w-44 items-center justify-center rounded-md bg-[#0D1227] py-2 text-white">
                         Share receipt
                     </button>
                 </div>
+
             </div>
 
 

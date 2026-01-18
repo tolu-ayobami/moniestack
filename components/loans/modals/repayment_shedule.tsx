@@ -35,7 +35,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
     return (
         <div 
-            className="fixed inset-0 bg-transparent flex items-end justify-center z-50"
+             className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1"
             onClick={onClose}
         >
             <div
@@ -53,7 +53,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                 </h2>
 
                 {/* Schedule list */}
-                <div className="max-h-[400px] overflow-y-auto">
+                <div className="max-h-[400px] overflow-y-auto scrollbar-hide">
                     {schedule.map((item, index) => (
                         <div key={item.month}>
                             <div className="py-4 flex justify-between items-center">

@@ -116,7 +116,7 @@ const Page = () => {
                             render={({ field }) => (
                                 <Listbox value={field.value} onChange={field.onChange}>
                                     <div className="relative">
-                                        <Listbox.Button className="w-full border px-3 py-2 rounded-lg text-left flex justify-between">
+                                        <Listbox.Button className="w-full bg-white border px-3 py-2 rounded-lg text-left flex justify-between">
                                             {field.value || "Select "}
                                             <ChevronDownIcon className="w-5 h-5 text-gray-500" />
                                         </Listbox.Button>
@@ -212,7 +212,7 @@ const Page = () => {
                     <div className='flex gap-2'>
                         <div className=" w-full flex flex-col space-y-1">
                             <label className="text-sm text-gray-700 font-poppins">Gender</label>
-                            <select data-testid="gender" {...register("gender")} className="w-full bg-white rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none">
+                            <select data-testid="gender" {...register("gender")} className="w-full h-12 rounded-lg border border-gray-300 bg-white px-3 text-sm outline-none ">
                                 <option value="">Select an option</option>
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
@@ -221,7 +221,7 @@ const Page = () => {
                         </div>
 
 
-                        <div className="w-full min-w-0">
+                        <div className="w-full ">
                             <TextInput
                                 label="Date of Birth"
                                 type="date"

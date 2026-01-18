@@ -22,7 +22,7 @@ export default function BillsPage() {
 
       <div className="h-screen bg-[#F7F9FC] px-4 pb-10 mt-6">
 
-        <div className="flex items-center gap-2 mb-4 bg-gray-100 px-3 rounded-lg bg-white">
+        <div className="flex items-center border gap-2 mb-4 bg-gray-100 px-3 rounded-lg bg-white">
           <Image
             src="/icons/search.svg"
             alt="search"
