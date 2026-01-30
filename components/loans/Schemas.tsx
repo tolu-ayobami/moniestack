@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-
 // employment-details schema
 export const personalInfoSchema = z.object({
     organization: z

@@ -90,12 +90,12 @@ export default function FaqsScreen() {
           ))}
         </div>
 
-        <button
+      {/* <button
           onClick={handleSupport}
           className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto m-auto bg-blue-950 text-white py-3 rounded"
         >
           Support
-        </button>
+        </button>*/}
       </div>
     </div>
   );

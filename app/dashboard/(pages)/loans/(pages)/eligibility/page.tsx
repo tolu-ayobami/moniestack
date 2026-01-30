@@ -76,9 +76,11 @@ export default function LoanEligibilityPage() {
             )}
           </div>
 
-          <PrimaryButton type="submit" loading={isSubmitting}>
-            Continue
-          </PrimaryButton>
+          <div className="fixed bottom-10 left-0 right-0 p-4">
+            <PrimaryButton type="submit" loading={isSubmitting}>
+              Continue
+            </PrimaryButton>
+          </div>
 
         </form>
       </div>

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Inter, Karla, Poppins } from "next/font/google";
 import "./globals.css";
 import ReactQueryProvider from "../libs/react-query-provider";
 import ToastProvider from "@/components/Toastcontainer";
+import "react-datepicker/dist/react-datepicker.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

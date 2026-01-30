@@ -50,9 +50,9 @@ export default function ContactScreen() {
           </div>
         </div>
 
-        <button className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-blue-950 text-white py-3 rounded">
+        {/*<button className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-blue-950 text-white py-3 rounded">
           Continue
-        </button>
+        </button>*/}
       </div>
     </div>
   );

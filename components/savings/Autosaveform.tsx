@@ -109,9 +109,11 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
           />
           )}
 
-          <PrimaryButton type="submit" loading={isSubmitting}>
-            Continue
-          </PrimaryButton>
+          <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+            <PrimaryButton type="submit" loading={isSubmitting}>
+              Continue
+            </PrimaryButton>
+          </div>
         </form>
 
         <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />

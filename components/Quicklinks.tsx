@@ -10,7 +10,7 @@ const Quicklinks = () => {
     <div>
         <div className="mt-4 flex flex-col justify-center ">
         <p className="font-poppins text-sm text-[#141414] mb-2">Quick Links</p>
-        <div data-testid="quick-links" className=" flex gap-3 overflow-x-auto  scrollbar-hide py-1">
+        <div data-testid="quick-links" className="flex gap-3 overflow-x-auto  scrollbar-hide py-1">
           {quickLinks.map((link) => (
             
             <button

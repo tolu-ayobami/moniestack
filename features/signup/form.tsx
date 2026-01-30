@@ -14,6 +14,9 @@ import Link from "next/link"
 import PhoneInputField from "../(auth)/components/PhoneInput";
 import PasswordRequirements from "../(auth)/components/Passwordrequirement";
 import ConsentCheckbox from "../(auth)/components/Consentcheckbox";
+import DateInput from "@/components/Datepicker";
+
+
 
 export default function SignupForm() {
 
@@ -25,12 +28,13 @@ export default function SignupForm() {
         handleSubmit,
         watch,
         setValue,
+        control,
         formState: { errors, isSubmitting },
         reset,
     } = useForm<FormData>({
         resolver: zodResolver(schema),
         mode: "onChange",
-        defaultValues: { phone: "" },
+        defaultValues: { phone: "", dob: undefined },
     });
 
     const passwordValue = watch("password") || "";
@@ -112,14 +116,14 @@ export default function SignupForm() {
                     </div>
 
                     <div className="w-1/2 min-w-0">
-                        <TextInput
+                        <DateInput
+                            name="dob"
                             label="Date of Birth"
-                            type="date"
-                            placeholder="mm/dd/yyy"
+                            control={control}
                             error={errors.dob}
-                            register={register("dob")}
                         />
                     </div>
+
 
                 </div>
 
@@ -140,7 +144,7 @@ export default function SignupForm() {
                 <ConsentCheckbox register={register} error={errors.consent} />
 
                 <PrimaryButton type="submit" loading={isSubmitting}>
-                    Sign In
+                    Sign up
                 </PrimaryButton>
 
                 <p className="text-center mt-1">

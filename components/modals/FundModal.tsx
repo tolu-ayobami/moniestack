@@ -1,63 +1,123 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { PaymentMethodResult, PaymentMethodType } from "@/interface/type";
+import { Wallet, CreditCard, Plus, Landmark, ChevronRight } from "lucide-react";
 
-const PaymentSelectModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
-    isOpen,
-    onClose,
-}) => {
+interface SavedCard {
+  id: string;
+  brand: string;
+  last4: string;
+}
 
-    const router = useRouter()
+interface Props {
+  amount: number;
+  onSelect: (result: PaymentMethodResult) => void;
+  onClose: () => void;
+}
 
-    const [loadingCards, setLoadingCards] = useState(false);
+export default function PaymentMethodModal({
+  amount,
+  onSelect,
+  onClose,
+}: Props) {
+  const cards: SavedCard[] = [
+    { id: "1", brand: "Visa", last4: "4539" },
+    { id: "2", brand: "Mastercard", last4: "5399" },
+  ];
 
-    const [selectedOption, setSelectedOption] = useState("wallet");
-    if (!isOpen) return null;
+  return (
+    <div onClick={onClose} className="fixed inset-0 z-50 bg-black/40 flex items-end">
+      <div className="w-full bg-white rounded-t-2xl p-4">
+        {/* Drag handle */}
+        <div className="mx-auto mb-4 h-1 w-10 rounded bg-gray-300" />
 
-    return (
-        <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 px-1 ">
-            <div className="bg-white w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
-                <h2 className="text-lg font-semibold text-center text-[#2A2D7C]">Payment Method</h2>
+        <h3 className="text-center font-semibold mb-4">
+          Select Payment Method
+        </h3>
 
-                <div className="flex flex-col gap-4 mt-6 overflow-y-auto">
-                    <button
-                        onClick={() => router.push("/dashboard/new-card")}
-                        className="flex gap-2 items-center bg-[#E5F2FF] p-3 rounded-lg"
-                    >
-                        <Image src="/images/wallet.png" alt="walletlogo" width={30} height={30} />
-                        <div className="flex flex-col text-left">
-                            <p className="font-semibold font-poppins text-sm">Bank Transfer</p>
+        {/* Amount */}
+        <div className="text-3xl font-bold text-indigo-700 mb-6">
+          ₦{amount.toFixed(0)}
+        </div>
 
-                        </div>
-                    </button>
+        <Tile
+          icon={<Wallet />}
+          title="Wallet"
+          subtitle="Pay using wallet balance"
+          onClick={() => onSelect({ type: PaymentMethodType.WALLET })}
+        />
 
-                    <div className="flex justify-between bg-[#E5F2FF] p-3 rounded-lg items-center">
-                        <div className="flex gap-2">
-                            <Image src="/images/card.png" alt="card" width={40} height={40} />
-                            <div className="flex flex-col justify-between">
-                                <p className="font-poppins text-sm font-semibold">No card added</p>
-                                <p className="text-[#A6A6A6] text-sm">Tap add new card to add card</p>
-                            </div>
-                        </div>
-                        <Link href="/dashboard/new-card" className="text-[#007AFF] underline mt-2 text-sm">
-                            Add card
-                        </Link>
-                    </div>
-                </div>
+        <Divider />
 
-                <Link href="/dashboard/create-pin">
-                    <button
-                        className="mt-6 py-3 w-full bg-[#0D1227] text-white rounded-lg"
-                    >
-                        Continue
-                    </button>
-                </Link>
-            </div>
-        </div >
-    );
-};
+        {cards.map((card) => (
+          <Tile
+            key={card.id}
+            icon={<CreditCard />}
+            title={`${card.brand} •••• ${card.last4}`}
+            onClick={() =>
+              onSelect({
+                type: PaymentMethodType.SAVED_CARD,
+                cardId: card.id,
+              })
+            }
+          />
+        ))}
 
-export default PaymentSelectModal;
+        <Divider />
+
+        <Tile
+          icon={<Plus />}
+          title="Add new card"
+          onClick={() => onSelect({ type: PaymentMethodType.NEW_CARD })}
+        />
+
+        <Tile
+          icon={<Landmark />}
+          title="Bank transfer"
+          onClick={() => onSelect({ type: PaymentMethodType.BANK_TRANSFER })}
+        />
+
+        {/*<button
+          onClick={onClose}
+          className="mt-4 w-full text-sm text-gray-500"
+        >
+          Cancel
+        </button>*/}
+      </div>
+    </div>
+  );
+}
+
+function Tile({
+  icon,
+  title,
+  subtitle,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full border rounded-xl p-4 mb-3 flex items-center gap-4 hover:bg-gray-50"
+    >
+      <div className="text-indigo-700">{icon}</div>
+
+      <div className="flex-1 text-left">
+        <div className="font-medium">{title}</div>
+        {subtitle && (
+          <div className="text-xs text-gray-500">{subtitle}</div>
+        )}
+      </div>
+
+      <ChevronRight size={16} className="text-gray-400" />
+    </button>
+  );
+}
+
+function Divider() {
+  return <div className="my-4 h-px bg-gray-200" />;
+}

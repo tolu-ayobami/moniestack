@@ -2,6 +2,7 @@
 import React from "react";
 import PhoneInput from "react-phone-input-2";
 import { FieldError } from "react-hook-form";
+import "react-phone-input-2/lib/style.css";
 
 type Props = {
   value: string;

@@ -11,6 +11,7 @@ import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import TextInput from "@/features/(auth)/components/TextInput";
 import PhoneInputField from "@/features/(auth)/components/PhoneInput";
 import HeaderWithBack from "@/components/HeaderwithBack";
+import DateInput from "@/components/Datepicker";
 
 
 export default function ProfileForm() {
@@ -22,6 +23,7 @@ export default function ProfileForm() {
         register,
         handleSubmit,
         watch,
+        control,
         setValue,
         formState: { errors, isSubmitting },
         reset,
@@ -94,12 +96,11 @@ export default function ProfileForm() {
                         </div>
 
                         <div className="w-1/2 min-w-0">
-                            <TextInput
+                            <DateInput
+                                name="dob"
                                 label="Date of Birth"
-                                type="date"
-                                placeholder="mm/dd/yyy"
+                                control={control}
                                 error={errors.dob}
-                                register={register("dob")}
                             />
                         </div>
 
@@ -121,9 +122,11 @@ export default function ProfileForm() {
                         register={register("address")}
                     />
 
-                    <PrimaryButton type="submit" loading={isSubmitting}>
-                        Continue
-                    </PrimaryButton>
+                    <div className="mt-10">
+                        <PrimaryButton type="submit" loading={isSubmitting}>
+                            Update
+                        </PrimaryButton>
+                    </div>
                 </form>
             </div>
         </>

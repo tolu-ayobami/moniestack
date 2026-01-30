@@ -33,3 +33,11 @@
 .react-tel-input input {
   border: none !important;
 }
+@layer utilities {
+  .animate-fadeInDelay1,
+  .animate-fadeInDelay2,
+  .animate-fadeInDelay3,
+  .animate-scaleIn {
+    opacity: 0;
+  }
+}

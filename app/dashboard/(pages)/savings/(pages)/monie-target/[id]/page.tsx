@@ -18,6 +18,7 @@ export default function MonieLockDetails({ params
 
     const type = saving.title
 
+
     return (
         <SavingsDetailsPage
             title="Monie Target"

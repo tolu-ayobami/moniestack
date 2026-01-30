@@ -9,6 +9,7 @@ import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { personalInfoSchema, FormData } from "@/components/loans/Schemas";
 import TextInput from "@/features/(auth)/components/TextInput";
+import DateInput from "@/components/Datepicker";
 
 const organizations = ["FIRS Alausa", "LASG", "UBA HQ"];
 
@@ -29,7 +30,6 @@ const Page = () => {
         resolver: zodResolver(personalInfoSchema),
         defaultValues: { organization: "" },
         mode: "onChange",
-
     });
 
     const onSubmit = async (data: FormData) => {
@@ -39,7 +39,6 @@ const Page = () => {
         router.push("/dashboard/loans/eligibility")
 
     };
-
 
     const router = useRouter()
     return (
@@ -69,24 +68,26 @@ const Page = () => {
                     />
 
                     <div className="w-full flex justify-between gap-3">
+
+
                         <div className="w-1/2 min-w-0">
-                            <TextInput
+                            <DateInput
+                                name="startDate"
                                 label="Start Date"
-                                type="date"
-                                placeholder="mm/dd/yyy"
+                                control={control}
                                 error={errors.startDate}
-                                register={register("startDate")}
                             />
                         </div>
-                        <div className="w-1/2 min-w-0 ">
-                            <TextInput
+
+                        <div className="w-1/2 min-w-0">
+                            <DateInput
+                                name="endDate"
                                 label="End Date"
-                                type="date"
-                                placeholder="mm/dd/yyy"
+                                control={control}
                                 error={errors.endDate}
-                                register={register("endDate")}
                             />
                         </div>
+
                     </div>
 
                     <TextInput
@@ -103,9 +104,11 @@ const Page = () => {
                         register={register("industry")}
                     />
 
+                    <div className="mt-20">
                     <PrimaryButton type="submit" loading={isSubmitting}>
                         Continue
                     </PrimaryButton>
+                    </div>
                 </form>
 
             </div>

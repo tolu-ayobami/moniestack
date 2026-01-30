@@ -15,6 +15,7 @@ import HeaderWithBack from '@/components/HeaderwithBack';
 import TextInput from '@/features/(auth)/components/TextInput';
 import PrimaryButton from '@/features/(auth)/components/PrimaryButtons';
 import PhoneInputField from '@/features/(auth)/components/PhoneInput';
+import DateInput from '@/components/Datepicker';
 
 const ageConfirmation = ["yes", "no"];
 
@@ -60,6 +61,7 @@ const Page = () => {
         },
     });
 
+
     const handleValidateBvn = () => {
         const bvnValue = watch("bvn")
         setVerify(true);
@@ -82,8 +84,6 @@ const Page = () => {
             },
         });
     };
-
-
 
     const onSubmit = async (data: personalinfoform) => {
         if (!bvnValidated) {
@@ -116,7 +116,7 @@ const Page = () => {
                             render={({ field }) => (
                                 <Listbox value={field.value} onChange={field.onChange}>
                                     <div className="relative">
-                                        <Listbox.Button className="w-full bg-white border px-3 py-2 rounded-lg text-left flex justify-between">
+                                        <Listbox.Button className="w-full bg-white border px-3 py-3 rounded-lg text-left flex justify-between">
                                             {field.value || "Select "}
                                             <ChevronDownIcon className="w-5 h-5 text-gray-500" />
                                         </Listbox.Button>
@@ -221,19 +221,21 @@ const Page = () => {
                         </div>
 
 
-                        <div className="w-full ">
-                            <TextInput
+                        <div className="w-full">
+                            <DateInput
+                                name="dob"
                                 label="Date of Birth"
-                                type="date"
-                                placeholder="mm/dd/yyy"
+                                control={control}
                                 error={errors.dob}
-                                register={register("dob")}
                             />
                         </div>
                     </div>
-                    <PrimaryButton type="submit" loading={isSubmitting}>
-                        Continue
-                    </PrimaryButton>
+
+                    <div className="mt-10">
+                        <PrimaryButton type="submit" loading={isSubmitting}>
+                            Continue
+                        </PrimaryButton>
+                    </div>
                 </form>
 
             </div>

@@ -20,7 +20,7 @@ export default function SavingsChallenges({ challenges }: SavingsChallengesProps
   return (
     <div>
       <p className="font-poppins font-semibold text-[#858CA0] mb-3">Savings Challenge</p>
-      <div  className="flex overflow-x-auto gap-4 scrollbar-hide">
+      <div  className="pb-4 flex overflow-x-auto gap-4 scrollbar-hide">
         {challenges.map((challenge) => (
           <div
             key={challenge.id}

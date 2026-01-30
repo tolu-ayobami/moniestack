@@ -8,3 +8,18 @@ export interface TransactionType {
   status: "success" | "pending" | "failed";
   icon: string;
 }
+
+export enum PaymentMethodType {
+  WALLET = "wallet",
+  SAVED_CARD = "saved_card",
+  NEW_CARD = "new_card",
+  BANK_TRANSFER = "bank_transfer",
+}
+
+export type PaymentMethodResult =
+  | { type: PaymentMethodType.WALLET }
+  | { type: PaymentMethodType.SAVED_CARD; cardId: string }
+  | { type: PaymentMethodType.NEW_CARD }
+  | { type: PaymentMethodType.BANK_TRANSFER };
+
+

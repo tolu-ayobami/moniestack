@@ -97,9 +97,7 @@ export default function SavingsDetailsPage({
               </div>
             </>
           }
-          <h2 className="mt-6 font-poppins font-semibold text-[#858CA0] text-sm  ">
-            Recent Transactions
-          </h2>
+          
           <div data-testid="recent-transactions" className="mt-4">
             <RecentTransactionsTable transactions={transactions} />
           </div>
