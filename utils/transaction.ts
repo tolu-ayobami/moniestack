@@ -9,6 +9,10 @@ export const transactions: TransactionType[] = [
     wallet: "Main Wallet",
     status: "success",
     icon: "/icons/div (2).png",
+    bankName: "wallet",
+    accountName: "Tolulope-Afolayan",
+    remark: "Gift",
+    accountNumber: "4523412934",
   },
   {
     id: 2,
@@ -18,6 +22,10 @@ export const transactions: TransactionType[] = [
     wallet: "Main Wallet",
     status: "pending",
     icon: "/icons/div.png",
+    bankName: "moniepoint",
+    accountName: "Tolulope-Afolayan",
+    remark: "Gift",
+    accountNumber: "4523412934",
   },
   {
     id: 3,
@@ -27,6 +35,10 @@ export const transactions: TransactionType[] = [
     wallet: "Main Wallet",
     status: "success",
     icon: "/icons/div (2).png",
+    bankName: "kuda",
+    accountName: "Tolulope-Afolayan",
+    remark: "Gift",
+    accountNumber: "4523412934",
   },
   {
     id: 4,
@@ -36,5 +48,9 @@ export const transactions: TransactionType[] = [
     wallet: "Main Wallet",
     status: "failed",
     icon: "/icons/div.png",
+    bankName: "squard",
+    accountName: "Tolulope-Afolayan",
+    remark: "Gift",
+    accountNumber: "4523412934",
   },
 ];

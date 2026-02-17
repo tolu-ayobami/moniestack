@@ -1,0 +1,15 @@
+{
+    "request": {
+        "loanTypeId": "nysc_loan",
+        "ppaBranch": "Ikeja Branch",
+        "stateOfService": "lagos",
+        "monthlyAllowance": 33000
+    },
+    "response": {
+        "success": true,
+        "message": "Employment details saved",
+        "data": {
+            "nextStep": "ELIGIBILITY"
+        }
+    }
+}

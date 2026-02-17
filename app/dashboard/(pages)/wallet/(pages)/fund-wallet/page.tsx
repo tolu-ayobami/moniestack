@@ -114,7 +114,7 @@ export default function AddSavingsForm() {
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
 
                     <div>
-                        <label className="text-sm text-gray-700">Amount to fund</label>
+                        <label className="text-sm text-foreground">Amount to fund</label>
                         <input
                             type="text"
                             placeholder="00.00"
@@ -122,14 +122,14 @@ export default function AddSavingsForm() {
                                 setValueAs: (v) =>
                                     v === "" || isNaN(Number(v)) ? undefined : Number(v),
                             })}
-                            className="w-full rounded-lg border px-3 py-3 text-sm"
+                            className="w-full rounded-lg border border-border bg-card px-3 py-3 text-sm"
                         />
                         {errors.amount && (
                             <span className="text-red-500 text-sm">{errors.amount.message}</span>
                         )}
                     </div>
 
-                    <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+                    <div className="fixed  bottom-10 left-0 right-0 p-4">
                         <PrimaryButton type="submit" loading={isSubmitting}>
                             Continue
                         </PrimaryButton>
@@ -151,7 +151,6 @@ export default function AddSavingsForm() {
                     onPinVerified={onPinVerified}
                     onClose={() => setShowPin(false)}
                 />
-
 
                 <SuccessModal
                     isOpen={showSuccess}

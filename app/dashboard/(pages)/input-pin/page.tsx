@@ -109,11 +109,11 @@ const VerifyPinDrawer: React.FC<VerifyPinDrawerProps> = ({
                 const filled = index < pin.length
                 return (
                   <div key={index} className="mx-2.5 w-10 flex flex-col items-center">
-                    <span className="text-[18px] font-bold h-8 leading-8">
+                    <span className="text-[18px] font-bold h-8 text-foreground leading-8">
                       {filled ? '●' : ''}
                     </span>
                     <div className="h-2" />
-                    <div className="h-0.5 w-10 bg-black" />
+                    <div className="h-0.5 w-10 bg-foreground" />
                   </div>
                 )
               })}
@@ -131,17 +131,17 @@ const VerifyPinDrawer: React.FC<VerifyPinDrawerProps> = ({
           </div>
 
           {/* Bottom Navigation Bar */}
-          <div className="p-4 bg-white">
+          <div className="p-4 bg-background">
             <button
               onClick={verifyPin}
               disabled={isLoading}
-              className="w-full bg-[#0D1227] text-white py-3 mb-16 rounded-lg font-semibold disabled:opacity-50"
+              className="w-full bg-[#07187A] text-white py-3 mb-16 rounded-lg font-semibold disabled:opacity-50"
             >
-             {isLoading ? (
-                    <ClipLoader size={20} color="#ffffff" />
-                ) : (
-                    "Continue"
-                )}
+              {isLoading ? (
+                <ClipLoader size={20} color="#ffffff" />
+              ) : (
+                "Continue"
+              )}
             </button>
           </div>
         </div>

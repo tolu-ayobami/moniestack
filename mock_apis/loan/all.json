@@ -1,0 +1,570 @@
+{
+  "auth": {
+    "signup": {
+      "request": {
+        "firstName": "Tolu",
+        "lastName": "Ayobami",
+        "email": "tolu@example.com",
+        "phone": "08012345678",
+        "nin": "12345678901",
+        "dob": "1999-05-21",
+        "userType": "NYSC",
+        "consent": true,
+        "password": "Password@123",
+        "confirmPassword": "Password@123"
+      },
+      "response": {
+        "success": true,
+        "message": "User created successfully.",
+        "data": {
+          "userId": "usr_12345",
+          "requiresOtp": true,
+          "otpReference": "otp_abc123"
+        }
+      }
+    },
+    "login": {
+      "request": {
+        "email": "tolu@example.com",
+        "password": "Password@123"
+      },
+      "response": {
+        "success": true,
+        "message": "Login successful",
+        "data": {
+          "userId": "usr_12345",
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+          "refreshToken": "refresh_token_here"
+        }
+      }
+    },
+    "getUserInfo": {
+      "endpoint": "GET /api/me",
+      "response": {
+        "success": true,
+        "message": "User data retrieved successfully",
+        "data": {
+          "userId": "usr_12345",
+          "firstName": "Tolu",
+          "lastName": "Ayobami",
+          "email": "tolu@example.com",
+          "phone": "08012345678",
+          "userType": "NYSC",
+          "verificationStatus": "PENDING",
+          "features": {
+            "loans": true,
+            "savings": true,
+            "investment": true,
+            "bills": false,
+            "wallet": true
+          },
+          "allowedLoanTypes": [
+            "NYSC",
+            "FAST_CASH"
+          ],
+          "profileCompletion": 60,
+          "hasActiveLoans": false,
+          "kycStatus": "PENDING"
+        }
+      }
+    }
+  },
+  "loans": {
+    "getLoanTypes": {
+      "endpoint": "GET /api/loans/types",
+      "description": "Get available loan types for the logged-in user based on their userType",
+      "response": {
+        "success": true,
+        "message": "Available loan types retrieved",
+        "data": [
+          {
+            "loanTypeId": "nysc_loan",
+            "name": "NYSC Loan",
+            "description": "Exclusive loan for NYSC members serving the nation",
+            "maxAmount": 500000,
+            "minAmount": 50000,
+            "interestRate": 7,
+            "maxTenure": "12 months",
+            "requiresVerification": true,
+            "verificationFields": [
+              "NYSC_NUMBER",
+              "PPA_NUMBER"
+            ],
+            "icon": "/icons/nysc-loan.png",
+            "badge": "Popular"
+          },
+          {
+            "loanTypeId": "fast_cash",
+            "name": "Fast Cash",
+            "description": "Quick cash for emergencies - instant approval",
+            "maxAmount": 100000,
+            "minAmount": 5000,
+            "interestRate": 10,
+            "maxTenure": "3 months",
+            "requiresVerification": false,
+            "verificationFields": [],
+            "icon": "/icons/fast-cash.png",
+            "badge": "Instant"
+          }
+        ]
+      }
+    },
+    "verifyLoanType": {
+      "endpoint": "POST /api/loans/verify",
+      "description": "Verify user credentials for specific loan type (NYSC/State/Federal)",
+      "request": {
+        "loanTypeId": "nysc_loan",
+        "nyscNumber": "NYSC/2024/12345",
+        "ppaNumber": "PPA/LG/2024/001"
+      },
+      "responses": {
+        "success": {
+          "success": true,
+          "message": "Verification successful",
+          "data": {
+            "verified": true,
+            "verifiedAt": "2026-02-05T14:30:00Z",
+            "nextStep": "PERSONAL_DETAILS"
+          }
+        },
+        "failure": {
+          "success": false,
+          "message": "Invalid NYSC or PPA number",
+          "error": {
+            "code": "VERIFICATION_FAILED",
+            "field": "nyscNumber"
+          }
+        }
+      }
+    },
+    "loans": {
+      "getFormConfig": {
+        "endpoint": "GET /api/loans/form-config?loanTypeId=nysc_loan",
+        "description": "Get ALL form fields (personal + employment) in one call",
+        "response": {
+          "success": true,
+          "data": {
+            "loanTypeId": "nysc_loan",
+            "loanTypeName": "NYSC Loan",
+            "sections": [
+              {
+                "sectionId": "personal_details",
+                "title": "Personal Details",
+                "description": "We need these details to verify your identity",
+                "fields": [
+                  {
+                    "name": "bvn",
+                    "label": "BVN (Bank Verification Number)",
+                    "type": "text",
+                    "required": true,
+                    "placeholder": "Enter your 11-digit BVN",
+                    "validation": {
+                      "pattern": "^[0-9]{11}$",
+                      "message": "BVN must be exactly 11 digits"
+                    }
+                  },
+                  {
+                    "name": "address",
+                    "label": "Home Address",
+                    "type": "textarea",
+                    "required": true,
+                    "placeholder": "Enter your full residential address"
+                  },
+                  {
+                    "name": "stateOfOrigin",
+                    "label": "State of Origin",
+                    "type": "select",
+                    "required": true,
+                    "options": [
+                      {
+                        "value": "lagos",
+                        "label": "Lagos"
+                      },
+                      {
+                        "value": "oyo",
+                        "label": "Oyo"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "lga",
+                    "label": "Local Government Area",
+                    "type": "select",
+                    "required": true,
+                    "dependsOn": "stateOfOrigin",
+                    "options": []
+                  }
+                ]
+              },
+              {
+                "sectionId": "employment_details",
+                "title": "Employment Details",
+                "description": "Tell us about your NYSC posting and income",
+                "fields": [
+                  {
+                    "name": "ppaBranch",
+                    "label": "PPA Branch/Organization",
+                    "type": "text",
+                    "required": true,
+                    "placeholder": "e.g., Ministry of Education, Ikeja"
+                  },
+                  {
+                    "name": "ppaAddress",
+                    "label": "PPA Address",
+                    "type": "textarea",
+                    "required": true,
+                    "placeholder": "Enter full address of your PPA"
+                  },
+                  {
+                    "name": "stateOfService",
+                    "label": "State of Service",
+                    "type": "select",
+                    "required": true,
+                    "options": [
+                      {
+                        "value": "lagos",
+                        "label": "Lagos"
+                      },
+                      {
+                        "value": "oyo",
+                        "label": "Oyo"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "monthlySalary",
+                    "label": "Total Monthly Income",
+                    "type": "number",
+                    "required": true,
+                    "placeholder": "Enter your total monthly income",
+                    "helper": "Include NYSC allowance (₦33,000) + any side income",
+                    "min": 33000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "submitApplication": {
+      "endpoint": "POST /api/loans/application",
+      "description": "Submit combined personal + employment details, returns eligibility",
+      "request": {
+        "loanTypeId": "nysc_loan",
+        "personalDetails": {
+          "bvn": "12345678901",
+          "address": "123 Main Street, Ikeja, Lagos",
+          "stateOfOrigin": "lagos",
+          "lga": "ikeja"
+        },
+        "employmentDetails": {
+          "ppaBranch": "Ministry of Education, Ikeja",
+          "ppaAddress": "Block A, Secretariat, Ikeja",
+          "stateOfService": "lagos",
+          "monthlySalary": 83000
+        }
+      },
+      "responses": {
+        "eligible": {
+          "success": true,
+          "message": "Application submitted successfully. You are eligible!",
+          "data": {
+            "applicationId": "app_temp_12345",
+            "eligible": true,
+            "eligibleAmount": 249000,
+            "minAmount": 50000,
+            "maxAmount": 500000,
+            "recommendedAmount": 150000,
+            "calculationBasis": "3x monthly salary",
+            "nextStep": "LOAN_AMOUNT"
+          }
+        },
+        "notEligible": {
+          "success": false,
+          "message": "Your salary does not meet the minimum requirement",
+          "data": {
+            "eligible": false,
+            "minSalaryRequired": 50000,
+            "userSalary": 20000,
+            "shortfall": 30000,
+            "alternativeLoanTypes": [
+              "FAST_CASH"
+            ]
+          }
+        }
+      }
+    },
+    "calculateLoan": {
+      "endpoint": "POST /api/loans/calculate",
+      "description": "Calculate loan repayment based on amount and duration",
+      "request": {
+        "loanTypeId": "nysc_loan",
+        "loanAmount": 150000,
+        "duration": "6 months"
+      },
+      "response": {
+        "success": true,
+        "message": "Loan calculation completed",
+        "data": {
+          "loanAmount": 150000,
+          "interestRate": 7,
+          "interestAmount": 10500,
+          "totalRepayment": 160500,
+          "duration": "6 months",
+          "monthlyRepayment": 26750,
+          "repaymentStartDate": "2026-03-05",
+          "repaymentSchedule": [
+            {
+              "month": 1,
+              "amount": 26750,
+              "dueDate": "2026-03-05",
+              "principal": 24250,
+              "interest": 2500
+            },
+            {
+              "month": 2,
+              "amount": 26750,
+              "dueDate": "2026-04-05",
+              "principal": 24250,
+              "interest": 2500
+            },
+            {
+              "month": 3,
+              "amount": 26750,
+              "dueDate": "2026-05-05",
+              "principal": 24250,
+              "interest": 2500
+            },
+            {
+              "month": 4,
+              "amount": 26750,
+              "dueDate": "2026-06-05",
+              "principal": 24250,
+              "interest": 2500
+            },
+            {
+              "month": 5,
+              "amount": 26750,
+              "dueDate": "2026-07-05",
+              "principal": 24250,
+              "interest": 2500
+            },
+            {
+              "month": 6,
+              "amount": 26750,
+              "dueDate": "2026-08-05",
+              "principal": 24250,
+              "interest": 2500
+            }
+          ],
+          "availableDurations": [
+            {
+              "value": "3 months",
+              "label": "3 months"
+            },
+            {
+              "value": "6 months",
+              "label": "6 months"
+            },
+            {
+              "value": "9 months",
+              "label": "9 months"
+            },
+            {
+              "value": "12 months",
+              "label": "12 months"
+            }
+          ]
+        }
+      }
+    },
+    "submitLoanApplication": {
+      "endpoint": "POST /api/loans/submit",
+      "description": "Final loan application submission after user accepts terms",
+      "request": {
+        "loanTypeId": "nysc_loan",
+        "loanAmount": 150000,
+        "duration": "6 months",
+        "repaymentStartDate": "2026-03-05",
+        "acceptedTerms": true
+      },
+      "responses": {
+        "approved": {
+          "success": true,
+          "message": "Loan application approved and disbursed!",
+          "data": {
+            "applicationId": "app_67890",
+            "loanAmount": 150000,
+            "interestRate": 7,
+            "interestAmount": 10500,
+            "totalRepayment": 160500,
+            "monthlyRepayment": 26750,
+            "duration": "6 months",
+            "status": "APPROVED",
+            "disbursementStatus": "COMPLETED",
+            "disbursedAmount": 150000,
+            "disbursedAt": "2026-02-05T14:30:00Z",
+            "walletBalance": 150000,
+            "repaymentStartDate": "2026-03-05",
+            "nextPaymentDate": "2026-03-05",
+            "nextPaymentAmount": 26750
+          }
+        },
+        "pending": {
+          "success": true,
+          "message": "Loan application submitted and under review",
+          "data": {
+            "applicationId": "app_67891",
+            "loanAmount": 150000,
+            "status": "PENDING_APPROVAL",
+            "estimatedApprovalTime": "24-48 hours",
+            "submittedAt": "2026-02-05T14:30:00Z"
+          }
+        },
+        "rejected": {
+          "success": false,
+          "message": "Loan application rejected",
+          "error": {
+            "code": "LOAN_REJECTED",
+            "reason": "Outstanding loan repayment required",
+            "details": "You have an existing loan with overdue payments"
+          }
+        }
+      }
+    },
+    "getActiveLoan": {
+      "endpoint": "GET /api/loans/active",
+      "description": "Get user's active/current loan details",
+      "response": {
+        "success": true,
+        "message": "Active loan retrieved",
+        "data": {
+          "hasActiveLoan": true,
+          "loan": {
+            "applicationId": "app_67890",
+            "loanTypeId": "nysc_loan",
+            "loanTypeName": "NYSC Loan",
+            "loanAmount": 150000,
+            "totalRepayment": 160500,
+            "amountPaid": 53500,
+            "amountRemaining": 107000,
+            "monthlyRepayment": 26750,
+            "interestRate": 7,
+            "duration": "6 months",
+            "startDate": "2026-02-05",
+            "nextPaymentDate": "2026-04-05",
+            "nextPaymentAmount": 26750,
+            "status": "ACTIVE",
+            "paymentsCompleted": 2,
+            "paymentsRemaining": 4,
+            "progressPercentage": 33
+          }
+        }
+      }
+    },
+    "getLoanHistory": {
+      "endpoint": "GET /api/loans/history",
+      "description": "Get user's loan application history",
+      "response": {
+        "success": true,
+        "message": "Loan history retrieved",
+        "data": {
+          "loans": [
+            {
+              "applicationId": "app_67890",
+              "loanTypeId": "nysc_loan",
+              "loanTypeName": "NYSC Loan",
+              "loanAmount": 150000,
+              "status": "ACTIVE",
+              "appliedAt": "2026-02-05T14:30:00Z",
+              "approvedAt": "2026-02-05T15:00:00Z"
+            },
+            {
+              "applicationId": "app_55432",
+              "loanTypeId": "fast_cash",
+              "loanTypeName": "Fast Cash",
+              "loanAmount": 50000,
+              "status": "COMPLETED",
+              "appliedAt": "2025-12-10T10:20:00Z",
+              "approvedAt": "2025-12-10T10:25:00Z",
+              "completedAt": "2026-01-10T10:00:00Z"
+            }
+          ],
+          "totalLoans": 2,
+          "activeLoans": 1,
+          "completedLoans": 1
+        }
+      }
+    }
+  },
+  "userTypes": {
+    "description": "Different user type configurations and their allowed loan types",
+    "types": {
+      "NYSC": {
+        "allowedLoanTypes": [
+          "NYSC",
+          "FAST_CASH"
+        ],
+        "maxLoanAmount": 500000,
+        "verificationRequired": true,
+        "verificationFields": [
+          "NYSC_NUMBER",
+          "PPA_NUMBER"
+        ]
+      },
+      "FEDERAL_GOVT": {
+        "allowedLoanTypes": [
+          "FEDERAL_LOAN",
+          "FAST_CASH"
+        ],
+        "maxLoanAmount": 1000000,
+        "verificationRequired": true,
+        "verificationFields": [
+          "EMPLOYEE_ID",
+          "MINISTRY",
+          "GRADE_LEVEL"
+        ]
+      },
+      "STATE_GOVT": {
+        "allowedLoanTypes": [
+          "STATE_LOAN",
+          "FAST_CASH"
+        ],
+        "maxLoanAmount": 800000,
+        "verificationRequired": true,
+        "verificationFields": [
+          "EMPLOYEE_ID",
+          "DEPARTMENT",
+          "GRADE_LEVEL"
+        ]
+      },
+      "PRIVATE_SECTOR": {
+        "allowedLoanTypes": [
+          "FAST_CASH"
+        ],
+        "maxLoanAmount": 300000,
+        "verificationRequired": false,
+        "verificationFields": []
+      },
+      "SELF_EMPLOYED": {
+        "allowedLoanTypes": [
+          "FAST_CASH"
+        ],
+        "maxLoanAmount": 200000,
+        "verificationRequired": false,
+        "verificationFields": []
+      }
+    }
+  },
+  "errorCodes": {
+    "VERIFICATION_FAILED": "Verification credentials are invalid",
+    "INSUFFICIENT_SALARY": "Monthly salary does not meet minimum requirement",
+    "LOAN_REJECTED": "Loan application was rejected",
+    "ACTIVE_LOAN_EXISTS": "User already has an active loan",
+    "OVERDUE_PAYMENT": "User has overdue loan payments",
+    "INVALID_LOAN_TYPE": "Selected loan type not available for this user",
+    "AMOUNT_EXCEEDS_LIMIT": "Requested amount exceeds eligible limit",
+    "INVALID_DURATION": "Selected duration is not available for this loan type"
+  }
+}

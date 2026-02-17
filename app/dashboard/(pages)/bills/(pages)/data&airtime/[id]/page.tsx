@@ -9,6 +9,9 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import PhoneInputField from "@/features/(auth)/components/PhoneInput";
+import VerifyPinDrawer from "@/app/dashboard/(pages)/input-pin/page";
+import { SuccessModal } from "@/components/modals/successmodal";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 
 const schema = z
   .object({
@@ -35,6 +38,18 @@ export default function DataAirtimeFormPage() {
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] =
     useState<"daily" | "weekly" | "monthly">("daily");
+
+  const [showPin, setShowPin] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const onPinVerified = async (pin: string) => {
+    setShowPin(false);
+
+    // TODO: CALL SAVINGS API HERE
+    //await new Promise((r) => setTimeout(r, 800));
+
+    setShowSuccess(true);
+  };
 
   const provider = billCategories.dataAirtime.find(p => p.id === id);
   if (!provider) return null;
@@ -87,10 +102,10 @@ export default function DataAirtimeFormPage() {
       }),
     };
 
-    console.log("API PAYLOAD 👉", payload);
-
+    console.log("API PAYLOAD ", payload);
+    await new Promise((r) => setTimeout(r, 800));
     // Next step = PIN screen
-    router.push("/dashboard/wallet/input-pin");
+    setShowPin(true);
 
     setLoading(false);
   };
@@ -101,7 +116,7 @@ export default function DataAirtimeFormPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="px-4 mt-6 pb-32">
         {/* Provider */}
-        <div className="mb-6 flex flex-col items-center justify-center bg-white w-24 h-24 rounded-xl shadow-sm">
+        <div className="mb-6 flex flex-col items-center justify-center bg-card w-24 h-24 rounded-xl shadow-sm">
           <Image src={provider.icon} alt={provider.name} width={45} height={45} />
           <span className="text-xs mt-2">{provider.name}</span>
         </div>
@@ -114,10 +129,10 @@ export default function DataAirtimeFormPage() {
         />
 
         {/* Bill Type */}
-        <label className="text-xs text-gray-500 mt-4 block">Bill type</label>
+        <label className="text-xs text-foreground mt-4 block">Bill type</label>
         <select
           {...register("billType")}
-          className="w-full border bg-white py-3 px-3 rounded-lg"
+          className="w-full border border-border bg-card py-3 px-3 rounded-lg"
           onChange={e => {
             setValue("billType", e.target.value as any);
             setValue("dataPlanId", undefined);
@@ -128,7 +143,7 @@ export default function DataAirtimeFormPage() {
           <option value="Data">Data</option>
         </select>
 
-        {/* DATA SECTION */}
+
         {/* DATA SECTION – Flutter style */}
         {billType === "Data" && (
           <div className="mt-4">
@@ -142,8 +157,8 @@ export default function DataAirtimeFormPage() {
                     type="button"
                     onClick={() => setActiveTab(key as any)}
                     className={`flex-1 py-2 text-sm font-medium border-b-2 transition ${activeTab === key
-                        ? "border-black text-black"
-                        : "border-transparent text-gray-400"
+                      ? "border-black text-black"
+                      : "border-transparent text-gray-400"
                       }`}
                   >
                     {tab}
@@ -166,8 +181,8 @@ export default function DataAirtimeFormPage() {
                       setValue("amount", String(plan.price));
                     }}
                     className={`w-full text-left bg-white rounded-xl p-4 border transition ${selected
-                        ? "border-black"
-                        : "border-gray-300"
+                      ? "border-black"
+                      : "border-gray-300"
                       }`}
                   >
                     <div className="flex justify-between items-center">
@@ -200,19 +215,35 @@ export default function DataAirtimeFormPage() {
         <input
           {...register("amount")}
           disabled={billType === "Data"}
-          className="w-full border py-3 px-3 rounded-lg disabled:bg-gray-100"
+          className="w-full  border border-border bg-card  py-3 px-3 rounded-lg disabled:bg-gray-100"
           placeholder="00.00"
         />
 
         {/* Submit */}
-        <button
-          type="submit"
-          disabled={loading}
-          className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg"
-        >
-          {loading ? "Processing..." : "Continue"}
-        </button>
-      </form>
+        <div className="fixed bottom-10 left-0 right-0 p-4">
+          <PrimaryButton type="submit" loading={loading}>
+            Continue
+          </PrimaryButton>
+        </div>
+      </form >
+
+
+      <VerifyPinDrawer
+        isOpen={showPin}
+        title="Confirm transaction"
+        subtitle="Enter your PIN "
+        onPinVerified={onPinVerified}
+        onClose={() => setShowPin(false)}
+      />
+
+      <SuccessModal
+        isOpen={showSuccess}
+        title="Transaction Successful"
+        message="Your Transaction is successfully"
+        actionLabel="back"
+        onClose={() => setShowSuccess(false)}
+        actionurl="/dashboard/wallet"
+      />
     </>
   );
 }

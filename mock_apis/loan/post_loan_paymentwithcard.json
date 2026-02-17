@@ -1,0 +1,26 @@
+  
+  {
+  "processCardRepayment": {
+        "endpoint": "POST /api/loans/repayment/card",
+        "description": "Process repayment using saved card",
+        "request": {
+          "repaymentId": "repay_12345",
+          "cardId": "card_001"
+        },
+        "response": {
+          "success": true,
+          "message": "Repayment successful",
+          "data": {
+            "repaymentId": "repay_12345",
+            "loanId": "loan_67890",
+            "amount": 26750,
+            "paymentMethod": "CARD",
+            "cardLast4": "4539",
+            "status": "COMPLETED",
+            "transactionId": "txn_98766",
+            "completedAt": "2026-02-05T14:31:00Z",
+            "remainingBalance": 80250
+          }
+        }
+      }
+    }

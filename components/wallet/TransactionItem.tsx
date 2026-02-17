@@ -25,7 +25,7 @@ const TransactionItem = ({ transaction }: prop) => {
 
     return (
         <div>
-            <div data-testid="mobile-transaction-section" className="bg-white flex flex-col  mb-6 gap-2">
+            <div data-testid="mobile-transaction-section" className="bg-card flex flex-col  mb-6 gap-2">
                 <div
                     onClick={() => router.push(`/dashboard/wallet/transactions/${transaction.id}`)}
                     data-testid="transaction-data"

@@ -1,13 +1,12 @@
-import { useMutation } from "@tanstack/react-query";
-import api from "@/libs/axios"; 
-import { API_ROUTES } from "@/libs/api-routes";
-import { FormData } from "./schema";
+// hooks/useSignupMutation.ts
+import { useMutation } from '@tanstack/react-query';
+import {  SignupResponse, FormData  } from '@/interface/auth_types';
+import { signup } from '@/services/auth';
+
 
 export const useSignupMutation = () => {
-  return useMutation({
-    mutationFn: async (data: FormData) => {
-      const res = await api.post(API_ROUTES.auth.signup, data);
-      return res.data;
-    },
+  return useMutation<SignupResponse, Error, FormData>({
+    mutationFn: (data: FormData) => signup(data),
   });
 };
+

@@ -1,14 +1,10 @@
-import { useMutation } from "@tanstack/react-query";
-import api from "@/libs/axios"; 
-import { API_ROUTES } from "@/libs/api-routes";
-import { ResetPasswordFormData  } from "./schema";
+// hooks/useResetPasswordMutation.ts
+import { useMutation } from '@tanstack/react-query';
+import { resetPassword } from '@/services/auth';
+import type { ResetPasswordRequest, ResetPasswordResponse } from '@/interface/auth_types';
 
-
-export const useresetMutation = () => {
-  return useMutation({
-    mutationFn: async (data: ResetPasswordFormData ) => {
-      const res = await api.post(API_ROUTES.auth.resetPassword, data);
-      return res.data;
-    },
+export const useResetPasswordMutation = () => {
+  return useMutation<ResetPasswordResponse, Error, ResetPasswordRequest>({
+    mutationFn: (data) => resetPassword(data),
   });
 };

@@ -1,0 +1,23 @@
+{
+  "request": {
+    "firstName": "Tolu",
+    "lastName": "Ayobami",
+    "email": "tolu@example.com",
+    "phone": "08012345678",
+    "dob": "1999-05-21",
+    "userType": "NYSC",
+    "consent": true,
+    "password": "Password@123",
+    "confirmPassword": "Password@123"
+  },
+  "response": {
+    "success": true,
+    "message": "User created successfully.",
+    "data": {
+      "userId": "usr_12345",
+      "requiresOtp": true,
+      "otpReference": "otp_abc123",
+      "expiresIn": 300
+    }
+  }
+}

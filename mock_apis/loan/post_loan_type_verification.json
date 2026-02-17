@@ -1,0 +1,32 @@
+{
+    "verifyLoanType": {
+        "endpoint": "POST /api/loans/verify",
+        "description": "Verify user credentials for specific loan type (NYSC/State/Federal)",
+        "request": {
+            "loanTypeId": "nysc_loan",
+            "fields": {
+                "NYSC_NUMBER": "NYSC/2024/12345",
+                "PPA_NUMBER": "PPA/LG/2024/001"
+            }
+        },
+        "responses": {
+            "success": {
+                "success": true,
+                "message": "Verification successful",
+                "data": {
+                    "verified": true,
+                    "verifiedAt": "2026-02-05T14:30:00Z",
+                    "nextStep": "PERSONAL_DETAILS"
+                }
+            },
+            "failure": {
+                "success": false,
+                "message": "Invalid NYSC or PPA number",
+                "error": {
+                    "code": "VERIFICATION_FAILED",
+                    "field": "NYSC_NUMBER"
+                }
+            }
+        }
+    }
+}

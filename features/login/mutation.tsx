@@ -1,13 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
-import api from "@/libs/axios"; 
-import { API_ROUTES } from "@/libs/api-routes";
-import { LoginInput } from "./schema";
+import { useMutation } from '@tanstack/react-query';
+import { login } from '@/services/auth';
+import type { LoginRequest, LoginResponse } from '@/interface/auth_types';
 
 export const useLoginMutation = () => {
-  return useMutation({
-    mutationFn: async (data: LoginInput) => {
-      const res = await api.post(API_ROUTES.auth.signin, data);
-      return res.data;
-    },
+  return useMutation<LoginResponse, Error, LoginRequest >({
+    mutationFn: (data: LoginRequest) => login(data),
   });
 };

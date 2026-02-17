@@ -1,0 +1,16 @@
+{
+    "request": {
+        "loanTypeId": "nysc_loan",
+        "bvn": "12345678901",
+        "address": "123 Main Street, Ikeja, Lagos",
+        "stateOfOrigin": "lagos",
+        "lga": "ikeja"
+    },
+    "response": {
+        "success": true,
+        "message": "Personal details saved",
+        "data": {
+            "nextStep": "EMPLOYMENT_DETAILS"
+        }
+    }
+}

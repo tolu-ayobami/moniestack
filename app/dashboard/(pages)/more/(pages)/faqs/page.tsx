@@ -66,23 +66,22 @@ export default function FaqsScreen() {
             <div
               key={index}
               onClick={() => handleFaqClick(index)}
-              className={`${
-                expandedIndex === index
-                  ? 'bg-blue-50 border border-blue-100'
-                  : 'border border-gray-200'
-              } rounded-lg p-4 cursor-pointer bg-white transition-all duration-200`}
+              className={`${expandedIndex === index
+                ? 'bg-blue-50 border border-border'
+                : 'border border-border'
+                } rounded-lg p-4 cursor-pointer bg-card transition-all duration-200`}
             >
               <div className="flex justify-between items-center">
-                <div className="font-medium flex-1 pr-2 text-sm">{faq.question}</div>
+                <div className="font-medium flex-1 pr-2 text-sm text-foreground">{faq.question}</div>
                 {expandedIndex === index ? (
                   <ChevronDown className="w-5 h-5 flex-shrink-0" />
                 ) : (
                   <ChevronRight className="w-5 h-5 flex-shrink-0" />
                 )}
               </div>
-              
+
               {expandedIndex === index && (
-                <div className="mt-3 text-sm text-gray-600 leading-relaxed">
+                <div className="mt-3 text-sm text-foreground leading-relaxed">
                   {faq.answer}
                 </div>
               )}
@@ -90,7 +89,7 @@ export default function FaqsScreen() {
           ))}
         </div>
 
-      {/* <button
+        {/* <button
           onClick={handleSupport}
           className="fixed bottom-6 left-4 right-4 max-w-lg mx-auto m-auto bg-blue-950 text-white py-3 rounded"
         >

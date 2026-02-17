@@ -5,8 +5,10 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import {  Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import HeaderWithBack from '@/components/HeaderwithBack';
+import PasswordInput from '@/features/(auth)/components/PasswordInput';
+import PrimaryButton from '@/features/(auth)/components/PrimaryButtons';
 
 
 const changePinSchema = z.object({
@@ -58,76 +60,30 @@ export default function ChangePinScreen() {
       <HeaderWithBack title="Reset Pin" subtitle="Lorem ipsum dolor acrt" />
       <div className="p-4 pt-12">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm mb-2">Old Pin</label>
-            <div className="relative">
-              <input
-                {...register('oldPin')}
-                type={showOldPin ? "text" : "password"}
-                className="w-full border border-gray-300 rounded px-3 py-2 pr-10"
-              />
-              <button
-                type="button"
-                onClick={() => setShowOldPin(!showOldPin)}
-                className="absolute right-3 top-1/2 -translate-y-1/2"
-              >
-                {showOldPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
-              </button>
-            </div>
-            {errors.oldPin && (
-              <p className="text-red-500 text-xs mt-1">{errors.oldPin.message}</p>
-            )}
-          </div>
 
-          <div>
-            <label className="block text-sm mb-2">New Pin</label>
-            <div className="relative">
-              <input
-                {...register('newPin')}
-                type={showNewPin ? "text" : "password"}
-                className="w-full border border-gray-300 rounded px-3 py-2 pr-10"
-              />
-              <button
-                type="button"
-                onClick={() => setShowNewPin(!showNewPin)}
-                className="absolute right-3 top-1/2 -translate-y-1/2"
-              >
-               {showNewPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
-              </button>
-            </div>
-            {errors.newPin && (
-              <p className="text-red-500 text-xs mt-1">{errors.newPin.message}</p>
-            )}
-          </div>
+          <PasswordInput
+            label="Old Pin"
+            register={register("oldPin")}
+            error={errors.oldPin}
+          />
 
-          <div>
-            <label className="block text-sm mb-2">Confirm New Pin</label>
-            <div className="relative">
-              <input
-                {...register('confirmNewPin')}
-                type={showConfirmPin ? "text" : "password"}
-                className="w-full border border-gray-300 rounded px-3 py-2 pr-10"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPin(!showConfirmPin)}
-                className="absolute right-3 top-1/2 -translate-y-1/2"
-              >
-                {showConfirmPin ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" /> }
-              </button>
-            </div>
-            {errors.confirmNewPin && (
-              <p className="text-red-500 text-xs mt-1">{errors.confirmNewPin.message}</p>
-            )}
-          </div>
+          <PasswordInput
+            label="New Pin"
+            register={register("newPin")}
+            error={errors.newPin}
+          />
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="fixed bottom-6 left-4 right-4 max-w-lg m-auto bg-black text-white py-3 rounded-lg">
-          
-            {isSubmitting ? 'Processing...' : 'Continue'}
-          </button>
+          <PasswordInput
+            label="Confirm New Pin"
+            register={register("confirmNewPin")}
+            error={errors.confirmNewPin}
+          />
+
+          <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+            <PrimaryButton type="submit" loading={isSubmitting}>
+              Continue
+            </PrimaryButton>
+          </div>
         </form>
       </div>
     </div>

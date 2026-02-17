@@ -4,22 +4,13 @@ import { useRouter } from "next/navigation";
 import { useForm, } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from 'react-toastify'
-import RHFListbox from "@/components/RhflistBox";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { personalInfoSchema, FormData } from "@/components/loans/Schemas";
 import TextInput from "@/features/(auth)/components/TextInput";
 import DateInput from "@/components/Datepicker";
 
-const organizations = ["FIRS Alausa", "LASG", "UBA HQ"];
-
 const Page = () => {
-
-    const [hydrated, setHydrated] = React.useState(false);
-
-    React.useEffect(() => {
-        setHydrated(true);
-    }, []);
 
     const {
         register,
@@ -28,7 +19,7 @@ const Page = () => {
         formState: { errors, isSubmitting, isValid },
     } = useForm<FormData>({
         resolver: zodResolver(personalInfoSchema),
-        defaultValues: { organization: "" },
+        defaultValues: { organization: "", startDate: "", endDate: "" },
         mode: "onChange",
     });
 
@@ -51,13 +42,11 @@ const Page = () => {
 
                 <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-6">
 
-                    <RHFListbox
-                        control={control}
-                        name="organization"
+                    <TextInput
                         label="Name of Organization"
-                        placeholder="Select organization"
-                        options={organizations}
-                        errors={errors}
+                        placeholder="FIRS Alausa"
+                        error={errors.organization}
+                        register={register("organization")}
                     />
 
                     <TextInput
@@ -105,9 +94,9 @@ const Page = () => {
                     />
 
                     <div className="mt-20">
-                    <PrimaryButton type="submit" loading={isSubmitting}>
-                        Continue
-                    </PrimaryButton>
+                        <PrimaryButton type="submit" loading={isSubmitting}>
+                            Continue
+                        </PrimaryButton>
                     </div>
                 </form>
 

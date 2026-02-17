@@ -1,0 +1,13 @@
+{
+  "request": {
+    "otp": "123456",
+    "otpReference": "otp_abc123"
+  },
+  "response": {
+    "success": true,
+    "message": "OTP verified.",
+    "data": {
+      "resetSessionId": "reset_sess_12345"
+    }
+  }
+}

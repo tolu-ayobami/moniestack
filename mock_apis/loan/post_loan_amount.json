@@ -1,0 +1,58 @@
+{
+    "request": {
+        "loanTypeId": "nysc_loan",
+        "loanAmount": 300000,
+        "duration": "6 months"
+    },
+    "response": {
+        "success": true,
+        "message": "Loan details calculated",
+        "data": {
+            "loanAmount": 300000,
+            "interestRate": 7,
+            "interestAmount": 21000,
+            "totalRepayment": 321000,
+            "recommendedDuration": "6 months",
+            "monthlyRepayment": 53500,
+            "repaymentStartDate": "2026-03-05",
+            "repaymentSchedule": [
+                {
+                    "month": 1,
+                    "amount": 53500,
+                    "dueDate": "2026-03-05"
+                },
+                {
+                    "month": 2,
+                    "amount": 53500,
+                    "dueDate": "2026-04-05"
+                },
+                {
+                    "month": 3,
+                    "amount": 53500,
+                    "dueDate": "2026-05-05"
+                },
+                {
+                    "month": 4,
+                    "amount": 53500,
+                    "dueDate": "2026-06-05"
+                },
+                {
+                    "month": 5,
+                    "amount": 53500,
+                    "dueDate": "2026-07-05"
+                },
+                {
+                    "month": 6,
+                    "amount": 53500,
+                    "dueDate": "2026-08-05"
+                }
+            ],
+            "availableDurations": [
+            { "value": "3 months", "label": "3 months" },
+            { "value": "6 months", "label": "6 months" },
+            { "value": "9 months", "label": "9 months" },
+            { "value": "12 months", "label": "12 months" }
+          ]
+        }
+    }
+}

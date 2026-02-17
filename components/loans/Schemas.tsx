@@ -4,7 +4,7 @@ import { z } from "zod";
 export const personalInfoSchema = z.object({
     organization: z
         .string()
-        .min(1, "Please select your organization"),
+        .min(1, "organization name is required"),
 
     employerName: z
         .string()
@@ -32,23 +32,23 @@ export type FormData = z.infer<typeof personalInfoSchema>;
 
 // loan-amount schema
 export const createLoanSchema = (min: number, max: number) =>
-  z.object({
-    loanAmount: z
-      .string()
-      .min(1, "Enter loan amount")
-      .refine((val) => Number(val) >= min, `Minimum loan amount is ₦${min}`)
-      .refine((val) => Number(val) <= max, `Maximum loan amount is ₦${max}`),
+    z.object({
+        loanAmount: z
+            .string()
+            .min(1, "Enter loan amount")
+            .refine((val) => Number(val) >= min, `Minimum loan amount is ₦${min}`)
+            .refine((val) => Number(val) <= max, `Maximum loan amount is ₦${max}`),
 
-    duration: z.string().min(1, "Select duration"),
+        duration: z.string().min(1, "Select duration"),
 
-    repaymentDate: z
-      .string()
-      .refine((value) => {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        return new Date(value) >= today;
-      }, "Repayment date cannot be in the past"),
-  });
+        repaymentDate: z
+            .string()
+            .refine((value) => {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                return new Date(value) >= today;
+            }, "Repayment date cannot be in the past"),
+    });
 
 export type LoanFormData = z.infer<ReturnType<typeof createLoanSchema>>;
 
@@ -104,8 +104,6 @@ export type CardFormType = z.infer<typeof CardSchema>;
 
 
 //personal-info
-
-//personal-info
 export const personalSchema = z.object({
     ageConfirmation: z.enum(["yes", "no"]),
     gender: z.enum(["male", "female"]),
@@ -122,11 +120,11 @@ export const personalSchema = z.object({
         const today = new Date();
         let age = today.getFullYear() - birthDate.getFullYear();
         const monthDiff = today.getMonth() - birthDate.getMonth();
-        
+
         if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
             age--;
         }
-        
+
         return age >= 18;
     }, { message: "You must be at least 18 years old" }),
 }).refine((data) => data.ageConfirmation === "yes", {
@@ -168,6 +166,6 @@ export const repaymentSchema = z
     });
 
 
- export type RepaymentSchema = z.infer<typeof repaymentSchema>;
+export type RepaymentSchema = z.infer<typeof repaymentSchema>;
 
 

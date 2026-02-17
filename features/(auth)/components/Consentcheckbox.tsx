@@ -21,9 +21,9 @@ export default function ConsentCheckbox({ register, error }: Props) {
           }}
         />
 
-        <label 
+        <label
           htmlFor="consent"
-          className="text-sm text-[#2A2D7C] font-poppins leading-tight cursor-pointer"
+          className="text-sm text-primary-text font-poppins leading-tight cursor-pointer"
         >
           I consent to Moniestack <span className="font-bold">Terms & Conditions</span>
         </label>

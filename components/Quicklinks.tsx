@@ -8,26 +8,20 @@ const Quicklinks = () => {
   const router = useRouter()
   return (
     <div>
-        <div className="mt-4 flex flex-col justify-center ">
-        <p className="font-poppins text-sm text-[#141414] mb-2">Quick Links</p>
+      <div className="mt-4 flex flex-col justify-center ">
+        <p className="font-poppins text-sm text-foreground mb-2">Quick Links</p>
         <div data-testid="quick-links" className="flex gap-3 overflow-x-auto  scrollbar-hide py-1">
           {quickLinks.map((link) => (
-            
+
             <button
               key={link.name}
-                onClick={()=> router.push("/dashboard/bills")}
-              className="flex-shrink-0 w-[90px] h-[60px] flex flex-col items-center justify-center bg-white shadow-md rounded-lg "
+              onClick={() => router.push("/dashboard/bills")}
+              className="w-[90px] flex shrink-0 flex-col items-center justify-center bg-card border border-border shadow-sm text-foreground px-3 py-2 rounded-xl "
             >
-              <Image
-                src={link.icon}
-                alt={link.name}
-                width={30}
-                height={30}
-                className="object-contain"
-              />
-              <span className="text-xs mt-1">{link.name}</span>
+              {link.icon}
+              <span className="text-[10px] mt-2 font-medium">{link.name}</span>
             </button>
-           
+
           ))}
         </div>
       </div>

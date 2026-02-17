@@ -33,8 +33,8 @@ export default function RHFListbox<T extends string | number>({
                 control={control}
                 render={({ field }) => (
                     <Listbox value={field.value ?? ""} onChange={field.onChange}>
-                        <div className="relative bg-white ">
-                            <Listbox.Button className="w-full border px-3 h-12 py-2 rounded-lg text-left flex justify-between items-center">
+                        <div className="relative bg-card ">
+                            <Listbox.Button className="w-full border border-border px-3 h-12 py-2 rounded-lg text-left flex justify-between items-center">
                                 {field.value && field.value !== ""
                                     ? displayValue
                                         ? displayValue(field.value)
@@ -44,7 +44,7 @@ export default function RHFListbox<T extends string | number>({
                             </Listbox.Button>
 
 
-                            <Listbox.Options className="absolute mt-1 w-full bg-white border rounded-lg shadow-md z-50">
+                            <Listbox.Options className="absolute mt-1 w-full bg-card border border-border rounded-lg shadow-md z-50">
                                 {options.map((option, idx) => (
                                     <Listbox.Option
                                         key={idx}

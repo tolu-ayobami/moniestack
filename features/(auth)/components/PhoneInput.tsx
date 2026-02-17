@@ -13,14 +13,12 @@ type Props = {
 export default function PhoneInputField({ value, onChange, error }: Props) {
   return (
     <div className="w-full flex flex-col space-y-1">
-      <label className="text-sm text-gray-700 font-poppins">
+      <label className="text-sm text-foreground font-poppins">
         Phone Number
       </label>
-
-      
       <div
-        className={`mt-2 w-full rounded-md py-1 border bg-white 
-          ${error ? "border-red-500" : "border-gray-300 focus-within:border-blue-500"}
+        className={`mt-2 w-full rounded-md py-1 border bg-card 
+          ${error ? "border-red-500" : "border-border focus-within:border-blue-500"}
         `}
       >
         <PhoneInput
@@ -28,13 +26,14 @@ export default function PhoneInputField({ value, onChange, error }: Props) {
           value={value}
           onChange={onChange}
           enableSearch
-          containerClass="!w-full "
-          inputClass="!w-full px-3 py-5 text-sm !border-0 !outline-none text-sm"
-          buttonClass="!border-0 !bg-transparent"
-          dropdownClass="text-sm bg-white shadow-md z-50 "
+          containerClass="!w-full phone-input-container"
+          inputClass="!w-full px-3 py-5 text-sm 
+          !bg-card !text-card-foreground !border-0 !outline-none"
+          buttonClass="!border-0 !bg-transparent hover:!bg-transparent"
+          dropdownClass="phone-input-dropdown"
+          searchClass="phone-input-search"
         />
       </div>
-
       {error && (
         <span className="text-red-500 text-sm">{error.message}</span>
       )}

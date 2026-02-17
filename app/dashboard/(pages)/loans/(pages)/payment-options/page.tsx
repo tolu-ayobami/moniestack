@@ -107,7 +107,7 @@ export default function Page() {
                 title="Repayment Successful"
                 message="Your repayment has been successfully initialized."
                 actionLabel="Get Started"
-                actionHref="/dashboard/"
+                actionurl="/dashboard/"
                 iconSrc="/icons/success.svg"
             />
 

@@ -1,0 +1,169 @@
+{
+    "transactions": {
+        "getAll": {
+            "endpoint": "GET /api/transactions?page=1&limit=10&type=all",
+            "description": "Get all transactions with pagination and optional filtering",
+            "queryParams": {
+                "page": "Page number (default: 1)",
+                "limit": "Items per page (default: 10, max: 50)",
+                "type": "Filter by type: all, loan, savings, wallet, bills (default: all)",
+                "status": "Filter by status: all, completed, pending, failed (default: all)",
+                "startDate": "Filter from date (ISO format)",
+                "endDate": "Filter to date (ISO format)"
+            },
+            "response": {
+                "success": true,
+                "message": "Transactions retrieved successfully",
+                "data": {
+                    "transactions": [
+                        {
+                            "id": "txn_98765",
+                            "type": "LOAN_REPAYMENT",
+                            "category": "loan",
+                            "amount": 26750,
+                            "description": "Loan Repayment - February 2026",
+                            "status": "COMPLETED",
+                            "paymentMethod": "WALLET",
+                            "reference": "REPAY12345",
+                            "createdAt": "2026-02-05T14:31:00Z",
+                            "completedAt": "2026-02-05T14:31:00Z",
+                            "metadata": {
+                                "loanId": "loan_67890",
+                                "repaymentId": "repay_12345",
+                                "remainingBalance": 80250
+                            }
+                        },
+                        {
+                            "id": "txn_98764",
+                            "type": "LOAN_DISBURSEMENT",
+                            "category": "loan",
+                            "amount": 150000,
+                            "description": "NYSC Loan Disbursement",
+                            "status": "COMPLETED",
+                            "paymentMethod": "BANK_TRANSFER",
+                            "reference": "DISB67890",
+                            "createdAt": "2026-02-05T15:00:00Z",
+                            "completedAt": "2026-02-05T15:01:00Z",
+                            "metadata": {
+                                "loanId": "loan_67890",
+                                "applicationId": "app_67890"
+                            }
+                        },
+                        {
+                            "id": "txn_98763",
+                            "type": "SAVINGS_DEPOSIT",
+                            "category": "savings",
+                            "amount": 50000,
+                            "description": "Fixed Savings Deposit",
+                            "status": "COMPLETED",
+                            "paymentMethod": "WALLET",
+                            "reference": "SAV123456",
+                            "createdAt": "2026-02-04T10:00:00Z",
+                            "completedAt": "2026-02-04T10:00:00Z",
+                            "metadata": {
+                                "savingsId": "sav_001",
+                                "planName": "6 Months Fixed"
+                            }
+                        },
+                        {
+                            "id": "txn_98762",
+                            "type": "WALLET_FUNDING",
+                            "category": "wallet",
+                            "amount": 100000,
+                            "description": "Wallet Funding via Card",
+                            "status": "COMPLETED",
+                            "paymentMethod": "CARD",
+                            "cardLast4": "4539",
+                            "reference": "FUND98762",
+                            "createdAt": "2026-02-03T14:20:00Z",
+                            "completedAt": "2026-02-03T14:20:00Z",
+                            "metadata": {
+                                "fundingSource": "CARD"
+                            }
+                        },
+                        {
+                            "id": "txn_98761",
+                            "type": "BILL_PAYMENT",
+                            "category": "bills",
+                            "amount": 5000,
+                            "description": "Airtime Purchase - MTN",
+                            "status": "COMPLETED",
+                            "paymentMethod": "WALLET",
+                            "reference": "BILL98761",
+                            "createdAt": "2026-02-02T16:45:00Z",
+                            "completedAt": "2026-02-02T16:45:00Z",
+                            "metadata": {
+                                "provider": "MTN",
+                                "phoneNumber": "08012345678"
+                            }
+                        },
+                        {
+                            "id": "txn_98760",
+                            "type": "WALLET_WITHDRAWAL",
+                            "category": "wallet",
+                            "amount": 25000,
+                            "description": "Withdrawal to Bank Account",
+                            "status": "PENDING",
+                            "paymentMethod": "BANK_TRANSFER",
+                            "reference": "WITH98760",
+                            "createdAt": "2026-02-01T12:00:00Z",
+                            "completedAt": null,
+                            "metadata": {
+                                "bankName": "GTBank",
+                                "accountNumber": "0123456789"
+                            }
+                        },
+                        {
+                            "id": "txn_98759",
+                            "type": "SAVINGS_WITHDRAWAL",
+                            "category": "savings",
+                            "amount": 30000,
+                            "description": "Savings Withdrawal",
+                            "status": "COMPLETED",
+                            "paymentMethod": "WALLET",
+                            "reference": "SAVW98759",
+                            "createdAt": "2026-01-30T11:00:00Z",
+                            "completedAt": "2026-01-30T11:01:00Z",
+                            "metadata": {
+                                "savingsId": "sav_002"
+                            }
+                        },
+                        {
+                            "id": "txn_98758",
+                            "type": "LOAN_REPAYMENT",
+                            "category": "loan",
+                            "amount": 26750,
+                            "description": "Loan Repayment - January 2026",
+                            "status": "COMPLETED",
+                            "paymentMethod": "CARD",
+                            "cardLast4": "5399",
+                            "reference": "REPAY11111",
+                            "createdAt": "2026-01-05T09:30:00Z",
+                            "completedAt": "2026-01-05T09:30:00Z",
+                            "metadata": {
+                                "loanId": "loan_67890",
+                                "repaymentId": "repay_11111"
+                            }
+                        }
+                    ],
+                    "pagination": {
+                        "currentPage": 1,
+                        "totalPages": 5,
+                        "totalItems": 45,
+                        "itemsPerPage": 10,
+                        "hasNextPage": true,
+                        "hasPreviousPage": false
+                    },
+                    "summary": {
+                        "totalCredits": 150000,
+                        "totalDebits": 113500,
+                        "netBalance": 36500
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+

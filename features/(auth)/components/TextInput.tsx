@@ -21,7 +21,7 @@ export default function TextInput({
       <input
         {...register}
         {...rest}
-         className={`w-full h-12 rounded-lg border border-gray-300 bg-white px-3 text-sm focus:outline-none
+        className={`w-full h-12 rounded-lg border border-border bg-card px-3 text-sm focus:outline-none
         }`}
       />
 

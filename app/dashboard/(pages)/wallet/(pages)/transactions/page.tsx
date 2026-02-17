@@ -13,7 +13,7 @@ export default function TransactionHistoryPage() {
   const [startDate, setStartDate] = useState<Date | undefined>();
   const [endDate, setEndDate] = useState<Date | undefined>();
 
- 
+
   const filteredTransactions = transactions.filter(tx => {
     if (!startDate || !endDate) return true;
 
@@ -31,30 +31,30 @@ export default function TransactionHistoryPage() {
         subtitle="Lorem ipsum dolor acrt"
       />
 
-      <div className="h-screen bg-gray-50 p-4">
-        
+      <div className="h-screen bg-background p-4">
+
         <button
           onClick={() => setShowFilter(true)}
-          className="border flex mt-3 gap-2 rounded-md px-3 py-2 text-sm"
+          className="border border-border flex mt-3 gap-2 rounded-md px-3 py-2 text-sm"
         >
           <Image src="/icons/filter.svg" alt="filter" width={20} height={20} />
           Filter
         </button>
 
-        
+
         {grouped.today.length > 0 && (
           <>
-            <h3 className="text-sm font-medium text-gray-500 mt-6">Today</h3>
+            <h3 className="text-sm font-medium text-foreground mt-6">Today</h3>
             {grouped.today.map(tx => (
               <TransactionItem key={tx.id} transaction={tx} />
             ))}
           </>
         )}
 
-       
+
         {grouped.yesterday.length > 0 && (
           <>
-            <h3 className="text-sm font-medium text-gray-500 mt-6">
+            <h3 className="text-sm font-medium text-foreground mt-6">
               Yesterday
             </h3>
             {grouped.yesterday.map(tx => (
@@ -63,10 +63,10 @@ export default function TransactionHistoryPage() {
           </>
         )}
 
-        
+
         {grouped.earlier.length > 0 && (
           <>
-            <h3 className="text-sm font-medium text-gray-500 mt-6">
+            <h3 className="text-sm font-medium text-foreground mt-6">
               Earlier
             </h3>
             {grouped.earlier.map(tx => (
@@ -76,7 +76,7 @@ export default function TransactionHistoryPage() {
         )}
       </div>
 
-    
+
       {showFilter && (
         <TransactionFilterModal
           onClose={() => setShowFilter(false)}

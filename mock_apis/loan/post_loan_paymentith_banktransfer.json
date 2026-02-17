@@ -1,0 +1,23 @@
+{
+    "processBankTransferRepayment": {
+        "endpoint": "POST /api/loans/repayment/bank-transfer",
+        "description": "Generate bank transfer details for repayment",
+        "request": {
+            "repaymentId": "repay_12345"
+        },
+        "response": {
+            "success": true,
+            "message": "Bank transfer details generated",
+            "data": {
+                "repaymentId": "repay_12345",
+                "accountName": "Fintech App - Loan Repayment",
+                "accountNumber": "0123456789",
+                "bankName": "Providus Bank",
+                "amount": 26750,
+                "reference": "REPAY12345",
+                "expiresAt": "2026-02-05T15:30:00Z",
+                "instructions": "Transfer the exact amount to the account above. Your loan will be credited automatically."
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+{
+   "processWalletRepayment": {
+        "endpoint": "POST /api/loans/repayment/wallet",
+        "description": "Process repayment using wallet",
+        "request": {
+          "repaymentId": "repay_12345",
+          "pin": "1234"
+        },
+        "responses": {
+          "success": {
+            "success": true,
+            "message": "Repayment successful",
+            "data": {
+              "repaymentId": "repay_12345",
+              "loanId": "loan_67890",
+              "amount": 26750,
+              "paymentMethod": "WALLET",
+              "status": "COMPLETED",
+              "transactionId": "txn_98765",
+              "completedAt": "2026-02-05T14:31:00Z",
+              "remainingBalance": 80250,
+              "nextPaymentAmount": 26750,
+              "nextPaymentDate": "2026-04-05"
+            }
+          },
+          "insufficientBalance": {
+            "success": false,
+            "message": "Insufficient wallet balance",
+            "error": {
+              "code": "INSUFFICIENT_BALANCE",
+              "walletBalance": 15000,
+              "requiredAmount": 26750,
+              "shortfall": 11750
+            }
+          },
+          "invalidPin": {
+            "success": false,
+            "message": "Invalid PIN",
+            "error": {
+              "code": "INVALID_PIN",
+              "attemptsRemaining": 2
+            }
+          }
+        }
+      }
+
+    }

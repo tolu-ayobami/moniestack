@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "message": "User data retrieved successfully",
+  "data": {
+    "userId": "usr_12345",
+    "firstName": "Tolu",
+    "lastName": "Ayobami",
+    "email": "tolu@example.com",
+    "phone": "08012345678",
+    "userType": "NYSC",
+    "verificationStatus": "PENDING",
+    "features": {
+      "loans": true,
+      "savings": true,
+      "investment": true,
+      "bills": false,
+      "wallet": true
+    },
+    "allowedLoanTypes": [
+      "NYSC",
+      "FAST_CASH"
+    ],
+    "profileCompletion": 60,
+    "hasActiveLoans": false,
+    "kycStatus": "PENDING"
+  }
+}

@@ -16,8 +16,16 @@ import TextInput from '@/features/(auth)/components/TextInput';
 import PrimaryButton from '@/features/(auth)/components/PrimaryButtons';
 import PhoneInputField from '@/features/(auth)/components/PhoneInput';
 import DateInput from '@/components/Datepicker';
+import SelectInput from '@/components/selectinput';
 
-const ageConfirmation = ["yes", "no"];
+const ageConfirmation = [
+    { value: "yes", label: "Yes" },
+    { value: "no", label: "No" },
+];
+const Gender = [
+    { value: "male", label: "Male" },
+    { value: "female", label: "Female" },
+];
 
 const Page = () => {
     const [verify, setVerify] = useState(false)
@@ -45,7 +53,6 @@ const Page = () => {
         } satisfies Partial<personalinfoform>
     });
     const watchAge = watch("ageConfirmation");
-
 
     const bvnMutation = useMutation({
         mutationFn: async (bvn: string) => {
@@ -107,41 +114,14 @@ const Page = () => {
 
                 <form data-testid="form" onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
 
-                    <div className="flex flex-col gap-1">
-                        <h1 className="text-sm text-gray-700 font-poppins">Are you older than 18years ?</h1>
-
-                        <Controller
-                            name="ageConfirmation"
-                            control={control}
-                            render={({ field }) => (
-                                <Listbox value={field.value} onChange={field.onChange}>
-                                    <div className="relative">
-                                        <Listbox.Button className="w-full bg-white border px-3 py-3 rounded-lg text-left flex justify-between">
-                                            {field.value || "Select "}
-                                            <ChevronDownIcon className="w-5 h-5 text-gray-500" />
-                                        </Listbox.Button>
-
-                                        <Listbox.Options className="absolute mt-1 w-full bg-white rounded-lg shadow-md">
-                                            {ageConfirmation.map((org) => (
-                                                <Listbox.Option
-                                                    key={org}
-                                                    value={org}
-                                                    className="px-3 py-2 cursor-pointer hover:bg-gray-100"
-                                                >
-                                                    {org}
-                                                </Listbox.Option>
-                                            ))}
-                                        </Listbox.Options>
-                                    </div>
-                                </Listbox>
-                            )}
-                        />
-                        {errors.ageConfirmation && (
-                            <span className="text-red-500 text-sm">
-                                {errors.ageConfirmation.message}
-                            </span>
-                        )}
-                    </div>
+                    <SelectInput
+                        label="Are you older than 18years ?"
+                        name="ageConfirmation"
+                        control={control}
+                        options={ageConfirmation}
+                        placeholder="Select your category"
+                        error={errors.ageConfirmation}
+                    />
 
                     {watchAge === "yes" && (
                         <div className='flex gap-2'>
@@ -180,14 +160,14 @@ const Page = () => {
                     />
 
                     <div className="flex flex-col space-y-1">
-                        <label className="text-sm text-gray-700 font-poppins">BVN</label>
+                        <label className="text-sm text-foreground font-poppins">BVN</label>
                         <div className='w-full flex'>
                             <input
                                 type="text"
                                 id="bvn"
                                 {...register("bvn")}
                                 placeholder="Enter your BVN"
-                                className="w-full rounded-l-lg border border-gray-300 px-3 py-3 text-sm outline-none"
+                                className="w-full rounded-l-lg bg-card border border-border px-3 py-3 text-sm outline-none"
                             />
                             <button
                                 type="button"
@@ -210,16 +190,17 @@ const Page = () => {
                     </div>
 
                     <div className='flex gap-2'>
-                        <div className=" w-full flex flex-col space-y-1">
-                            <label className="text-sm text-gray-700 font-poppins">Gender</label>
-                            <select data-testid="gender" {...register("gender")} className="w-full h-12 rounded-lg border border-gray-300 bg-white px-3 text-sm outline-none ">
-                                <option value="">Select an option</option>
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                            </select>
-                            {errors.gender && <span className="text-red-500 text-sm">{errors.gender.message}</span>}
-                        </div>
 
+                        <div className="w-full">
+                            <SelectInput
+                                label="Gender"
+                                name="gender"
+                                control={control}
+                                options={Gender}
+                                placeholder="Select your gender"
+                                error={errors.gender}
+                            />
+                        </div>
 
                         <div className="w-full">
                             <DateInput

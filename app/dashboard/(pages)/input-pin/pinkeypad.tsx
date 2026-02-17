@@ -28,7 +28,7 @@ const PinKeypad: React.FC<PinKeypadProps> = ({ onDigit, onDelete, isLoading }) =
 
   return (
     <div className="px-10">
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-4 text-black">
         {keys.map((key, index) => {
           if (key === '') {
             return <div key={index} />

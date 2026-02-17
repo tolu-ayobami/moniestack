@@ -2,11 +2,15 @@
 export interface TransactionType {
   id: number;
   type: "Deposit" | "Withdrawal";
-  createdAt: string; 
+  createdAt: string;
   amount: number;
   wallet: string;
   status: "success" | "pending" | "failed";
   icon: string;
+  bankName: string;
+  accountName: string;
+  remark:string;
+  accountNumber:string;
 }
 
 export enum PaymentMethodType {
@@ -23,3 +27,9 @@ export type PaymentMethodResult =
   | { type: PaymentMethodType.BANK_TRANSFER };
 
 
+export type Beneficiary = {
+  id: string
+  accountName: string
+  accountNumber: string
+  bankName: string
+}

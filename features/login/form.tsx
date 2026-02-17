@@ -10,15 +10,20 @@ import { useLoginMutation } from "./mutation";
 import PasswordInput from "../(auth)/components/PasswordInput";
 import PrimaryButton from "../(auth)/components/PrimaryButtons";
 import TextInput from "../(auth)/components/TextInput";
+import Image from "next/image";
+import Link from "next/link";
+import Otppage from "@/components/modals/OtpModal";
 
-interface LoginFormProps {
-    onOtpOpen: (email: string) => void;
-}
-
-export default function LoginForm({ onOtpOpen }: LoginFormProps) {
+export default function LoginForm() {
 
     const router = useRouter();
     const login = useLoginMutation();
+
+    const [isOtpModalOpen, setOtpModalOpen] = useState(false);
+
+    const [otpReference, setOtpReference] = useState("");
+
+    const handleClose = () => setOtpModalOpen(false);
 
     const { register, handleSubmit, watch, formState: { errors, isSubmitting }, reset } = useForm<LoginInput>({
         resolver: zodResolver(loginSchema),
@@ -29,40 +34,73 @@ export default function LoginForm({ onOtpOpen }: LoginFormProps) {
 
     const onSubmit = (data: LoginInput) => {
         login.mutate(data, {
-            onSuccess: () => {
-                toast.success("Login successful");
-                onOtpOpen(email);
-                reset();
+            onSuccess: (res) => {
+                const { token, requiresOtp, otpReference } = res.data;
+                if (requiresOtp && otpReference) {
+                    toast.success("Verification code sent to your email");
+                    setOtpReference(res.data.otpReference);
+                    setOtpModalOpen(true);
+                    return;
+                } else {
+                    toast.success("Login successful");
+                    router.push("/dashboard");
+                    reset();
+                    return;
+                }
             },
+
             onError: (err: any) => {
                 toast.error(err?.response?.data?.message || "Login failed");
-              
             },
         });
+
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
-            <div className="flex flex-col gap-6">
-                <TextInput
-                    label="Email"
-                    placeholder="you@example.com"
-                    error={errors.email}
-                    register={register("email")}
-                />
-
-                <PasswordInput
-                    label="Password"
-                    register={register("password")}
-                    error={errors.password}
-                />
+        <div className="min-h-screen flex flex-col justify-center px-4 pb-6">
+            <div className="w-full md:max-w-md flex flex-col items-center justify-center">
+                <h1 className="text-[24px] font-poppins font-semibold text-primary-text">Welcome Back!</h1>
+                <p className="font-poppins text-[12px] text-primary-text">Continue from where you left off</p>
             </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
+                <div className="flex flex-col gap-6">
+                    <TextInput
+                        label="Email"
+                        placeholder="input your email address"
+                        error={errors.email}
+                        register={register("email")}
+                    />
 
-            <div className="mt-8">
-                <PrimaryButton type="submit" loading={isSubmitting}>
-                    Login
-                </PrimaryButton>
-            </div>
-        </form>
+                    <PasswordInput
+                        label="Password"
+                        register={register("password")}
+                        error={errors.password}
+                    />
+                </div>
+
+                <p className="text-sm"> Forgot Password? <Link href="/forgot-password" className="text-sm text-center text-foreground italic font-semibold cursor-pointer hover:underline">Reset here</Link></p>
+
+                <div className="mt-6">
+                    <PrimaryButton type="submit" loading={login.isPending}>
+                        Login
+                    </PrimaryButton>
+                </div>
+
+                <div className=" flex items-center justify-center flex-col">
+                    <p className=" text-smfont-poppins text-center">
+                        New user? <Link href="/signup" className="text-foreground text-smitalic font-semibold cursor-pointer hover:underline">Sign up</Link>
+                    </p>
+                    <Image src="/images/logo2.svg" alt="logo" width={100} height={100} className="h-auto w-auto fixed bottom-10" />
+                </div>
+            </form>
+
+            <Otppage
+                isOpen={isOtpModalOpen}
+                onClose={handleClose}
+                email={email}
+                otpReference={otpReference}
+                type="login"
+            />
+        </div>
     );
 }

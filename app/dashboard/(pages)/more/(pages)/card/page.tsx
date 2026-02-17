@@ -1,12 +1,17 @@
-"use client"
-import HeaderWithBack from "@/components/HeaderwithBack";
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { CreditCard, Landmark, Check } from "lucide-react";
+import HeaderWithBack from "@/components/HeaderwithBack";
 import { useRouter } from "next/navigation";
 
+export default function CardsPage() {
+  const [actionModal, setActionModal] = useState(false);
+  const [deactivateModal, setDeactivateModal] = useState(false);
+  const [isDefault, setIsDefault] = useState(false);
+  const router = useRouter();
 
-export default function CardsScreen() {
-
-  const router = useRouter()
   const handleGetCard = async () => {
     try {
       const response = await fetch('/api/request-atm-card', {
@@ -26,54 +31,126 @@ export default function CardsScreen() {
   };
 
   return (
-    <div className="h-screen">
+    <div className="min-h-screen  flex flex-col">
 
       <HeaderWithBack title="Cards" subtitle="Lorem ipsum dolor acrt" />
 
-      <div className="p-4 mt-8">
 
-        <div className="flex flex-col gap-4 bg-[#293D88] rounded-2xl py-6 px-6 text-white mb-6 max-w-lg ">
-          <div className="flex justify-between items-start ">
-            <Image src="/icons/Chip.png" alt="chip" width={50} height={50}/>
-             <Image src="/icons/Mastercard.png" alt="master" width={45} height={45}/>
+      <div className="px-5 mt-6 relative">
+        <div className="bg-card-gradient rounded-2xl p-6 text-white relative">
+          {isDefault && (
+            <div className="absolute -top-3 -right-3 bg-green-500 rounded-full p-1">
+              <Check size={18} />
+            </div>
+          )}
+
+          <div className="flex justify-between items-center">
+
+            <Image src="/icons/Chip.png" alt="chip" width={50} height={50} />
+
+            <div className="flex gap-4">
+              <button
+                onClick={() => setActionModal(true)}
+                className="h-8  my-auto bg-white/20 px-2 rounded-md text-xs"
+              >
+                Manage Card
+              </button>
+
+              <div className="">
+                <Image src="/icons/Mastercard.png" alt="master" width={45} height={45} />
+              </div>
+
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <p className="text-3xl">****  ****  **** </p>
-            <p className="text-xl mb-2">1234</p>
-          </div>
-          <div className="flex justify-between items-center ">
+
+          <p className="mt-6 tracking-widest text-lg">
+            **** **** **** 1234
+          </p>
+
+          <div className="flex justify-between mt-6 text-sm">
             <div>
-              <p className="text-[9px] opacity-80 mb-1">Cardholder Name</p>
-              <p className="text-md font-semibold">Kingsley Chukwuemeka</p>
+              <p className="text-xs opacity-70">Cardholder Name</p>
+              <p>Kingsley Chukwuemeka</p>
             </div>
-            <div className="flex flex-col items-end">
-              <p className="text-[10px] opacity-80 mb-1">Expiry Date</p>
-              <p className="font-noto text-2xl float-left">01/22</p>
+            <div>
+              <p className="text-[10px] opacity-70">Expiry Date</p>
+              <p className="text-[17px] float-right">01/22</p>
             </div>
           </div>
-        </div>
-
-
-        <button
-        onClick={() => router.push("/dashboard/new-card")}
-          className="fixed bottom-40 right-5 bg-blue-950 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center active:scale-90 transition z-50"
-        >
-          <Image src="/icons/plus.svg" alt="add" width={28} height={28} />
-        </button>
-        
-        <div className="fixed bottom-6 left-0 right-0 flex flex-col gap-4 max-w-lg m-auto px-4">
-          <button
-            onClick={handleGetCard}
-            className=" bg-blue-950 text-white py-3 rounded"
-          >
-            Set as default
-          </button>
-
-          <button className=" border border-gray-300 py-3 rounded ">
-            Delete
-          </button>
         </div>
       </div>
+
+
+      <div className="mt-auto mb-10 p-5 flex gap-4">
+        <button onClick={() => router.push("/dashboard/more/link-card")} className="flex-1 bg-[#07187A] text-white py-3 rounded-lg flex items-center justify-center gap-2">
+          <CreditCard size={16} /> Link Card
+        </button>
+        <button onClick={() => router.push("/dashboard/more/link-bank")} className="flex-1 border border-blue-500 text-blue-600 py-3 rounded-lg flex items-center justify-center gap-2">
+          <Landmark size={16} /> Link Bank
+        </button>
+      </div>
+
+
+      {actionModal && (
+        <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
+          <div className="bg-white w-80 rounded-xl p-6">
+            <h2 className="font-semibold">Make an action</h2>
+            <p className="text-sm text-gray-500 mt-1">
+              What would you like to do?
+            </p>
+
+            <div className="flex justify-between mt-6">
+              <button
+                onClick={() => {
+                  setIsDefault(true);
+                  setActionModal(false);
+                }}
+                className="bg-blue-500 text-white px-4 py-2 rounded-md text-sm"
+              >
+                Set as default
+              </button>
+
+              <button
+                onClick={() => {
+                  setDeactivateModal(true);
+                  setActionModal(false);
+                }}
+                className="bg-red-400 text-white px-4 py-2 rounded-md text-sm"
+              >
+                Deactivate
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+
+      {deactivateModal && (
+        <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
+          <div className="bg-white w-80 rounded-xl p-6">
+            <h2 className="font-semibold">Deactivate Card</h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Are you sure you can to deactivate this card?
+            </p>
+
+            <div className="flex gap-8 mt-6">
+              <button
+                onClick={() => setDeactivateModal(false)}
+                className="bg-blue-500 text-white px-4 py-2 rounded-md text-sm"
+              >
+                Yes
+              </button>
+
+              <button
+                onClick={() => setDeactivateModal(false)}
+                className="bg-red-400 text-white px-4 py-2 rounded-md text-sm"
+              >
+                No
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

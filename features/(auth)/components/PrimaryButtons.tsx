@@ -16,7 +16,7 @@ export default function PrimaryButton({
         <button
             {...rest}
             disabled={loading || rest.disabled}
-            className={`w-full m-auto cursor-pointer  px-10 py-3 bg-[#0D1227] text-white rounded-lg  ${loading ? "opacity-60 cursor-not-allowed" : ""
+            className={`w-full m-auto cursor-pointer  px-10 py-3 bg-[#07187A] text-white rounded-lg  ${loading ? "opacity-60 cursor-not-allowed" : ""
                 } ${rest.className}`}
         >
             {loading ? (

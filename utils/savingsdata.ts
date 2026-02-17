@@ -25,7 +25,7 @@ export const challenges = [
 
 
 export const savingTypes = [
-  {
+  /*{
     id: 1,
     title: "quick-save",
     rate: "15% Per Annum",
@@ -34,7 +34,7 @@ export const savingTypes = [
     bgColor: "#E5F3F7",
     borderColor: "#30B0C7",
     rateBg: "#CFEBE7",
-  },
+  },*/
   {
     id: 2,
     title: "monie-lock",

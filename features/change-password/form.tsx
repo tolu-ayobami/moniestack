@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { usechangePasswordMutation } from "./mutation";
+import { useChangePasswordMutation } from "./mutation";
 import { FormData, schema } from "./schema";
 import PasswordInput from "../(auth)/components/PasswordInput";
 import PrimaryButton from "../(auth)/components/PrimaryButtons";
@@ -18,12 +18,12 @@ export default function ChangePasswordPage() {
         mode: "onChange",
     });
 
-    const change = usechangePasswordMutation();
+    const change = useChangePasswordMutation();
 
     const onSubmit = (data: FormData) => {
         change.mutate(data, {
-            onSuccess: () => {
-                toast.success("You have successfully changed your password");
+            onSuccess: (res) => {
+                toast.success(res.message);
                 reset();
             },
             onError: (err: any) => {
@@ -49,8 +49,8 @@ export default function ChangePasswordPage() {
 
                 <PasswordInput
                     label="Password"
-                    register={register("password")}
-                    error={errors.password}
+                    register={register("newPassword")}
+                    error={errors.newPassword}
                 />
                 <PasswordInput
                     label="Confirm Password"
@@ -59,7 +59,7 @@ export default function ChangePasswordPage() {
                 />
                 
                 <div className="mt-8">
-                    <PrimaryButton type="submit" loading={isSubmitting}>
+                    <PrimaryButton type="submit" loading={change.isPending}>
                         Continue
                     </PrimaryButton>
                 </div>

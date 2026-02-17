@@ -1,31 +1,41 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { useresetMutation } from "./mutation";
+import { useResetPasswordMutation } from "./mutation";
 import PasswordInput from "../(auth)/components/PasswordInput";
 import PrimaryButton from "../(auth)/components/PrimaryButtons";
 import { SuccessModal } from "@/components/modals/successmodal";
-import { resetPasswordSchema, ResetPasswordFormData } from "./schema"
+import { resetPasswordSchema, ResetPasswordFormData } from "./schema";
 
 export default function ResetPasswordPage() {
     const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+    const [resetSessionId, setResetSessionId] = useState<string | null>(null);
     const router = useRouter();
 
-    const { register, handleSubmit, formState: { errors, isSubmitting, isValid }, reset } = useForm<ResetPasswordFormData>({
+    //  Safe way to access window
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+        setResetSessionId(searchParams.get("token"));
+    }, []);
+
+    const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ResetPasswordFormData>({
         resolver: zodResolver(resetPasswordSchema),
         mode: "onChange",
     });
 
-    const mutation = useresetMutation();
+    const mutation = useResetPasswordMutation();
 
     const onSubmit = (data: ResetPasswordFormData) => {
-        mutation.mutate(data, {
-            onSuccess: () => {
-                toast.success("Password changed successfully!");
+        if (!resetSessionId) return toast.error("Invalid reset token");
+
+        mutation.mutate({ ...data, resetSessionId }, {
+            onSuccess: (res) => {
+                toast.success(res.message);
                 setIsSuccessOpen(true);
                 reset();
             },
@@ -47,8 +57,8 @@ export default function ResetPasswordPage() {
                 <PasswordInput label="Confirm New Password" register={register("confirmPassword")} error={errors.confirmPassword} />
 
                 <div className="mt-8">
-                    <PrimaryButton type="submit" loading={isSubmitting}>
-                        Login
+                    <PrimaryButton type="submit" loading={mutation.isPending}>
+                        Reset Password
                     </PrimaryButton>
                 </div>
 
@@ -63,7 +73,7 @@ export default function ResetPasswordPage() {
                 title="Password changed"
                 message="You have successfully changed your password"
                 actionLabel="Back to Login"
-                actionHref="/login"
+                actionurl="/login"
                 iconSrc="/icons/success.svg"
             />
         </div>

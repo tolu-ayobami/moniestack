@@ -11,6 +11,9 @@ import { SuccessModal } from "@/components/modals/successmodal";
 import RHFListbox from "@/components/RhflistBox";
 import Image from "next/image";
 import PaymentSelectModal from "../modals/FundModal";
+import VerifyPinDrawer from "@/app/dashboard/(pages)/input-pin/page";
+import { PaymentMethodType } from "@/interface/type";
+import PaymentMethodModal from "../modals/FundModal";
 
 const schema = z.object({
   amount: z.union([z.number({ message: "Amount must be a number" }).min(5000, "Minimum amount is ₦5,000").max(1000000, "Maximum amount is ₦1,000,000"), z.nan()])
@@ -30,9 +33,12 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
-  const [isOpen, setIsOpen] = useState(false)
-
   const [hydrated, setHydrated] = React.useState(false);
+
+  const [dailyEarning, setDailyEarning] = useState<number>(0);
+  const [showPayment, setShowPayment] = useState(false);
+  const [showPin, setShowPin] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   React.useEffect(() => setHydrated(true), []);
 
@@ -41,6 +47,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
     register,
     handleSubmit,
     control,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<AutoSaveFormData>({
     resolver: zodResolver(schema),
@@ -50,6 +57,56 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
 
     mode: "onChange",
   });
+  const handlePaymentSelect = (result: any) => {
+    setShowPayment(false);
+
+    if (result.type === PaymentMethodType.WALLET) {
+      walletFlow();
+    }
+
+    if (result.type === PaymentMethodType.SAVED_CARD) {
+      payWithSavedCard(result.cardId);
+    }
+
+    if (result.type === PaymentMethodType.NEW_CARD) {
+      payWithNewCard();
+    }
+
+    if (result.type === PaymentMethodType.BANK_TRANSFER) {
+      openBankTransfer();
+    }
+  };
+
+  const walletFlow = () => {
+    setShowPin(true);
+  };
+
+  /* === PIN VERIFIED (same as onPinVerified) === */
+  const onPinVerified = async (pin: string) => {
+    setShowPin(false);
+
+    // TODO: CALL SAVINGS API HERE
+    //await new Promise((r) => setTimeout(r, 800));
+
+    setShowSuccess(true);
+  };
+
+
+
+
+  function payWithSavedCard(cardId: string) {
+    alert(`Paid with card ${cardId}`);
+  }
+
+  function payWithNewCard() {
+    alert("Opening Paystack...");
+  }
+
+  function openBankTransfer() {
+    alert("Open bank transfer sheet");
+  }
+
+  const amount = watch("amount");
 
   const onSubmit = async (data: AutoSaveFormData) => {
     await fetch("/", {
@@ -61,9 +118,8 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
         savingsId,
       }),
     });
-    setIsOpen(true)
+    setShowPayment(true);
 
-    setOpen(false);
   };
 
   return (
@@ -79,12 +135,12 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
 
           <div>
-            <label className="text-sm">Amount to save</label>
+            <label className="text-sm text-foreground">Amount to save</label>
             <input
               {...register("amount", {
                 valueAsNumber: true,
               })}
-              className="w-full rounded-lg border px-3 py-3"
+              className="w-full bg-card rounded-lg border border-border px-3 py-3 text-sm"
               placeholder="₦0.00"
             />
             {errors.amount && <p className="text-red-500">{errors.amount.message}</p>}
@@ -116,18 +172,29 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
           </div>
         </form>
 
-        <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+        {showPayment && (
+          <PaymentMethodModal
+            amount={amount}
+            onClose={() => setShowPayment(false)}
+            onSelect={handlePaymentSelect}
+          />
+        )}
+
+        <VerifyPinDrawer
+          isOpen={showPin}
+          title="Confirm Funding"
+          subtitle="Enter your PIN "
+          onPinVerified={onPinVerified}
+          onClose={() => setShowPin(false)}
+        />
 
         <SuccessModal
-          isOpen={open}
-          onClose={() => {
-            setOpen(false);
-            router.push(`/dashboard/savings/${savingsType}`);
-          }}
-          title="Auto Save Created"
-          message="Your auto save has been set successfully"
-          actionLabel="Done"
-          actionHref={`/dashboard/savings/${savingsType}`}
+          isOpen={showSuccess}
+          title="Savings Successful"
+          message="Your money has been saved successfully"
+          actionLabel="back"
+          onClose={() => setShowSuccess(false)}
+          actionurl="/dashboard/savings"
         />
       </div>
     </div>

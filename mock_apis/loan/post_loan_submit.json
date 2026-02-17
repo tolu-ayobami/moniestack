@@ -1,0 +1,25 @@
+{
+    "request": {
+        "loanTypeId": "nysc_loan",
+        "loanAmount": 300000,
+        "duration": "6 months",
+        "repaymentStartDate": "2026-03-05",
+        "acceptedTerms": true
+    },
+    "response": {
+        "success": true,
+        "message": "Loan request submitted successfully",
+        "data": {
+            "applicationId": "app_67890",
+            "loanAmount": 300000,
+            "interestRate": 7,
+            "totalRepayment": 321000,
+            "monthlyRepayment": 53500,
+            "duration": "6 months",
+            "status": "APPROVED",
+            "disbursementStatus": "COMPLETED",
+            "disbursedAt": "2026-02-05T14:30:00Z",
+            "nextStep": "SUCCESS_SCREEN"
+        }
+    }
+}

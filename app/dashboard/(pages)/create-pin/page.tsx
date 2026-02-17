@@ -29,7 +29,7 @@ export default function CreatePinPage() {
         title="Pin Created"
         message="Your pin has ben created."
         actionLabel="Back"
-        actionHref={`/dashboard/wallet`}
+        actionurl={`/dashboard/wallet`}
         iconSrc="/icons/success.svg"
       />
     </div>

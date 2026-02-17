@@ -9,8 +9,10 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import { SelectModal } from "@/components/modals/Durationmodal";
 import { SuccessModal } from "@/components/modals/successmodal";
-import PaymentSelectModal from "../modals/FundModal";
 import SavingsSummary from "./SavingsSummary";
+import VerifyPinDrawer from "@/app/dashboard/(pages)/input-pin/page";
+import { PaymentMethodType } from "@/interface/type";
+import PaymentMethodModal from "../modals/FundModal";
 
 type SavingsType = "monie-lock" | "monie-target";
 
@@ -57,6 +59,11 @@ export default function SavingsForm({
     const [showSummary, setShowSummary] = useState(false);
     const [summaryData, setSummaryData] = useState<any>(null);
 
+
+    const [showPayment, setShowPayment] = useState(false);
+    const [showPin, setShowPin] = useState(false);
+    const [showSuccess, setShowSuccess] = useState(false);
+
     const {
         register,
         handleSubmit,
@@ -95,9 +102,59 @@ export default function SavingsForm({
         setIsModalOpen(false);
     };
 
+    const handlePaymentSelect = (result: any) => {
+        setShowPayment(false);
+
+        if (result.type === PaymentMethodType.WALLET) {
+            walletFlow();
+        }
+
+        if (result.type === PaymentMethodType.SAVED_CARD) {
+            payWithSavedCard(result.cardId);
+        }
+
+        if (result.type === PaymentMethodType.NEW_CARD) {
+            payWithNewCard();
+        }
+
+        if (result.type === PaymentMethodType.BANK_TRANSFER) {
+            openBankTransfer();
+        }
+    };
+
+    const walletFlow = () => {
+        setShowPin(true);
+    };
+
+    /* === PIN VERIFIED (same as onPinVerified) === */
+    const onPinVerified = async (pin: string) => {
+        setShowPin(false);
+
+        // TODO: CALL SAVINGS API HERE
+        //await new Promise((r) => setTimeout(r, 800));
+
+        setShowSuccess(true);
+    };
+
+
+
+
+    function payWithSavedCard(cardId: string) {
+        alert(`Paid with card ${cardId}`);
+    }
+
+    function payWithNewCard() {
+        alert("Opening Paystack...");
+    }
+
+    function openBankTransfer() {
+        alert("Open bank transfer sheet");
+    }
+
+
     const onSubmit = async (data: SavingsFormData) => {
         console.log("Payload:", data);
-        
+
         const summaryPayload = {
             name: data.name,
             amount: data.amount,
@@ -107,13 +164,13 @@ export default function SavingsForm({
             withholdingTax: totalInterest * 0.1,
             totalValue: totalValue,
         };
-        
+
         setSummaryData(summaryPayload);
         setShowSummary(true);
     };
 
     const handleConfirm = async () => {
-        setIsOpen(true);
+        setShowPayment(true);
         setShowSummary(false);
     };
 
@@ -242,12 +299,12 @@ export default function SavingsForm({
                     </div>
                 )}
 
-                <PrimaryButton type="submit" loading={isSubmitting}>
-                    Continue
-                </PrimaryButton>
+                <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+                    <PrimaryButton type="submit" loading={isSubmitting}>
+                        Continue
+                    </PrimaryButton>
+                </div>
             </form>
-
-            <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
 
             <SelectModal
                 isOpen={isModalOpen}
@@ -257,14 +314,29 @@ export default function SavingsForm({
                 selected={selectedDuration}
             />
 
+            {showPayment && (
+                <PaymentMethodModal
+                    amount={amount}
+                    onClose={() => setShowPayment(false)}
+                    onSelect={handlePaymentSelect}
+                />
+            )}
+
+            <VerifyPinDrawer
+                isOpen={showPin}
+                title="Confirm Funding"
+                subtitle="Enter your PIN "
+                onPinVerified={onPinVerified}
+                onClose={() => setShowPin(false)}
+            />
+
             <SuccessModal
-                isOpen={isSuccessOpen}
-                onClose={() => setIsSuccessOpen(false)}
-                title="Savings Created"
-                message={`${pageTitle} has been successfully created.`}
-                actionLabel="Back"
-                actionHref={`/dashboard/savings/${savingsType}`}
-                iconSrc="/icons/success.svg"
+                isOpen={showSuccess}
+                title="Savings Successful"
+                message="Your money has been saved successfully"
+                actionLabel="back"
+                onClose={() => setShowSuccess(false)}
+                actionurl="/dashboard/savings"
             />
         </div>
     );

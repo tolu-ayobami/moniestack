@@ -10,6 +10,29 @@ module.exports = {
 
   theme: {
     extend: {
+      colors: {
+        'primary-text': "rgb(var(--primary-text) / <alpha-value>)",
+        background: "rgb(var(--background) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        card: {
+          DEFAULT: "rgb(var(--card) / <alpha-value>)",
+          foreground: "rgb(var(--card-foreground) / <alpha-value>)",
+        },
+        primary: {
+          DEFAULT: "rgb(var(--primary) / <alpha-value>)",
+          foreground: "rgb(var(--primary-foreground) / <alpha-value>)",
+        },
+        secondary: {
+          DEFAULT: "rgb(var(--secondary) / <alpha-value>)",
+          foreground: "rgb(var(--secondary-foreground) / <alpha-value>)",
+        },
+        muted: {
+          DEFAULT: "rgb(var(--muted) / <alpha-value>)",
+          foreground: "rgb(var(--muted-foreground) / <alpha-value>)",
+        },
+        border: "rgb(var(--border) / <alpha-value>)",
+      },
+
       fontFamily: {
         geist: ['var(--font-geist-sans)'],
         geistMono: ['var(--font-geist-mono)'],
@@ -23,11 +46,11 @@ module.exports = {
         'moniestack-gradient':
           'linear-gradient(180deg, #FFFFFF 0%, #EDF6FA 54.5%, #FFFFFF 100%)',
 
-          'card-gradient':
-           'linear-gradient(79.04deg, #2754C8 3.65%, #110F72 116.1%)',
+        'card-gradient':
+          'linear-gradient(79.04deg, #2754C8 3.65%, #110F72 116.1%)',
 
-           'savingscard':
-           'linear-gradient(77.85deg, #44D687 14.24%, #0C6A38 42.84%, rgba(12, 106, 56, 0.9) 65.15%, #1EEB89 116.06%)'
+        'savingscard':
+          'linear-gradient(77.85deg, #44D687 14.24%, #0C6A38 42.84%, rgba(12, 106, 56, 0.9) 65.15%, #1EEB89 116.06%)'
       },
 
       keyframes: {

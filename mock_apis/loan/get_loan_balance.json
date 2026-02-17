@@ -1,0 +1,33 @@
+
+ {
+ "getLoanBalance": {
+        "endpoint": "GET /api/loans/balance",
+        "description": "Get current loan balance and repayment info",
+        "response": {
+          "success": true,
+          "message": "Loan balance retrieved",
+          "data": {
+            "hasActiveLoan": true,
+            "loanId": "loan_67890",
+            "accountNumber": "9087654323",
+            "totalBalance": 107000,
+            "nextRepaymentAmount": 26750,
+            "nextRepaymentDate": "2026-03-05",
+            "charges": 0,
+            "overdueAmount": 0,
+            "isOverdue": false,
+            "loanDetails": {
+              "loanAmount": 150000,
+              "totalRepayment": 160500,
+              "amountPaid": 53500,
+              "amountRemaining": 107000,
+              "monthlyRepayment": 26750,
+              "paymentsCompleted": 2,
+              "paymentsRemaining": 4,
+              "progressPercentage": 33
+            }
+          }
+        }
+      }
+
+    }

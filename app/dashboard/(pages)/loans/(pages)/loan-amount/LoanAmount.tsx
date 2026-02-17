@@ -117,7 +117,7 @@ const eligible = Number(searchParams.get("eligible"));
                             min={min}
                             max={max}
                             placeholder={`₦${min.toLocaleString()} - ₦${max.toLocaleString()}`}
-                            className="border px-3 py-3 rounded-lg outline-none"
+                            className="border-border border bg-card px-3 py-3 rounded-lg outline-none"
                             {...register("loanAmount")}
                         />
                         {errors.loanAmount && (
@@ -138,12 +138,12 @@ const eligible = Number(searchParams.get("eligible"));
                         <button
                             type="button"
                             onClick={() => setIsDurationModalOpen(true)}
-                            className="w-full border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-white"
+                            className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card"
                         >
-                            <span className={watchDuration ? "text-black" : "text-gray-400"}>
+                            <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
                                 {watchDuration || "Select duration"}
                             </span>
-                            <ChevronDownIcon className="w-5 h-5 text-gray-500" />
+                            <ChevronDownIcon className="w-5 h-5 text-foreground" />
                         </button>
                         {errors.duration && (
                             <span className="text-red-500 text-sm">{errors.duration.message}</span>
@@ -166,12 +166,12 @@ const eligible = Number(searchParams.get("eligible"));
                             type="button"
                             onClick={() => watchDuration && setIsScheduleModalOpen(true)}
                             disabled={!watchDuration}
-                            className="w-full border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-white disabled:bg-gray-50"
+                            className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card "
                         >
-                            <span className={watchDuration ? "text-black" : "text-gray-400"}>
+                            <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
                                 {watchDuration ? `${watchDuration.split(' ')[0]} months` : "Select duration first"}
                             </span>
-                            <ChevronDownIcon className="w-5 h-5 text-gray-500" />
+                            <ChevronDownIcon className="w-5 h-5 text-foreground" />
                         </button>
                     </div>
 

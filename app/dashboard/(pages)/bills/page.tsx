@@ -20,9 +20,9 @@ export default function BillsPage() {
     <>
       <HeaderWithBack title="Bills" subtitle="Lorem ipsum dolor acrt" />
 
-      <div className="h-screen bg-[#F7F9FC] px-4 pb-10 mt-6">
+      <div className="h-screen  bg-moniestack-gradient px-4 pb-10 mt-6">
 
-        <div className="flex items-center border gap-2 mb-4 bg-gray-100 px-3 rounded-lg bg-white">
+        <div className="flex items-center border border-border gap-2 mb-4  px-3 rounded-lg bg-card">
           <Image
             src="/icons/search.svg"
             alt="search"
@@ -34,7 +34,7 @@ export default function BillsPage() {
             placeholder="Search for anything"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg bg-gray-100 bg-white text-sm outline-none"
+            className="w-full px-4 py-3 rounded-lg  bg-card text-sm outline-none"
           />
         </div>
 
@@ -46,8 +46,8 @@ export default function BillsPage() {
                 onClick={() =>
                   router.push(`/dashboard/bills/${item.category}/${item.id}`)
                 }
-               className="flex flex-col items-center justify-center bg-white w-24 h-24 rounded-xl shadow-sm"
-    >
+                className="flex flex-col items-center justify-center bg-card w-24 h-24 rounded-xl shadow-sm"
+              >
                 <Image src={item.icon} alt={item.name} width={50} height={50} />
                 <span className="text-xs mt-2">{item.name}</span>
               </button>
@@ -113,7 +113,7 @@ function BillCard({ icon, label, onClick }: any) {
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center justify-center bg-white w-24 h-24 rounded-xl shadow-sm"
+      className="flex flex-col items-center justify-center bg-card w-24 h-24 rounded-xl shadow-sm"
     >
       <Image src={icon} alt={label} width={50} height={50} />
       <span className="text-xs mt-2">{label}</span>

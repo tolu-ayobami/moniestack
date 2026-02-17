@@ -108,7 +108,7 @@ export default function SavingsSummary({
                     </div>
                 </div>
 
-                <div className="px-6">
+                <div className="">
                     <PrimaryButton onClick={onConfirm} loading={isSubmitting}>
                         Continue
                     </PrimaryButton>

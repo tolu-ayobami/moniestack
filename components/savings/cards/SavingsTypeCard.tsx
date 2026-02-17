@@ -4,6 +4,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
+import { ArrowDownCircle, PlusCircle } from "lucide-react";
 
 type SavingsTypeCardProps = {
     id: number;
@@ -32,18 +34,18 @@ export default function SavingsTypeCard({
     toggleShow,
     link,
 }: SavingsTypeCardProps) {
-
+    const { theme } = useTheme();
+    const isDark = theme === 'dark';
     const router = useRouter()
 
     return (
         <Link href={link}>
             <div
-                className="p-5 rounded-xl mb-5 cursor-pointer"
-                style={{ backgroundColor: bgColor, border: `1px solid ${borderColor}` }}
+                className={`p-5 border rounded-xl mb-5 cursor-pointer ${isDark ? 'bg-card border-border' : 'bg-[#E4F3F7] border-[#67C999]'}`}
             >
                 <div className="flex justify-between items-center">
                     <div className="flex gap-2 items-center">
-                        <p className="font-poppins font-semibold text-[#2A2D7C] text-sm">{title}</p>
+                        <p className="font-poppins font-semibold text-foreground text-sm">{title}</p>
                         <span
                             onClick={(e) => {
                                 e.preventDefault();
@@ -57,46 +59,44 @@ export default function SavingsTypeCard({
                     </div>
 
                     <div
-                        className="rounded-lg p-1 flex justify-center items-center w-fit"
-                        style={{ backgroundColor: rateBg }}
+                        className={` ${isDark ? 'bg-background' : 'bg-[#D2ECE7]'} rounded-lg p-1 border border-border flex justify-center items-center w-fit`}
                     >
-                        <p className="text-[#14AE5C] text-[8px] font-poppins">{rate}</p>
+                        <p className={`${isDark ? 'text-foreground' : 'text-[#14AE5C]'} text-[8px] font-poppins`}>{rate}</p>
                     </div>
                 </div>
 
-                <div className="flex flex-wrap gap-3 mt-5">
+                <div className="flex flex-wrap justify-center gap-3 mt-5">
                     <div className=" flex flex-col gap-3">
                         <div>
-                            <p className="font-poppins text-[10px] text-[#2A2D7C]">Amount saved</p>
+                            <p className="font-poppins text-[10px] text-foreground ">Amount saved</p>
                             <p className="font-semibold font-poppins">
                                 {showAmount ? `₦${amountSaved.toLocaleString()}` : "****"}
                             </p>
                         </div>
-                         
-                        <button 
+
+                        <button
                             onClick={(e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
                                 router.push(`/dashboard/savings/${title}/${id}/add`);
-                            }}  className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
-                                <p className="font-poppins text-[12px]">Add</p>
-                                <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
-                            </button>
-                        
+                            }} className={`w-32 ${isDark ? 'bg-background' : 'bg-[#D2DDE3]'} flex gap-2 items-center justify-center rounded-lg px-4 py-2`}>
+                            <p className={`font-poppins text-[12px] ${isDark ? 'text-card-foreground' : 'text-foreground'}`}>Add</p>
+                            <PlusCircle size={18} />
+                        </button>
+
                     </div>
 
                     <div className=" flex flex-col gap-3">
                         <div>
-                            <p className="font-poppins text-[10px] text-[#2A2D7C]">Interest earned</p>
+                            <p className="font-poppins text-[10px] text-foreground ">Interest earned</p>
                             <p className="font-semibold font-poppins">
                                 {showAmount ? `₦${interestEarned.toLocaleString()}` : "****"}
                             </p>
                         </div>
 
-
-                        <button className="w-32 bg-[#D2DDE3] flex gap-2 items-center justify-center rounded-lg px-4 py-2">
-                            <p className="font-poppins text-[12px]">Withdraw</p>
-                            <Image src="/icons/arrow-down.svg" alt="withdraw" width={23} height={23} />
+                        <button className={`w-32 ${isDark ? 'bg-background' : 'bg-[#D2DDE3]'} flex gap-2 items-center justify-center rounded-lg px-4 py-2`}>
+                            <p className={`font-poppins text-[12px] ${isDark ? 'text-card-foreground' : 'text-foreground'}`}>Withdraw</p>
+                            <ArrowDownCircle size={18} />
                         </button>
                     </div>
                 </div>

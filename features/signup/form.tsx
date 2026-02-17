@@ -15,13 +15,27 @@ import PhoneInputField from "../(auth)/components/PhoneInput";
 import PasswordRequirements from "../(auth)/components/Passwordrequirement";
 import ConsentCheckbox from "../(auth)/components/Consentcheckbox";
 import DateInput from "@/components/Datepicker";
+import Otppage from "@/components/modals/OtpModal";
+import SelectInput from "@/components/selectinput";
 
 
+const USER_TYPE_OPTIONS = [
+    { value: "FEDERAL_GOVT", label: "Federal Government Employee" },
+    { value: "STATE_GOVT", label: "State Government Employee" },
+    { value: "NYSC", label: "NYSC Member" },
+    { value: "SELF_EMPLOYED", label: "Self Employed" },
+];
 
 export default function SignupForm() {
 
     const router = useRouter();
     const signup = useSignupMutation();
+
+    const [isOtpModalOpen, setOtpModalOpen] = useState(false);
+
+    const [otpReference, setOtpReference] = useState("");
+
+    const handleClose = () => setOtpModalOpen(false);
 
     const {
         register,
@@ -34,10 +48,12 @@ export default function SignupForm() {
     } = useForm<FormData>({
         resolver: zodResolver(schema),
         mode: "onChange",
-        defaultValues: { phone: "", dob: undefined },
+        defaultValues: { phone: "", dob: "", userType: undefined as any },
     });
 
     const passwordValue = watch("password") || "";
+
+    const email = watch("email");
 
     const requirements = {
         capital: passwordRegex.capital.test(passwordValue),
@@ -47,14 +63,20 @@ export default function SignupForm() {
         minLength: passwordRegex.minLength.test(passwordValue),
     };
 
-
-    const onSubmit = async (data: FormData) => {
-        console.log(data)
+    const onSubmit = (data: FormData) => {
         signup.mutate(data, {
-            onSuccess: () => {
-                toast.success("Account created successfully");
-                router.push("/login");
-                reset();
+            onSuccess: (res) => {
+                const { requiresOtp, otpReference } = res.data;
+                if (requiresOtp && otpReference) {
+                    toast.success("Verification code sent to your email");
+                    setOtpReference(res.data.otpReference);
+                    setOtpModalOpen(true);
+                } else {
+                    // Otherwise, go to login
+                    toast.success(res.message);
+                    router.push("/login");
+                    reset();
+                }
             },
             onError: (err: any) => {
                 toast.error(err?.response?.data?.message || "Signup failed");
@@ -65,10 +87,10 @@ export default function SignupForm() {
     return (
         <div className="min-h-screen flex flex-col px-4 pb-6 pt-6">
             <div className="w-full md:max-w-md flex flex-col items-center justify-center">
-                <h1 className="text-[24px] font-poppins font-semibold text-[#2A2D7C]">
+                <h1 className="text-[24px] font-poppins font-semibold text-primary-text">
                     Create Account
                 </h1>
-                <p className="font-poppins text-[12px] text-[#1B1F26B8]">
+                <p className="font-poppins text-[12px] text-primary-text">
                     Input your personal information below
                 </p>
             </div>
@@ -92,7 +114,7 @@ export default function SignupForm() {
 
                 <TextInput
                     label="Email"
-                    placeholder="you@example.com"
+                    placeholder="input email address"
                     error={errors.email}
                     register={register("email")}
                 />
@@ -103,9 +125,19 @@ export default function SignupForm() {
                     error={errors.phone}
                 />
 
+
+                <SelectInput
+                    label="What best describes you?"
+                    name="userType"
+                    control={control}
+                    options={USER_TYPE_OPTIONS}
+                    placeholder="Select your category"
+                    error={errors.userType}
+                />
+
                 <div className="w-full flex justify-between gap-3">
 
-                    <div className="w-1/2 min-w-0">
+                    {/* <div className="w-1/2 min-w-0">
                         <TextInput
                             label="NIN"
                             type="number"
@@ -113,9 +145,9 @@ export default function SignupForm() {
                             error={errors.nin}
                             register={register("nin")}
                         />
-                    </div>
+                    </div> */}
 
-                    <div className="w-1/2 min-w-0">
+                    <div className="w-full">
                         <DateInput
                             name="dob"
                             label="Date of Birth"
@@ -123,7 +155,6 @@ export default function SignupForm() {
                             error={errors.dob}
                         />
                     </div>
-
 
                 </div>
 
@@ -143,17 +174,25 @@ export default function SignupForm() {
 
                 <ConsentCheckbox register={register} error={errors.consent} />
 
-                <PrimaryButton type="submit" loading={isSubmitting}>
+                <PrimaryButton type="submit" loading={signup.isPending}>
                     Sign up
                 </PrimaryButton>
 
                 <p className="text-center mt-1">
                     Got an account?{" "}
-                    <Link href="/login" className="text-[#2A2D7C] italic font-semibold">
+                    <Link href="/login" className="text-primary-text italic font-semibold">
                         Sign in
                     </Link>
                 </p>
             </form>
+
+            <Otppage
+                isOpen={isOtpModalOpen}
+                onClose={handleClose}
+                email={email}
+                otpReference={otpReference}
+                type="signup"
+            />
         </div>
     );
 }

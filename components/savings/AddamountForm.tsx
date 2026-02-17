@@ -9,7 +9,11 @@ import { z } from "zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 import { SuccessModal } from "@/components/modals/successmodal";
-import PaymentSelectModal from "../modals/FundModal";
+import VerifyPinDrawer from "@/app/dashboard/(pages)/input-pin/page";
+import { PaymentMethodType } from "@/interface/type";
+import PaymentMethodModal from "../modals/FundModal";
+
+
 
 const schema = z.object({
   amount: z
@@ -27,9 +31,11 @@ type Props = {
 
 export default function AddSavingsForm({ savingsType, savingsId }: Props) {
   const router = useRouter();
-  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+
   const [dailyEarning, setDailyEarning] = useState<number>(0);
-  const [isOpen, setIsOpen] = useState(false)
+  const [showPayment, setShowPayment] = useState(false);
+  const [showPin, setShowPin] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const {
     register,
@@ -43,6 +49,56 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
 
   const amount = watch("amount");
 
+  const handlePaymentSelect = (result: any) => {
+    setShowPayment(false);
+
+    if (result.type === PaymentMethodType.WALLET) {
+      walletFlow();
+    }
+
+    if (result.type === PaymentMethodType.SAVED_CARD) {
+      payWithSavedCard(result.cardId);
+    }
+
+    if (result.type === PaymentMethodType.NEW_CARD) {
+      payWithNewCard();
+    }
+
+    if (result.type === PaymentMethodType.BANK_TRANSFER) {
+      openBankTransfer();
+    }
+  };
+
+  const walletFlow = () => {
+    setShowPin(true);
+  };
+
+  /* === PIN VERIFIED (same as onPinVerified) === */
+  const onPinVerified = async (pin: string) => {
+    setShowPin(false);
+
+    // TODO: CALL SAVINGS API HERE
+    //await new Promise((r) => setTimeout(r, 800));
+
+    setShowSuccess(true);
+  };
+
+
+
+
+  function payWithSavedCard(cardId: string) {
+    alert(`Paid with card ${cardId}`);
+  }
+
+  function payWithNewCard() {
+    alert("Opening Paystack...");
+  }
+
+  function openBankTransfer() {
+    alert("Open bank transfer sheet");
+  }
+
+
 
   const onSubmit = async (data: FormData) => {
     await fetch("/api/savings/add", {
@@ -55,9 +111,7 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
       }),
     });
 
-    setIsOpen(true)
-
-    setIsSuccessOpen(false);
+    setShowPayment(true);
   };
 
   return (
@@ -70,14 +124,14 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
           <div>
-            <label className="text-sm text-gray-700">Amount to save</label>
+            <label className="text-sm text-foreground">Amount to save</label>
             <input
               type="text"
               {...register("amount", {
                 setValueAs: (v) =>
                   v === "" || isNaN(Number(v)) ? undefined : Number(v),
               })}
-              className="w-full rounded-lg border px-3 py-3 text-sm"
+              className="w-full bg-card rounded-lg border border-border px-3 py-3 text-sm"
             />
             {errors.amount && (
               <span className="text-red-500 text-sm">{errors.amount.message}</span>
@@ -100,19 +154,29 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
           </div>
         </form>
 
-        <PaymentSelectModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+        {showPayment && (
+          <PaymentMethodModal
+            amount={amount}
+            onClose={() => setShowPayment(false)}
+            onSelect={handlePaymentSelect}
+          />
+        )}
+
+        <VerifyPinDrawer
+          isOpen={showPin}
+          title="Confirm Funding"
+          subtitle="Enter your PIN "
+          onPinVerified={onPinVerified}
+          onClose={() => setShowPin(false)}
+        />
 
         <SuccessModal
-          isOpen={isSuccessOpen}
-          onClose={() => {
-            setIsSuccessOpen(false);
-            router.push(`/dashboard/savings/${savingsType}`);
-          }}
-          title="Savings Updated"
-          message="Your savings has been updated successfully."
-          actionLabel="Back"
-          actionHref={`/dashboard/savings/${savingsType}`}
-          iconSrc="/icons/success.svg"
+          isOpen={showSuccess}
+          title="Savings Successful"
+          message="Your money has been saved successfully"
+          actionLabel="back"
+          onClose={() => setShowSuccess(false)}
+          actionurl="/dashboard/savings"
         />
       </div>
     </div>

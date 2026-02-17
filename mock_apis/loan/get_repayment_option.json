@@ -1,0 +1,39 @@
+ 
+ {
+ "endpoint": "GET /api/loans/repayment-options",
+        "description": "Get available repayment amount options",
+        "response": {
+          "success": true,
+          "message": "Repayment options retrieved",
+          "data": {
+            "options": [
+              {
+                "id": "next_payment",
+                "label": "Next Payment",
+                "amount": 26750,
+                "description": "Pay your next monthly installment",
+                "recommended": true
+              },
+              {
+                "id": "partial_payment",
+                "label": "Partial Payment",
+                "amount": 15000,
+                "description": "Make a partial payment",
+                "recommended": false
+              },
+              {
+                "id": "full_balance",
+                "label": "Full Balance",
+                "amount": 107000,
+                "description": "Pay off entire remaining balance",
+                "recommended": false,
+                "discount": 3210
+              }
+            ],
+            "minimumAmount": 5000,
+            "maximumAmount": 107000,
+            "allowCustomAmount": true
+          }
+        }
+      }
+    

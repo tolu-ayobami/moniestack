@@ -1,0 +1,21 @@
+{
+    "endpoint": "POST /api/loans/repayment/initiate",
+    "description": "Initialize a loan repayment",
+    "request": {
+        "loanId": "loan_67890",
+        "amount": 26750,
+        "paymentMethod": "WALLET"
+    },
+    "response": {
+        "success": true,
+        "message": "Repayment initiated",
+        "data": {
+            "repaymentId": "repay_12345",
+            "loanId": "loan_67890",
+            "amount": 26750,
+            "status": "PENDING",
+            "expiresAt": "2026-02-05T15:30:00Z",
+            "createdAt": "2026-02-05T14:30:00Z"
+        }
+    }
+}

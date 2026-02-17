@@ -1,0 +1,20 @@
+
+{
+  "success": true,
+  "data": [
+    {
+      "loanTypeId": "nysc_loan",
+      "name": "NYSC Loan",
+      "description": "Exclusive loan for NYSC members",
+      "requiresVerification": true,
+      "verificationFields": ["NYSC_NUMBER", "PPA_NUMBER"] 
+    },
+    {
+      "loanTypeId": "fast_cash",
+      "name": "Fast Cash",
+      "description": "Quick cash for emergencies",
+      "requiresVerification": false,
+      "verificationFields": ["BVN"]
+    }
+  ]
+}

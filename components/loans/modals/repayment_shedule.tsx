@@ -34,12 +34,12 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
     }
 
     return (
-        <div 
-             className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1"
+        <div
+            className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1"
             onClick={onClose}
         >
             <div
-                className="bg-white rounded-t-[28px] w-full max-w-md px-4 pt-3 pb-6 animate-slide-up"
+                className="bg-card rounded-t-[28px] w-full max-w-md px-4 pt-3 pb-6 animate-slide-up"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Drag handle */}
@@ -60,7 +60,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                                 <span className="text-[15px] text-black/87">
                                     {getOrdinal(item.month)} Month
                                 </span>
-                                <span className="text-[17px] font-bold text-[#2A2D7C]">
+                                <span className="text-[17px] font-bold text-primary-text">
                                     ₦ {item.amount.toLocaleString()}
                                 </span>
                             </div>

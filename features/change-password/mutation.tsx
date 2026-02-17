@@ -1,13 +1,10 @@
-import { useMutation } from "@tanstack/react-query";
-import api from "@/libs/axios"; 
-import { API_ROUTES } from "@/libs/api-routes";
-import { FormData } from "./schema";
+// hooks/useChangePasswordMutation.ts
+import { useMutation } from '@tanstack/react-query';
+import { changePassword } from '@/services/auth';
+import type { ChangePasswordRequest, ChangePasswordResponse } from '@/interface/auth_types';
 
-export const usechangePasswordMutation = () => {
-  return useMutation({
-    mutationFn: async (data: FormData) => {
-      const res = await api.post(API_ROUTES.auth.changePassword, data);
-      return res.data;
-    },
+export const useChangePasswordMutation = () => {
+  return useMutation<ChangePasswordResponse, Error, ChangePasswordRequest>({
+    mutationFn: (data) => changePassword(data),
   });
 };

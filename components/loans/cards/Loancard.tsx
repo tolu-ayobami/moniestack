@@ -6,14 +6,12 @@ import { RepayModal } from "../modals/repaymentmodal";
 
 export default function Card() {
 
-    
-
-    const [hasLoan, setHasLoan] = useState(true);
+    const [hasLoan, setHasLoan] = useState(false);
 
     const [showRepaymentModal, setShowRepaymentModal] = useState(false);
 
     return (
-        <div className=" relative bg-card-gradient mt-6 text-white rounded-2xl p-4 md:p-8 w-full max-w-lg mx-auto shadow-lg ">
+        <div className="relative bg-card-gradient mt-6 text-white rounded-2xl p-4 md:p-8 w-full max-w-lg mx-auto shadow-lg ">
 
             <Image
                 src="/images/wave.png"
@@ -51,7 +49,7 @@ export default function Card() {
             </div>
 
             {!hasLoan ? (
-                <Link href="/dashboard/loans" data-testid="loan-btn">
+                <Link href="/dashboard/loans/loan-types" data-testid="loan-btn">
                     <button className="mt-4 p-3 w-full bg-white text-[#2A2D7C] rounded-xl">
                         Apply for Loan
                     </button>
@@ -64,7 +62,7 @@ export default function Card() {
                     Repay Loan
                 </button>
             )}
-            
+
 
 
             <RepayModal

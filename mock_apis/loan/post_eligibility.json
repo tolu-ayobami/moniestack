@@ -1,0 +1,27 @@
+{
+    "request": {
+        "loanTypeId": "nysc_loan",
+        "monthlySalary": 150000
+    },
+    "response": {
+        "success": true,
+        "message": "You are eligible for a loan",
+        "data": {
+            "eligible": true,
+            "eligibleAmount": 450000,
+            "minAmount": 50000,
+            "maxAmount": 500000,
+            "recommendedAmount": 300000,
+            "nextStep": "LOAN_AMOUNT"
+        }
+    },
+    "ifnoteligible": {
+        "success": false,
+        "message": "Salary too low for this loan type",
+        "data": {
+            "eligible": false,
+            "minSalaryRequired": 50000,
+            "userSalary": 20000
+        }
+    }
+}

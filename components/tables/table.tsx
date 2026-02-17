@@ -28,36 +28,36 @@ const RecentTransactionsTable = ({ transactions }: Props) => {
     return (
         <div data-testid="table" className="">
 
-            <div className="pt-10 flex justify-between">
-                <h2 className="font-poppins font-semibold text-[#858CA0] text-sm  mb-3">
+            <div className="pt-5 flex justify-between">
+                <h2 className="font-poppins font-semibold text-foreground text-sm  mb-3">
                     Recent Transactions
                 </h2>
 
-                <Link href="/dashboard/wallet/transactions"><p className="text-blue-500">See all</p></Link>
+                <Link href="/dashboard/wallet/transactions"><p className="text-foreground">See all</p></Link>
             </div>
 
-            <div data-testid="mobile-transaction-section" className="bg-white flex flex-col md:hidden mb-6 gap-2">
+            <div data-testid="mobile-transaction-section" className="bg-card flex flex-col md:hidden mb-6 gap-2">
                 {transactions.map((tx) => (
                     <div
                         key={tx.id}
                         onClick={() => router.push(`/dashboard/wallet/transactions/${tx.id}`)}
                         data-testid="transaction-data"
-                        className="flex items-center justify-between p-3 rounded-lg shadow-sm"
+                        className="flex items-center mb-1 border-b justify-between p-3 rounded-lg shadow-sm"
                     >
                         <div className="flex items-center gap-3">
                             <div className="">
                                 <Image src={tx.icon} alt={tx.type} width={30} height={30} />
                             </div>
                             <div className="flex flex-col">
-                                <span className="font-poppins text-sm">{tx.type}</span>
-                                <span className="text-xs text-gray-500">
+                                <span className="font-poppins text-sm text-card-foreground">{tx.type}</span>
+                                <span className="text-xs text-card-foreground">
                                     {formatDateYMD(tx.createdAt)} - {tx.wallet}
                                 </span>
                             </div>
                         </div>
 
                         <div className="flex flex-col items-center gap-2">
-                            <span className="font-medium font-poppins">{tx.amount}</span>
+                            <span className="font-medium text-xs font-poppins text-card-foreground">{tx.amount}</span>
                             <span className={`${tx.status === "success" ? "text-green-500" : "text-red-500"} text-[10px]`}>{tx.status}</span>
                         </div>
                     </div>

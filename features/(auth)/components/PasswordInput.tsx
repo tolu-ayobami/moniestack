@@ -19,14 +19,14 @@ export default function PasswordInput({
 
   return (
     <div className="w-full flex flex-col gap-1">
-      {label && <label className="text-sm text-gray-700 font-poppins">{label}</label>}
+      {label && <label className="text-sm text-foreground font-poppins">{label}</label>}
 
       <div style={{ position: "relative", width: "100%" }}>
         <input
           type={show ? "text" : "password"}
           {...register}
           placeholder="Enter password"
-          className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none"
+          className="w-full rounded-lg border border-border bg-card px-3 py-3 text-sm outline-none"
           style={{ paddingRight: "40px" }}
         />
 

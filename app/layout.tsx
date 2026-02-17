@@ -4,7 +4,7 @@ import "./globals.css";
 import ReactQueryProvider from "../libs/react-query-provider";
 import ToastProvider from "@/components/Toastcontainer";
 import "react-datepicker/dist/react-datepicker.css";
-
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,13 +58,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`bg-moniestack-gradient ${geistSans.variable} ${geistMono.variable} ${inter.variable} ${karla.variable} ${poppins.variable}`}
+        className={` ${geistSans.variable} ${geistMono.variable} ${inter.variable} ${karla.variable} ${poppins.variable}`}
         suppressHydrationWarning
       >
-        <ToastProvider />
-        <ReactQueryProvider>
-          {children}
-        </ReactQueryProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ToastProvider />
+          <ReactQueryProvider>
+            {children}
+          </ReactQueryProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
