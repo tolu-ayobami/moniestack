@@ -25,7 +25,7 @@ export default function SavingsCard({
   const toggleBalance = () => setShowBalance((prev) => !prev);
 
   return (
-    <div className="h-auto mt-5 border border-border rounded-xl p-4">
+    <div className="h-auto mt-5 border bg-card border-border rounded-xl p-4">
       <div className="rounded-xl mb-5">
         <div className="flex justify-between flex-wrap">
           <div className="flex gap-2 items-center">

@@ -8,6 +8,7 @@ import HeaderWithBack from "@/components/HeaderwithBack";
 import RecentTransactionsTable from "@/components/tables/table";
 import LayoutWithBottomNav from "@/components/LayoutwithBottomNav";
 import { useTheme } from "next-themes";
+import { PlusCircle } from "lucide-react";
 
 type SavingsDetailsProps = {
   title: string;
@@ -71,7 +72,7 @@ export default function SavingsDetailsPage({
                 (<div className="flex w-full gap-2 mt-8">
                   <Link href={routes?.add} className="w-1/2">
                     <button className="bg-card flex border border-border flex-col gap-2 justify-center rounded-lg p-2 w-full items-center">
-                      <Image src="/icons/add-circle.svg" alt="add" width={20} height={20} />
+                      <PlusCircle size={18} />
                       <p className="text-foreground text-sm">Add</p>
                     </button>
                   </Link>

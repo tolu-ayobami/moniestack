@@ -12,6 +12,7 @@ import { SuccessModal } from "@/components/modals/successmodal";
 import VerifyPinDrawer from "@/app/dashboard/(pages)/input-pin/page";
 import PaymentMethodModal from "@/components/modals/FundModal";
 import { PaymentMethodType } from "@/interface/type";
+import { useTheme } from "next-themes";
 
 
 export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
@@ -19,6 +20,8 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
     onClose,
 }) => {
     const router = useRouter();
+    const { theme } = useTheme();
+    const isDark = theme === "dark";
 
     const {
         register,
@@ -144,8 +147,8 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
 
     return (
         <>
-            <div className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1">
-                <div className="bg-background w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
+            <div onClick={onClose} className="fixed inset-0 flex items-end justify-center z-50 backdrop-blur-sm px-1">
+                <div onClick={(e) => e.stopPropagation()} className="bg-background w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
 
 
                     <div className="flex justify-center mb-6">
@@ -164,17 +167,17 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
 
 
                         <div className="flex flex-col gap-4">
-                            <label className="flex items-center gap-3  bg-card  p-3 rounded-lg">
+                            <label className={`flex items-center gap-3  ${isDark ? "bg-card" : "bg-gray-100"} p-3 rounded-lg`}>
                                 <input type="radio" value="45000" {...register("option")} className="accent-[#0D1227]" />
                                 <span className="text-foreground font-poppins">₦45,000</span>
                             </label>
 
-                            <label className="flex items-center gap-3 bg-card p-3 rounded-lg">
+                            <label className={`flex items-center gap-3  ${isDark ? "bg-card" : "bg-gray-100"} p-3 rounded-lg`}>
                                 <input type="radio" value="25000" {...register("option")} className="accent-[#0D1227]" />
                                 <span className="text-foreground font-poppins">₦25,000</span>
                             </label>
 
-                            <label className="flex flex-col gap-2 bg-card  p-3 rounded-lg">
+                            <label className={`flex flex-col gap-2  ${isDark ? "bg-card" : "bg-gray-100"} p-3 rounded-lg`}>
                                 <div className="flex items-center gap-3">
                                     <input type="radio" value="other" {...register("option")} className="accent-[#0D1227]" />
                                     <span className="text-foreground font-poppins">Other Amount</span>
@@ -207,7 +210,7 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
                         <button
                             type="submit"
                             //disabled={mutation.isPending}
-                            className="bg-[#0D1227] text-white w-full py-3 rounded-lg mt-6 flex justify-center items-center disabled:opacity-50"
+                            className="bg-[#07187A] text-white w-full py-3 rounded-lg mt-6 flex justify-center items-center disabled:opacity-50"
                         >
                             {/* {mutation.isPending ? "Processing..." : "Pay Now"}*/}
                             continue

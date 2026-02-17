@@ -40,7 +40,7 @@ export default function OnboardingLayout({
             </header>
 
 
-            <main className="flex-1 flex flex-col px-4 py-6 max-w-3xl mx-auto w-full">
+            <main className="flex-1 flex flex-col px-4 py-4 sm:py-6 max-w-3xl mx-auto w-full min-h-0 overflow-hidden">
                 {children}
             </main>
         </div>

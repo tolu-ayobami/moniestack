@@ -37,63 +37,72 @@ export default function OnboardingPage() {
                 !isLastPage ? () => setIndex(onboardingItems.length - 1) : undefined
             }
         >
-            <div className="flex flex-col flex-1 justify-between">
+            <div className="flex flex-col flex-1 min-h-0">
 
-                <div className="flex-1 flex flex-col justify-center items-center text-center">
+                {/* Animated content area — uses relative/absolute so transitions don't shift the bottom section */}
+                <div className="flex-1 relative min-h-0 overflow-hidden">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -40 }}
-                            transition={{ duration: 0.5 }}
-                            className="flex flex-col items-center"
+                            initial={{ opacity: 0, scale: 0.96 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.96 }}
+                            transition={{ duration: 0.45, ease: "easeInOut" }}
+                            className="absolute inset-0 flex flex-col items-center justify-center text-center px-4"
                         >
-                            <Image src={item.noiseImage} alt="" width={80} height={80} />
-                            <div className="h-4" />
+                            <Image
+                                src={item.noiseImage}
+                                alt=""
+                                width={80}
+                                height={80}
+                                className="object-contain"
+                                style={{ width: 'clamp(4rem, 8vw, 5rem)', height: 'clamp(3rem, 8vw, 5rem)' }}
+                            />
+                            <div className="h-2 sm:h-3" />
 
                             <Image
                                 src={item.mainImage}
                                 alt=""
                                 width={220}
                                 height={220}
+                                className="object-contain"
+                                style={{ width: 'clamp(7rem, 35vw, 14rem)', height: 'clamp(7rem, 35vw, 14rem)' }}
                             />
 
-                            <div className="h-6" />
+                            <div className="h-3 sm:h-5" />
 
-                            <h2 className="text-xl font-semibold text-[#0E2190]">
+                            <h2 className="text-base sm:text-lg md:text-xl font-semibold text-[#0E2190]">
                                 {item.titlePrefix}{" "}
                                 <span>{item.titleHighlight}</span>
                             </h2>
 
-                            <p className="mt-4 text-sm text-[#020F54] max-w-xs">
+                            <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#020F54] max-w-xs">
                                 {item.description}
                             </p>
                         </motion.div>
                     </AnimatePresence>
                 </div>
 
+                {/* Fixed bottom section — dots, buttons, logo — never shifts */}
+                <div className="shrink-0">
+                    <div className="flex justify-center gap-2 py-4 sm:py-6">
+                        {onboardingItems.map((_, i) => (
+                            <div
+                                key={i}
+                                className={`h-2 rounded-full transition-all duration-300 ${i === index
+                                    ? "w-6 bg-[#0E2190]"
+                                    : "w-2 bg-gray-300"
+                                    }`}
+                            />
+                        ))}
+                    </div>
 
-                <div className="flex justify-center gap-2 my-6">
-                    {onboardingItems.map((_, i) => (
-                        <div
-                            key={i}
-                            className={`h-2 rounded-full transition-all duration-300 ${i === index
-                                ? "w-6 bg-[#0E2190]"
-                                : "w-2 bg-gray-300"
-                                }`}
-                        />
-                    ))}
-                </div>
-
-                <div className="space-y-3 pb-4">
-                    <div className="space-y-3 pb-4">
+                    <div className="space-y-3 pb-3 sm:pb-4">
                         <Button
                             variant="primary"
                             loading={loadingBtn === "signup"}
                             onClick={() => {
                                 setLoadingBtn("signup");
-
                                 setTimeout(() => {
                                     router.push("/signup");
                                 }, 1000);
@@ -107,7 +116,6 @@ export default function OnboardingPage() {
                             loading={loadingBtn === "login"}
                             onClick={() => {
                                 setLoadingBtn("login");
-
                                 setTimeout(() => {
                                     router.push("/login");
                                 }, 1000);
@@ -117,13 +125,12 @@ export default function OnboardingPage() {
                         </Button>
                     </div>
 
-
                     <Image
                         src="/icons/monielogo.png"
                         alt=""
                         width={80}
                         height={40}
-                        className="mx-auto pt-3"
+                        className="mx-auto pt-2 pb-3 w-16 sm:w-20 h-auto"
                     />
                 </div>
             </div>

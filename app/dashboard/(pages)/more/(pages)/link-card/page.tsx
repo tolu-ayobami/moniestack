@@ -95,7 +95,7 @@ export default function PaymentMethodsPage() {
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="px-5 space-y-4 flex-1"
+                className="px-5 space-y-4 mt-10"
             >
                 {/* Card Number */}
                 <div>
@@ -145,7 +145,7 @@ export default function PaymentMethodsPage() {
                                 onClick={() => setShowCvv(!showCvv)}
                                 className="absolute right-3 top-4 text-gray-500"
                             >
-                                {showCvv ? <EyeOff size={16} /> : <Eye size={16} />}
+                                {showCvv ? <Eye size={16} /> : <EyeOff size={16} />}
                             </button>
                         </div>
                         {errors.cvv && (
@@ -172,7 +172,7 @@ export default function PaymentMethodsPage() {
                                 onClick={() => setShowPin(!showPin)}
                                 className="absolute right-3 top-4 text-gray-500"
                             >
-                                {showPin ? <EyeOff size={16} /> : <Eye size={16} />}
+                                {showPin ? <Eye size={16} /> : <EyeOff size={16} />}
                             </button>
                         </div>
                         {errors.pin && (

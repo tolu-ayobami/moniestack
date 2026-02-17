@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "react-toastify";
 import HeaderWithBack from "@/components/HeaderwithBack";
+import { MapPin } from "lucide-react";
 
 const addressSchema = z.object({
   houseNo: z.string().min(1, "House number required"),
@@ -21,25 +22,62 @@ const addressSchema = z.object({
 
 type AddressFormData = z.infer<typeof addressSchema>;
 
+// Reusable input field component
+function InputField({
+  label,
+  placeholder,
+  error,
+  inputMode,
+  registration,
+  disabled,
+}: {
+  label: string;
+  placeholder: string;
+  error?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  registration: object;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="text-sm font-medium text-foreground">
+        {label} <span className="text-red-500">*</span>
+      </label>
+      <div className={`flex items-center w-full border rounded-xl bg-card transition-all ${error
+          ? "border-red-500"
+          : "border-border focus-within:border-primary"
+        }`}>
+        <input
+          {...registration}
+          inputMode={inputMode}
+          placeholder={placeholder}
+          disabled={disabled}
+          className="flex-1 px-4 py-4 bg-transparent text-foreground placeholder:text-muted-foreground text-sm focus:outline-none disabled:cursor-not-allowed"
+        />
+      </div>
+      {error && (
+        <p className="text-red-500 text-xs mt-0.5">{error}</p>
+      )}
+    </div>
+  );
+}
+
 export default function ProofOfAddressPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<AddressFormData>({
     resolver: zodResolver(addressSchema),
     mode: "onChange",
   });
 
-
   const onSubmit = async (data: AddressFormData) => {
     try {
       setIsLoading(true);
-
       const response = await fetch("/api/kyc/proof-of-address", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -65,100 +103,102 @@ export default function ProofOfAddressPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col pt-3 ">
+    <div className="min-h-screen flex flex-col bg-background">
       <HeaderWithBack title="Proof of Address" subtitle="" />
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex-1 flex flex-col px-4 py-6 space-y-4"
-      >
-        <div className="flex-1 space-y-4">
+      <div className="flex flex-col flex-1 px-5 pt-6 pb-10">
 
-          <div>
-            <label className="text-sm text-gray-500 mb-1 block">House No.</label>
-            <input
-              {...register("houseNo")}
-              placeholder="Input house number"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D1227] ${errors.houseNo ? "border-red-500" : "border-gray-300"
-                }`}
-            />
-            {errors.houseNo && <p className="text-red-500 text-xs mt-1">{errors.houseNo.message}</p>}
+        {/* Icon + Description */}
+        <div className="flex flex-col items-center text-center mb-8">
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+            <MapPin size={32} className="text-primary" />
           </div>
+          <h2 className="text-lg font-semibold text-foreground mb-1">
+            Your Residential Address
+          </h2>
+          <p className="text-sm text-muted-foreground max-w-xs">
+            Please provide your current residential address. Make sure it matches your utility bill or bank statement.
+          </p>
+        </div>
 
-          {/* Street */}
-          <div>
-            <label className="text-sm text-gray-500 mb-1 block">Street</label>
-            <input
-              {...register("street")}
-              placeholder="Input street"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D1227] ${errors.street ? "border-red-500" : "border-gray-300"
-                }`}
+        {/* Form */}
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col flex-1">
+          <div className="flex flex-col gap-4 mb-2">
+
+            {/* House No + Street side by side */}
+            <div className="flex gap-3">
+              <div className="w-1/3">
+                <InputField
+                  label="House No."
+                  placeholder="e.g. 12"
+                  error={errors.houseNo?.message}
+                  registration={register("houseNo")}
+                  disabled={isLoading}
+                />
+              </div>
+              <div className="flex-1">
+                <InputField
+                  label="Street"
+                  placeholder="Enter street name"
+                  error={errors.street?.message}
+                  registration={register("street")}
+                  disabled={isLoading}
+                />
+              </div>
+            </div>
+
+            <InputField
+              label="State"
+              placeholder="Enter your state"
+              error={errors.state?.message}
+              registration={register("state")}
+              disabled={isLoading}
             />
-            {errors.street && <p className="text-red-500 text-xs mt-1">{errors.street.message}</p>}
-          </div>
 
-          {/* State */}
-          <div>
-            <label className="text-sm text-gray-500 mb-1 block">State</label>
-            <input
-              {...register("state")}
-              placeholder="Input state"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D1227] ${errors.state ? "border-red-500" : "border-gray-300"
-                }`}
+            <InputField
+              label="L.G.A"
+              placeholder="Enter your L.G.A"
+              error={errors.lga?.message}
+              registration={register("lga")}
+              disabled={isLoading}
             />
-            {errors.state && <p className="text-red-500 text-xs mt-1">{errors.state.message}</p>}
-          </div>
 
-          {/* L.G.A */}
-          <div>
-            <label className="text-sm text-gray-500 mb-1 block">L.G.A</label>
-            <input
-              {...register("lga")}
-              placeholder="Input L.G.A"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D1227] ${errors.lga ? "border-red-500" : "border-gray-300"
-                }`}
-            />
-            {errors.lga && <p className="text-red-500 text-xs mt-1">{errors.lga.message}</p>}
-          </div>
-
-          {/* ZIP Code */}
-          <div>
-            <label className="text-sm text-gray-500 mb-1 block">ZIP Code</label>
-            <input
-              {...register("zipCode")}
-              type="text"
+            <InputField
+              label="ZIP Code"
+              placeholder="Enter ZIP code"
+              error={errors.zipCode?.message}
               inputMode="numeric"
-              placeholder="Input ZIP code"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0D1227] ${errors.zipCode ? "border-red-500" : "border-gray-300"
-                }`}
+              registration={register("zipCode")}
+              disabled={isLoading}
             />
-            {errors.zipCode && <p className="text-red-500 text-xs mt-1">{errors.zipCode.message}</p>}
           </div>
-        </div>
 
-        {/* Buttons Section (Fixed at Bottom) */}
-        <div className="flex gap-4 pt-6 pb-20 bg-white">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            disabled={isLoading}
-            className="flex-1 py-4 border border-gray-300 rounded-lg text-black font-medium hover:bg-gray-50 disabled:opacity-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="flex-1 py-4 bg-[#0D1227] text-white rounded-lg font-medium hover:bg-[#1a1f3a] disabled:bg-gray-300 flex items-center justify-center"
-          >
-            {isLoading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : (
-              "Continue"
-            )}
-          </button>
-        </div>
-      </form>
+          {/* Info box */}
+          <div className="mt-4 bg-primary/5 border border-primary/10 rounded-xl p-4">
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              📍 Ensure your address matches your utility bill, bank statement, or any government-issued document.
+            </p>
+          </div>
+
+          {/* Submit Button */}
+          <div className="mt-auto pt-6">
+            <button
+              type="submit"
+              disabled={isLoading || !isValid}
+              className="w-full py-4 bg-[#07187A] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              {isLoading ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Submitting...</span>
+                </>
+              ) : (
+                "Continue"
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

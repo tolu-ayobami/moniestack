@@ -85,106 +85,108 @@ export default function SignupForm() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col px-4 pb-6 pt-6">
-            <div className="w-full md:max-w-md flex flex-col items-center justify-center">
-                <h1 className="text-[24px] font-poppins font-semibold text-primary-text">
-                    Create Account
-                </h1>
-                <p className="font-poppins text-[12px] text-primary-text">
-                    Input your personal information below
-                </p>
-            </div>
-
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
-                <div className="flex flex-1 w-full gap-3 ">
-                    <TextInput
-                        label="First Name"
-                        placeholder="firstname"
-                        error={errors.firstName}
-                        register={register("firstName")}
-                    />
-
-                    <TextInput
-                        label="Last Name"
-                        placeholder="lastname"
-                        error={errors.lastName}
-                        register={register("lastName")}
-                    />
+        <div className="min-h-screen flex flex-col  bg-moniestack-gradient  items-center px-4 pb-6 pt-6">
+            <div className="w-full max-w-md">
+                <div className="flex flex-col items-center justify-center">
+                    <h1 className="text-[24px] font-poppins font-semibold text-primary-text">
+                        Create Account
+                    </h1>
+                    <p className="font-poppins text-[12px] text-primary-text">
+                        Input your personal information below
+                    </p>
                 </div>
 
-                <TextInput
-                    label="Email"
-                    placeholder="input email address"
-                    error={errors.email}
-                    register={register("email")}
-                />
-
-                <PhoneInputField
-                    value={watch("phone")}
-                    onChange={(v) => setValue("phone", v, { shouldValidate: true })}
-                    error={errors.phone}
-                />
-
-
-                <SelectInput
-                    label="What best describes you?"
-                    name="userType"
-                    control={control}
-                    options={USER_TYPE_OPTIONS}
-                    placeholder="Select your category"
-                    error={errors.userType}
-                />
-
-                <div className="w-full flex justify-between gap-3">
-
-                    {/* <div className="w-1/2 min-w-0">
+                <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
+                    <div className="flex flex-1 w-full gap-3">
                         <TextInput
-                            label="NIN"
-                            type="number"
-                            placeholder="747447657"
-                            error={errors.nin}
-                            register={register("nin")}
+                            label="First Name"
+                            placeholder="firstname"
+                            error={errors.firstName}
+                            register={register("firstName")}
                         />
-                    </div> */}
 
-                    <div className="w-full">
-                        <DateInput
-                            name="dob"
-                            label="Date of Birth"
-                            control={control}
-                            error={errors.dob}
+                        <TextInput
+                            label="Last Name"
+                            placeholder="lastname"
+                            error={errors.lastName}
+                            register={register("lastName")}
                         />
                     </div>
 
-                </div>
+                    <TextInput
+                        label="Email"
+                        placeholder="input email address"
+                        error={errors.email}
+                        register={register("email")}
+                    />
 
-                <PasswordInput
-                    label="Password"
-                    register={register("password")}
-                    error={errors.password}
-                />
+                    <PhoneInputField
+                        value={watch("phone")}
+                        onChange={(v) => setValue("phone", v, { shouldValidate: true })}
+                        error={errors.phone}
+                    />
 
-                <PasswordInput
-                    label="Confirm Password"
-                    register={register("confirmPassword")}
-                    error={errors.confirmPassword}
-                />
 
-                <PasswordRequirements requirements={requirements} />
+                    <SelectInput
+                        label="What best describes you?"
+                        name="userType"
+                        control={control}
+                        options={USER_TYPE_OPTIONS}
+                        placeholder="Select your category"
+                        error={errors.userType}
+                    />
 
-                <ConsentCheckbox register={register} error={errors.consent} />
+                    <div className="w-full flex justify-between gap-3">
 
-                <PrimaryButton type="submit" loading={signup.isPending}>
-                    Sign up
-                </PrimaryButton>
+                        {/* <div className="w-1/2 min-w-0">
+                            <TextInput
+                                label="NIN"
+                                type="number"
+                                placeholder="747447657"
+                                error={errors.nin}
+                                register={register("nin")}
+                            />
+                        </div> */}
 
-                <p className="text-center mt-1">
-                    Got an account?{" "}
-                    <Link href="/login" className="text-primary-text italic font-semibold">
-                        Sign in
-                    </Link>
-                </p>
-            </form>
+                        <div className="w-full">
+                            <DateInput
+                                name="dob"
+                                label="Date of Birth"
+                                control={control}
+                                error={errors.dob}
+                            />
+                        </div>
+
+                    </div>
+
+                    <PasswordInput
+                        label="Password"
+                        register={register("password")}
+                        error={errors.password}
+                    />
+
+                    <PasswordInput
+                        label="Confirm Password"
+                        register={register("confirmPassword")}
+                        error={errors.confirmPassword}
+                    />
+
+                    <PasswordRequirements requirements={requirements} />
+
+                    <ConsentCheckbox register={register} error={errors.consent} />
+
+                    <PrimaryButton type="submit" loading={signup.isPending}>
+                        Sign up
+                    </PrimaryButton>
+
+                    <p className="text-center mt-1">
+                        Got an account?{" "}
+                        <Link href="/login" className="text-primary-text italic font-semibold">
+                            Sign in
+                        </Link>
+                    </p>
+                </form>
+            </div>
 
             <Otppage
                 isOpen={isOtpModalOpen}

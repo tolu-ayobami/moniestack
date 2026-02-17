@@ -20,7 +20,9 @@ export default function BiometricVerifyModal({
     onClose,
     fallbackToPin,
 }: BiometricVerifyModalProps) {
+
     const { biometricsEnabled } = useAppSettings();
+
     const [isVerifying, setIsVerifying] = useState(false);
     const [error, setError] = useState('');
 
@@ -73,6 +75,7 @@ export default function BiometricVerifyModal({
             }, 1500);
         });
     };
+
 
     const handleUsePinInstead = () => {
         if (fallbackToPin) {

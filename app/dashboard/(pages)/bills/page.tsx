@@ -20,7 +20,7 @@ export default function BillsPage() {
     <>
       <HeaderWithBack title="Bills" subtitle="Lorem ipsum dolor acrt" />
 
-      <div className="h-screen  bg-moniestack-gradient px-4 pb-10 mt-6">
+      <div className="h-vh  bg-moniestack-gradient px-4 pb-10 mt-6">
 
         <div className="flex items-center border border-border gap-2 mb-4  px-3 rounded-lg bg-card">
           <Image

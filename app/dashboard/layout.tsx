@@ -75,6 +75,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         combinedFeatures.savings && "/dashboard/savings/monie-target",
         "/dashboard/bills",
         "/dashboard/more",
+        "/dashboard/input-pin",
         {/* "/dashboard/kyc",
         "/dashboard/kyc/bvn",
         "/dashboard/kyc/nin",

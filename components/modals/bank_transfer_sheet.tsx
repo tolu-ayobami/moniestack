@@ -32,15 +32,15 @@ export default function BankTransferSheet({ onClose }: BankTransferSheetProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full bg-white rounded-t-2xl p-5 flex flex-col"
+        className="w-full bg-card rounded-t-2xl p-5 flex flex-col"
         style={{ height: "75vh" }}
       >
         {/* Drag handle */}
-        <div className="mx-auto mb-5 h-1 w-10 rounded bg-gray-300" />
+        <div className="mx-auto mb-5 h-1 w-10 rounded bg-border" />
 
         {/* Title */}
-        <h2 className="text-[22px] text-black font-semibold mb-2">Bank Transfer</h2>
-        <p className="text-gray-500 mb-6">
+        <h2 className="text-[22px] text-foreground font-semibold mb-2">Bank Transfer</h2>
+        <p className="text-card-foreground mb-6">
           Transfer to the account below to fund your wallet
         </p>
 
@@ -58,8 +58,8 @@ export default function BankTransferSheet({ onClose }: BankTransferSheetProps) {
         <InfoTile label="Account Name" value="John Doe" />
 
         {/* Instructions */}
-        <div className="bg-blue-50 rounded-lg p-3 mb-4">
-          <p className="text-[13px] text-black leading-relaxed">
+        <div className="bg-card rounded-lg p-3 mb-4">
+          <p className="text-[13px] text-card-foreground leading-relaxed">
             • Transfer the exact amount<br />
             • Wallet is credited automatically<br />
             • May take up to 2 minutes
@@ -97,8 +97,8 @@ function InfoTile({
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex-1">
-        <p className="text-gray-500 text-sm mb-1">{label}</p>
-        <p className="text-lg text-black font-semibold">{value}</p>
+        <p className="text-card-foreground text-sm mb-1">{label}</p>
+        <p className="text-lg text-foreground font-semibold">{value}</p>
       </div>
 
       {copyable && (
@@ -110,7 +110,7 @@ function InfoTile({
           {isCopied ? (
             <Check className="w-5 h-5 text-green-600" />
           ) : (
-            <Copy className="w-5 h-5 text-gray-600" />
+            <Copy className="w-5 h-5 text-card-foreground" />
           )}
         </button>
       )}

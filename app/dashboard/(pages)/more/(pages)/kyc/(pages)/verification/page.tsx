@@ -16,7 +16,7 @@ export default function FaceVerificationPage() {
   };
 
   return (
-    <div className="h-dvh flex flex-col ">
+    <div className="h-dvh flex flex-col pt-1">
 
       <HeaderWithBack
         title="Face Verification"

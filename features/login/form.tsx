@@ -57,42 +57,45 @@ export default function LoginForm() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col justify-center px-4 pb-6">
-            <div className="w-full md:max-w-md flex flex-col items-center justify-center">
-                <h1 className="text-[24px] font-poppins font-semibold text-primary-text">Welcome Back!</h1>
-                <p className="font-poppins text-[12px] text-primary-text">Continue from where you left off</p>
+        <div className="min-h-screen flex flex-col bg-moniestack-gradient justify-center items-center px-4 pb-6">
+            <div className="w-full max-w-md">
+                <div className="flex flex-col items-center justify-center">
+                    <h1 className="text-[24px] font-poppins font-semibold text-primary-text">Welcome Back!</h1>
+                    <p className="font-poppins text-[12px] text-primary-text">Continue from where you left off</p>
+                </div>
+
+                <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
+                    <div className="flex flex-col gap-6">
+                        <TextInput
+                            label="Email"
+                            placeholder="input your email address"
+                            error={errors.email}
+                            register={register("email")}
+                        />
+
+                        <PasswordInput
+                            label="Password"
+                            register={register("password")}
+                            error={errors.password}
+                        />
+                    </div>
+
+                    <p className="text-sm"> Forgot Password? <Link href="/forgot-password" className="text-sm text-center text-foreground italic font-semibold cursor-pointer hover:underline">Reset here</Link></p>
+
+                    <div className="mt-6">
+                        <PrimaryButton type="submit" loading={login.isPending}>
+                            Login
+                        </PrimaryButton>
+                    </div>
+
+                    <div className="flex items-center justify-center flex-col">
+                        <p className="text-sm font-poppins text-center">
+                            New user? <Link href="/signup" className="text-foreground text-sm italic font-semibold cursor-pointer hover:underline">Sign up</Link>
+                        </p>
+                        <Image src="/images/logo2.svg" alt="logo" width={100} height={100} className="w-auto mt-10 mb-4" />
+                    </div>
+                </form>
             </div>
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 flex flex-col gap-6">
-                <div className="flex flex-col gap-6">
-                    <TextInput
-                        label="Email"
-                        placeholder="input your email address"
-                        error={errors.email}
-                        register={register("email")}
-                    />
-
-                    <PasswordInput
-                        label="Password"
-                        register={register("password")}
-                        error={errors.password}
-                    />
-                </div>
-
-                <p className="text-sm"> Forgot Password? <Link href="/forgot-password" className="text-sm text-center text-foreground italic font-semibold cursor-pointer hover:underline">Reset here</Link></p>
-
-                <div className="mt-6">
-                    <PrimaryButton type="submit" loading={login.isPending}>
-                        Login
-                    </PrimaryButton>
-                </div>
-
-                <div className=" flex items-center justify-center flex-col">
-                    <p className=" text-smfont-poppins text-center">
-                        New user? <Link href="/signup" className="text-foreground text-smitalic font-semibold cursor-pointer hover:underline">Sign up</Link>
-                    </p>
-                    <Image src="/images/logo2.svg" alt="logo" width={100} height={100} className="h-auto w-auto fixed bottom-10" />
-                </div>
-            </form>
 
             <Otppage
                 isOpen={isOtpModalOpen}

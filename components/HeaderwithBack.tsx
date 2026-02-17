@@ -14,21 +14,25 @@ export default function HeaderWithBack({ title, subtitle }: HeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="relative flex items-center justify-center bg-background sticky top-0 w-full py-2 pt-4 z-50">
+    <div className="sticky top-0 z-50 flex items-center justify-between px-4 bg-background/80 backdrop-blur-md border-b border-border py-3 md:py-5">
+      <div className="flex-1 flex items-center">
+        <button
+          onClick={() => router.back()}
+          className="p-2 -ml-2 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors"
+          aria-label="Go back"
+        >
+          <IoArrowBack size={22} className="text-foreground" />
+        </button>
+      </div>
 
-      <button
-        onClick={() => router.back()}
-        className="absolute left-1 p-2 flex items-center"
-      >
-        <IoArrowBack size={20} className="text-muted-foreground" />
-      </button>
-
-      <div className="flex flex-col flex-wrap items-center  text-center">
-        <h1 className="text-[14px] font-poppins font-medium">{title}</h1>
+      <div className="flex-[2] flex flex-col items-center text-center">
+        <h1 className="text-base font-bold text-foreground leading-tight">{title}</h1>
         {subtitle && (
-          <p className="text-[10px] text-foreground flex flex-wrap font-poppins">{subtitle}</p>
+          <p className="text-[11px] text-muted-foreground font-medium">{subtitle}</p>
         )}
       </div>
+
+      <div className="flex-1"></div>
     </div>
   );
 }

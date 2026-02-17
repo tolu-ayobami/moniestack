@@ -22,7 +22,7 @@ export default function MoreList() {
   const isDark = theme === 'dark';
 
   return (
-    <div className="min-h-screen bg-moniestack-gradient pb-10">
+    <div className="h-vh bg-moniestack-gradient pb-10">
       <HeaderWithBack title="More" subtitle="Account settings and support" />
 
       <div className='px-4 mt-6'>

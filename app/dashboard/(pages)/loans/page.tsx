@@ -32,7 +32,7 @@ const Page = () => {
                         <div
                             key={i}
                             onClick={() => router.push(item.link)}
-                            className="w-[100px] bg-card text-foreground p-2 rounded-xl flex flex-col items-center shadow-sm border border-border flex-shrink-0"
+                            className="w-[95px] bg-card text-foreground p-2 rounded-xl flex flex-col items-center shadow-sm border border-border flex-shrink-0"
                         >
                             <Image
                                 src={item.icon}

@@ -2,19 +2,20 @@
 import { useRouter } from "next/navigation";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import Image from "next/image";
+import { ArrowRight } from "iconsax-reactjs";
 
 export default function KYCSelectionPage() {
   const router = useRouter();
 
   return (
-    <div className="pt-3">
+    <div className="pt-2">
       <HeaderWithBack title="Verification" subtitle="" />
 
       <div className="mt-8 px-4">
         {/* NIN Option */}
         <div
           onClick={() => router.push("/dashboard/more/kyc/nin")}
-          className="p-4 border border-border bg-card rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+          className="p-4 border border-border bg-card rounded-lg cursor-pointer transition-colors"
         >
           <div className="flex flex-col gap-1">
             <div className=" rounded-lg">
@@ -36,13 +37,7 @@ export default function KYCSelectionPage() {
                   <span className="font-semibold text-foreground">Don’t have your NIN?</span> Dial *346# on your registered number.
                 </p>
               </div>
-              <Image
-                src="/icons/rightarr.svg"
-                alt="arrow"
-                width={24}
-                height={24}
-                className="w-fit text-foreground"
-              />
+              <ArrowRight />
             </div>
           </div>
         </div>
@@ -50,7 +45,7 @@ export default function KYCSelectionPage() {
         {/* BVN Option */}
         <div
           onClick={() => router.push("/dashboard/more/kyc/bvn")}
-          className="p-4 border border-border bg-card rounded-lg cursor-pointer hover:bg-gray-50 transition-colors mt-4"
+          className="p-4 border border-border bg-card rounded-lg cursor-pointer  transition-colors mt-4"
         >
           <div className="flex flex-col gap-1">
             <div className=" rounded-lg">
@@ -71,13 +66,7 @@ export default function KYCSelectionPage() {
                   <span className="font-semibold text-foreground">Don’t have your BVN?</span> Dial *566*57# on your registered number.
                 </p>
               </div>
-              <Image
-                src="/icons/rightarr.svg"
-                alt="arrow"
-                width={24}
-                height={24}
-                className="w-fit"
-              />
+              <ArrowRight />
             </div>
           </div>
         </div>

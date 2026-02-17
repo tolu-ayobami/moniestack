@@ -6,8 +6,8 @@ import { z } from "zod";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import HeaderWithBack from "@/components/HeaderwithBack";
+import { ShieldCheck } from "lucide-react";
 
-// Zod validation schema
 const ninSchema = z.object({
   nin: z
     .string()
@@ -25,33 +25,27 @@ export default function NINPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<NINFormData>({
     resolver: zodResolver(ninSchema),
     mode: "onChange",
   });
 
+  const ninValue = watch("nin") ?? "";
+
   const onSubmit = async (data: NINFormData) => {
     try {
       setIsLoading(true);
-
-      // API call here
       const response = await fetch("/api/kyc/verify-nin", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nin: data.nin }),
       });
 
-      if (!response.ok) {
-        throw new Error("Verification failed");
-      }
-      const result = await response.json();
+      if (!response.ok) throw new Error("Verification failed");
 
       toast.success("NIN Verified");
-
-      // Navigate to BVN page
       router.push("/dashboard/more/kyc/bvn");
     } catch (error) {
       toast.error("Failed to verify NIN. Please try again.");
@@ -61,63 +55,86 @@ export default function NINPage() {
     }
   };
 
-  const handleCancel = () => {
-    router.back();
-  };
-
   return (
-    <div className="min-h-screen flex flex-col pt-3">
-      <HeaderWithBack title="Verify Your NIN" subtitle="" />
+    <div className="min-h-screen flex flex-col bg-background">
+      <HeaderWithBack title="NIN Verification" subtitle="" />
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex-1 flex flex-col px-4 py-4"
-      >
-        <div className="flex-1">
-          <label className="text-sm text-foreground mb-2 block">NIN</label>
+      <div className="flex flex-col flex-1 px-5 pt-6 pb-10">
 
-          <input
-            {...register("nin")}
-            type="text"
-            inputMode="numeric"
-            maxLength={11}
-            disabled={isLoading}
-            placeholder="Input NIN"
-            className={`w-full px-4 py-3 border-border border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0D1227] transition-all ${errors.nin
-              ? "border-red-500 focus:ring-red-500"
-              : "border-gray-300"
-              } ${isLoading ? "bg-gray-100 cursor-not-allowed" : "bg-card"}`}
-          />
-
-          {errors.nin && (
-            <p className="text-red-500 text-xs mt-1">{errors.nin.message}</p>
-          )}
+        {/* Icon + Description */}
+        <div className="flex flex-col items-center text-center mb-8">
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+            <ShieldCheck size={32} className="text-primary" />
+          </div>
+          <h2 className="text-lg font-semibold text-foreground mb-1">
+            Enter Your NIN
+          </h2>
+          <p className="text-sm text-muted-foreground max-w-xs">
+            Your National Identification Number (NIN) is an 11-digit number found on your National ID card or NIMC slip.
+          </p>
         </div>
 
-        {/* Buttons at bottom */}
-        <div className="flex  gap-4 pb-20 flex-wrap">
-          <button
-            type="button"
-            onClick={handleCancel}
-            disabled={isLoading}
-            className="flex-1 py-4 border border-gray-300 rounded-lg text-foreground font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
-          >
-            Cancel
-          </button>
+        {/* Form */}
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col flex-1">
+          <div className="flex flex-col gap-1 mb-2">
+            <label className="text-sm font-medium text-foreground">
+              NIN <span className="text-red-500">*</span>
+            </label>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="flex-1 py-4 bg-[#07187A] text-foreground rounded-lg font-medium disabled:bg-gray-400 disabled:cursor-not-allowed hover:bg-[#1a1f3a] transition-colors flex items-center justify-center"
-          >
-            {isLoading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            <div className={`flex items-center w-full border rounded-xl bg-card transition-all ${errors.nin
+                ? "border-red-500"
+                : "border-border focus-within:border-primary"
+              }`}>
+              <input
+                {...register("nin")}
+                type="text"
+                inputMode="numeric"
+                maxLength={11}
+                disabled={isLoading}
+                placeholder="Enter 11-digit NIN"
+                className="flex-1 px-4 py-4 bg-transparent text-foreground placeholder:text-muted-foreground text-sm focus:outline-none disabled:cursor-not-allowed"
+              />
+              {/* Character counter */}
+              <span className="pr-4 text-xs text-muted-foreground tabular-nums">
+                {ninValue.length}/11
+              </span>
+            </div>
+
+            {errors.nin ? (
+              <p className="text-red-500 text-xs mt-1">{errors.nin.message}</p>
             ) : (
-              "Continue"
+              <p className="text-muted-foreground text-xs mt-1">
+                Enter the 11-digit number on your NIMC ID card
+              </p>
             )}
-          </button>
-        </div>
-      </form>
+          </div>
+
+          {/* Info box */}
+          <div className="mt-4 bg-primary/5 border border-primary/10 rounded-xl p-4">
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              🔒 Your NIN is encrypted and securely stored. We only use it to verify your identity in compliance with CBN regulations.
+            </p>
+          </div>
+
+          {/* Submit Button - pinned to bottom */}
+          <div className="mt-auto pt-6">
+            <button
+              type="submit"
+              disabled={isLoading || ninValue.length !== 11}
+              className="w-full py-4 bg-[#07187A] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              {isLoading ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Verifying...</span>
+                </>
+              ) : (
+                "Continue"
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

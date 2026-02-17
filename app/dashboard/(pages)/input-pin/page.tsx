@@ -1,10 +1,10 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import PinKeypad from './pinkeypad';
-import HeaderWithBack from '@/components/HeaderwithBack';
-import ClipLoader from 'react-spinners/ClipLoader';
+import PinKeypad from './pinkeypad'
+import HeaderWithBack from '@/components/HeaderwithBack'
+import ClipLoader from 'react-spinners/ClipLoader'
+import BottomNav from '@/components/Bottomnav'
 
 interface VerifyPinDrawerProps {
   isOpen: boolean
@@ -19,58 +19,62 @@ const VerifyPinDrawer: React.FC<VerifyPinDrawerProps> = ({
   onClose,
   title,
   subtitle,
-  onPinVerified
+  onPinVerified,
 }) => {
   const [pin, setPin] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [hasError, setHasError] = useState(false)
 
-  // Reset PIN when drawer opens or closes
   useEffect(() => {
     if (isOpen) {
       setPin('')
       setIsLoading(false)
+      setHasError(false)
     }
   }, [isOpen])
 
+  // Auto-verify the moment 4 digits are entered
+  useEffect(() => {
+    if (pin.length === 4) {
+      verifyPin(pin)
+    }
+  }, [pin]) // eslint-disable-line
+
   const onDigit = (digit: string) => {
-    if (pin.length < 4) {
-      setPin(prev => prev + digit)
+    if (pin.length < 4 && !isLoading) {
+      setHasError(false)
+      setPin((prev) => prev + digit)
     }
   }
 
   const onDelete = () => {
-    if (pin.length > 0) {
-      setPin(prev => prev.substring(0, prev.length - 1))
+    if (pin.length > 0 && !isLoading) {
+      setPin((prev) => prev.slice(0, -1))
+      setHasError(false)
     }
   }
 
   const handleClose = () => {
+    if (isLoading) return // block closing while verifying
     setPin('')
-    setIsLoading(false)
+    setHasError(false)
     onClose()
   }
 
-  const verifyPin = async () => {
-    if (pin.length < 4) {
-      alert('Enter 4-digit PIN')
-      return
-    }
-
+  const verifyPin = async (currentPin: string) => {
     setIsLoading(true)
-
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    await new Promise((resolve) => setTimeout(resolve, 1500))
 
     const savedPin = '1234'
 
-    if (pin === savedPin) {
-      onPinVerified(pin)
-      // Reset after successful verification
+    if (currentPin === savedPin) {
+      onPinVerified(currentPin)
       setPin('')
       setIsLoading(false)
     } else {
       setPin('')
       setIsLoading(false)
-      alert('Incorrect PIN')
+      setHasError(true)
     }
   }
 
@@ -79,72 +83,77 @@ const VerifyPinDrawer: React.FC<VerifyPinDrawerProps> = ({
   return (
     <>
       {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/50 z-40"
-        onClick={handleClose}
-      />
+      <div className="fixed inset-0 bg-black/50 z-40" onClick={handleClose} />
 
-      {/* Full Drawer */}
-      <div className="fixed inset-0 z-50">
-        <div className="bg-moniestack-gradient w-full h-full flex flex-col">
-          {/* AppBar Header */}
-          <div className='pt-5'>
-            <HeaderWithBack
-              title="Confirm Pin"
-              subtitle=""
-            />
+      {/* Full screen drawer */}
+      <div className="fixed inset-0 z-50 flex flex-col bg-background">
+
+        {/* Header */}
+        <HeaderWithBack title={title} subtitle="" />
+
+        {/* Content */}
+        <div className="flex-1 flex flex-col w-full max-w-sm mx-auto px-6 pt-8 pb-10">
+
+          {/* Subtitle */}
+          <div className="text-center mb-8">
+            <p className="text-sm text-muted-foreground">
+              {subtitle || 'Enter your 4-digit PIN to confirm'}
+            </p>
           </div>
 
-          {/* Body */}
-          <div className="flex-1 flex flex-col">
-            <div className="h-5" />
+          {/* PIN dots */}
+          <div className="flex justify-center items-center gap-5 mb-4">
+            {[0, 1, 2, 3].map((index) => {
+              const filled = index < pin.length
+              return (
+                <div key={index} className="flex flex-col items-center gap-2">
+                  <div
+                    className={`w-3 h-3 rounded-full transition-all duration-150 ${hasError
+                      ? 'bg-red-500'
+                      : filled
+                        ? 'bg-primary-text scale-110'
+                        : 'bg-border'
+                      }`}
+                  />
+                  <div
+                    className={`h-0.5 w-10 rounded-full transition-colors duration-150 ${hasError ? 'bg-red-500' : filled ? 'bg-[#07187A]' : 'bg-border'
+                      }`}
+                  />
+                </div>
+              )
+            })}
+          </div>
 
-            <p className="text-gray-500 text-center">{subtitle}</p>
+          {/* Error message */}
+          <div className="h-6 text-center mb-6">
+            {hasError && (
+              <p className="text-red-500 text-sm">
+                Incorrect PIN. Please try again.
+              </p>
+            )}
+          </div>
 
-            <div className="h-5" />
-
-            {/* PIN INPUT LINES */}
-            <div className="flex justify-center">
-              {[0, 1, 2, 3].map((index) => {
-                const filled = index < pin.length
-                return (
-                  <div key={index} className="mx-2.5 w-10 flex flex-col items-center">
-                    <span className="text-[18px] font-bold h-8 text-foreground leading-8">
-                      {filled ? '●' : ''}
-                    </span>
-                    <div className="h-2" />
-                    <div className="h-0.5 w-10 bg-foreground" />
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="h-12" />
-
+          {/* Keypad — no button needed */}
+          <div className=" flex flex-col justify-center">
             <PinKeypad
               onDigit={onDigit}
               onDelete={onDelete}
               isLoading={isLoading}
             />
-
-            <div className="flex-1" />
-          </div>
-
-          {/* Bottom Navigation Bar */}
-          <div className="p-4 bg-background">
-            <button
-              onClick={verifyPin}
-              disabled={isLoading}
-              className="w-full bg-[#07187A] text-white py-3 mb-16 rounded-lg font-semibold disabled:opacity-50"
-            >
-              {isLoading ? (
-                <ClipLoader size={20} color="#ffffff" />
-              ) : (
-                "Continue"
-              )}
-            </button>
           </div>
         </div>
+
+        {/* Loading overlay — shown while verifying */}
+        {isLoading && (
+          <div className="absolute inset-0 z-10 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+            <ClipLoader size={40} color="#07187A" />
+            <p className="text-sm text-muted-foreground font-medium">Verifying PIN...</p>
+          </div>
+        )}
+
+
+
+        <BottomNav />
       </div>
     </>
   )

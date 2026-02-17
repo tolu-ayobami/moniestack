@@ -31,7 +31,7 @@ export type LoginResponse = {
   success: boolean;
   message: string;
   data: {
-    token?: string;
+    token: string;
     user?: {
       id: string;
       fullName: string;

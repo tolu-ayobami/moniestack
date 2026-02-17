@@ -11,10 +11,7 @@
     "verificationStatus": "PENDING",
     "features": {
       "loans": true,
-      "savings": true,
-      "investment": true,
-      "bills": false,
-      "wallet": true
+      "savings": true
     },
     "allowedLoanTypes": [
       "NYSC",

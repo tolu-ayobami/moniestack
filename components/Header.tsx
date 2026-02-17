@@ -2,27 +2,37 @@
 import { MessagesSquare } from "lucide-react";
 import { FiMessageSquare } from "react-icons/fi";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function DashboardHeader() {
+  const router = useRouter();
   return (
-    <div className="flex items-center justify-between px-4 bg-background  border-border pt-4 py-2 md:py-6">
+    <div className="sticky top-0 z-50  border-b border-border flex items-center justify-between px-4 bg-background/80 backdrop-blur-md  mt-2 py-3 md:py-4">
 
-      <div className="flex items-center gap-3">
-        <Image
-          src="/icons/avater.svg"
-          alt="avatar"
-          width={40}
-          height={40}
-          className="rounded-full"
-        />
+      <div onClick={() => router.push("/dashboard/more/profile")} className="flex items-center gap-3">
+        <div className="relative">
+          <Image
+            src="/icons/avater.svg"
+            alt="avatar"
+            width={40}
+            height={40}
+            className="rounded-full border-2 border-primary/10"
+          />
+          <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+        </div>
         <div className="flex flex-col">
-          <p className="font-bold text-foreground text-base">Hi Tolu Ayobami</p>
+          <p className="font-semibold text-foreground text-sm">Welcome back</p>
+          <p className="font-bold text-foreground text-base -mt-1">Tolu Ayobami</p>
         </div>
       </div>
 
-      <div className="text-foreground bg-background border-border">
-        <button data-testid="message" className="p-2  hover:bg-background transition">
-          <MessagesSquare size={20} className="text-card-foreground" />
+      <div className="flex items-center gap-2">
+        <button
+          data-testid="message"
+          className="p-2 rounded-full hover:bg-black/5 transition-colors relative"
+        >
+          <MessagesSquare size={22} className="text-foreground" />
+          <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
         </button>
       </div>
 
