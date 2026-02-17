@@ -67,7 +67,7 @@ export default function WithdrawForm({
       />
       <div className="px-4 pb-6 ">
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
-          
+
           <div className="flex flex-col space-y-1">
             <label className="text-sm text-gray-700 font-poppins">
               Amount to withdraw
@@ -90,7 +90,7 @@ export default function WithdrawForm({
             )}
           </div>
 
-         
+
           <div className="flex justify-between bg-[#E9EFF6] p-2 rounded-lg px-3">
             <div className="flex gap-3 items-center">
               <Image src="/icons/info 1.svg" alt="info" width={15} height={15} />
@@ -117,7 +117,7 @@ export default function WithdrawForm({
           title="Withdrawal Successful"
           message="Your withdrawal has been processed successfully."
           actionLabel="Back"
-          actionHref={`/dashboard/savings/${savingsType}/${savingsId}`}
+          actionurl={`/dashboard/savings/${savingsType}/${savingsId}`}
           iconSrc="/icons/success.svg"
         />
       </div>
