@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -586,9 +586,9 @@ function groupFields(fields: FormField[]) {
     return result;
 }
 
-// ─── Main Page Component ──────────────────────────────────────────────────────
+// ─── Main Content Component ───────────────────────────────────────────────────
 
-const LoanApplicationPage: React.FC = () => {
+const LoanApplicationForm: React.FC = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const loanTypeId = searchParams.get("loanTypeId") || "nysc_loan";
@@ -807,6 +807,21 @@ const LoanApplicationPage: React.FC = () => {
                 </form>
             </div>
         </div>
+    );
+};
+
+// ─── Default Export with Suspense Wrapper ─────────────────────────────────────
+
+const LoanApplicationPage = () => {
+    return (
+        <Suspense fallback={
+            <div className="flex flex-col items-center justify-center h-screen gap-4">
+                <ClipLoader size={36} color="#2A2D7C" />
+                <p className="text-sm text-gray-500 font-poppins">Loading application...</p>
+            </div>
+        }>
+            <LoanApplicationForm />
+        </Suspense>
     );
 };
 
