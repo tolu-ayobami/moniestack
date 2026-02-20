@@ -32,9 +32,10 @@ export type LoginResponse = {
   message: string;
   data: {
     token: string;
-    user?: {
+    user: {
       id: string;
       fullName: string;
+      role: string | null;
     };
     requiresOtp: boolean;
     otpReference: string;

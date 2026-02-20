@@ -15,7 +15,6 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import BalanceCard from '@/components/savings/cards/SavingsBalancecard';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import Loancard from '@/components/loans/cards/Loancard';
 
 

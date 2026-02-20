@@ -52,7 +52,7 @@ export default function CardsPage() {
   const [actionModal, setActionModal] = useState(false);
   const [deactivateModal, setDeactivateModal] = useState(false);
   const [isDefault, setIsDefault] = useState(false);
-  const [hasCard, setHasCard] = useState(false);
+  const [hasCard, setHasCard] = useState(true);
 
   const router = useRouter();
 

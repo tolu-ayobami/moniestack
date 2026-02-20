@@ -27,7 +27,7 @@ export default function BalanceCard({
           src={backgroundImage}
           alt="wave overlay"
           fill
-          className="absolute bottom-0 left-0 w-full h-auto object-contain opacity-30 pointer-events-none"
+          className="absolute bottom-5 left-0 w-full h-auto object-cover opacity-25 pointer-events-none"
         />
       )}
 

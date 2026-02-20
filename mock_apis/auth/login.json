@@ -1,16 +1,18 @@
 {
   "request": {
-    "email": "toluneymar@gmail.com",
-    "password": "TOLUaaaaa1@"
+    "email": "tolu@example.com",
+    "password": "Password@123"
   },
   "response": {
     "success": true,
     "message": "Login successful",
     "data": {
-      "token": "jwt_access_token",
+      "token": "jwt_access_token_here",
       "user": {
         "id": "usr_12345",
-        "fullName": "Tolu Ayobami"
+        "fullName": "Tolu Ayobami",
+        "email": "tolu@example.com",
+        "role": "user"
       },
       "requiresOtp": true,
       "otpReference": "otp_abc123"

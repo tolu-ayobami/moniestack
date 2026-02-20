@@ -35,7 +35,14 @@ export default function LoginForm() {
     const onSubmit = (data: LoginInput) => {
         login.mutate(data, {
             onSuccess: (res) => {
-                const { token, requiresOtp, otpReference } = res.data;
+                const { user, token, requiresOtp, otpReference } = res.data;
+
+                if (user.role === "manager") {
+                    router.push("/manager");
+                } else {
+                    router.push("/dashboard");
+                }
+
                 if (requiresOtp && otpReference) {
                     toast.success("Verification code sent to your email");
                     setOtpReference(res.data.otpReference);
@@ -47,6 +54,9 @@ export default function LoginForm() {
                     reset();
                     return;
                 }
+
+
+
             },
 
             onError: (err: any) => {

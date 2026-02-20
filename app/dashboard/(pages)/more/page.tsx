@@ -7,11 +7,13 @@ import Link from 'next/link';
 import { ChevronRight, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useAppSettings } from '@/store/useAppsettings';
+import { useRouter } from 'next/navigation';
 
 export default function MoreList() {
   const { theme, setTheme } = useTheme();
   const { biometricsEnabled, toggleBiometrics } = useAppSettings();
   const [mounted, setMounted] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
@@ -19,7 +21,9 @@ export default function MoreList() {
 
   if (!mounted) return null;
 
+
   const isDark = theme === 'dark';
+
 
   return (
     <div className="h-vh bg-moniestack-gradient pb-10">
@@ -100,7 +104,7 @@ export default function MoreList() {
         </div>
 
         {/* Logout */}
-        <button className="w-full mt-6 bg-card flex items-center justify-center gap-2 p-4 rounded-xl shadow-sm border border-border text-red-500 font-semibold active:scale-95 transition-all mb-16">
+        <button onClick={() => router.push("/login")} className="w-full mt-6 bg-card flex items-center justify-center gap-2 p-4 rounded-xl shadow-sm border border-border text-red-500 font-semibold active:scale-95 transition-all mb-16">
           <Image src="/icons/logout.svg" alt="logout" width={20} height={20} />
           <span>Logout</span>
         </button>

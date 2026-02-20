@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "data": {
+        "conversationId": "conversation_12345",
+        "accountManager": {
+            "id": "manager_9",
+            "name": "John Ade",
+            "avatar": "/avatar.jpg",
+            "status": "online"
+        },
+        "loanReference": "LN-20394",
+        "status": "open",
+        "unreadCount": 2,
+        "lastMessage": "Your loan status is approved",
+        "lastMessageAt": "2026-02-19T09:02:00.000Z"
+    }
+}

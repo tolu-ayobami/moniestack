@@ -1,0 +1,45 @@
+{
+    "success": true,
+    "data": [
+        {
+            "id": "1",
+            "conversationId": "conversation_12345",
+            "senderId": "manager_1",
+            "senderRole": "manager",
+            "text": "Hello Tolu, I'm your account manager. How can I help?",
+            "attachment": null,
+            "createdAt": "2026-02-19T09:00:00.000Z",
+            "status": "read"
+        },
+        {
+            "id": "2",
+            "conversationId": "conversation_12345",
+            "senderId": "user_1",
+            "senderRole": "user",
+            "text": "Hi, I need to know my loan status",
+            "attachment": null,
+            "createdAt": "2026-02-19T09:01:00.000Z",
+            "status": "read"
+        },
+        {
+            "id": "3",
+            "conversationId": "conversation_12345",
+            "senderId": "manager_1",
+            "senderRole": "manager",
+            "text": "Your loan status is approved",
+            "attachment": null,
+            "createdAt": "2026-02-19T09:02:00.000Z",
+            "status": "read"
+        },
+        {
+            "id": "4",
+            "conversationId": "conversation_12345",
+            "senderId": "user_1",
+            "senderRole": "user",
+            "text": "Thank you! When will I receive the funds?",
+            "attachment": null,
+            "createdAt": "2026-02-19T09:03:00.000Z",
+            "status": "delivered"
+        }
+    ]
+}

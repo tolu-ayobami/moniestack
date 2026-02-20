@@ -3,13 +3,10 @@
 import BottomNav from "../../components/Bottomnav";
 import Sidebar from "../../components/Sidebar";
 import DashboardHeader from "../../components/Header";
-//import HeaderWithBack from "@/components/HeaderwithBack";
 import { usePathname, useRouter } from "next/navigation";
 import { FeatureProvider } from "@/context/featureContext";
 import { FeatureFlags } from "@/utils/featureFlags";
 import { useEffect, useState } from "react";
-
-
 
 const featuresFromBackend = {
     loans: true,
@@ -17,10 +14,9 @@ const featuresFromBackend = {
     investments: false,
 };
 
-
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const router = useRouter()
+    const router = useRouter();
 
     const [combinedFeatures, setCombinedFeatures] = useState({
         loans: FeatureFlags.loans,
@@ -32,7 +28,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         async function fetchFeatures() {
             const res = featuresFromBackend;
             // const res = await fetch("/api/me");
-            //const userData = await res.json();
+            // const userData = await res.json();
             setCombinedFeatures({
                 loans: FeatureFlags.loans && featuresFromBackend.loans,
                 savings: FeatureFlags.savings && featuresFromBackend.savings,
@@ -42,86 +38,92 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         fetchFeatures();
     }, []);
 
-    useEffect(() => {
 
+    useEffect(() => {
         if (pathname.startsWith("/dashboard/savings") && !combinedFeatures.savings) {
             router.replace("/dashboard");
         }
 
-
         if (pathname.startsWith("/dashboard/loans") && !combinedFeatures.loans) {
             router.replace("/dashboard");
         }
-
 
         if (pathname.startsWith("/dashboard/investments") && !combinedFeatures.investments) {
             router.replace("/dashboard");
         }
     }, [pathname, combinedFeatures, router]);
 
+    // FIX: Check features dynamically, don't filter at definition time
+    const shouldShowBottomNav = () => {
+        // General header routes that need bottom nav
+        const generalRoutes = [
+            "/dashboard",
+            "/dashboard/wallet",
+        ];
+
+        if (generalRoutes.includes(pathname)) return true;
+
+        // Check loans route ONLY if loans is enabled
+        if (pathname === "/dashboard/loans" && combinedFeatures.loans) return true;
+
+        // Check savings route ONLY if savings is enabled
+        if (pathname === "/dashboard/savings" && combinedFeatures.savings) return true;
+
+        // Back header routes that also need bottom nav
+        const backHeaderRoutes = [
+            "/dashboard/bills",
+            "/dashboard/more",
+            "/dashboard/input-pin",
+        ];
+
+        if (backHeaderRoutes.includes(pathname)) return true;
+
+        // Savings sub-routes
+        // if (pathname.startsWith("/dashboard/savings/") && combinedFeatures.savings) return true;
 
 
-    // ROUTES THAT USE THE GENERAL HEADER + BOTTOM NAV
-    const generalHeaderRoutes = [
-        "/dashboard",
-        "/dashboard/wallet",
-        combinedFeatures.loans && "/dashboard/loans",
-        combinedFeatures.savings && "/dashboard/savings",
-    ].filter(Boolean);
+        return false;
+    };
 
-    // ROUTES THAT MUST SHOW A  BOTTOM NAV**
-    const backHeaderRoutes = [
-        combinedFeatures.savings && "/dashboard/savings/monie-lock",
-        combinedFeatures.savings && "/dashboard/savings/monie-target",
-        "/dashboard/bills",
-        "/dashboard/more",
-        "/dashboard/input-pin",
-        {/* "/dashboard/kyc",
-        "/dashboard/kyc/bvn",
-        "/dashboard/kyc/nin",
-        "/dashboard/kyc/verification",
-        "/dashboard/kyc/address",*/}
-    ].filter(Boolean);
+    const shouldShowGeneralHeader = () => {
+        const generalRoutes = [
+            "/dashboard",
+            "/dashboard/wallet",
+        ];
 
-    const showGeneralHeader = generalHeaderRoutes.includes(pathname);
-    const showBackHeader = backHeaderRoutes.includes(pathname);
+        if (generalRoutes.includes(pathname)) return true;
+        if (pathname === "/dashboard/loans" && combinedFeatures.loans) return true;
+        if (pathname === "/dashboard/savings" && combinedFeatures.savings) return true;
+
+        return false;
+    };
+
+    const showGeneralHeader = shouldShowGeneralHeader();
+    const showBottomNav = shouldShowBottomNav();
 
     return (
         <FeatureProvider features={combinedFeatures}>
             <div className="h-screen flex bg-moniestack-gradient">
-
-                <div className="hidden md:block w-64  border-r bg-white">
+                <div className="hidden md:block w-64 border-r bg-white">
                     <Sidebar />
                 </div>
 
                 <div className="flex-1 flex flex-col overflow-hidden w-full">
-
                     {showGeneralHeader && (
                         <div className="md:hidden">
                             <DashboardHeader />
                         </div>
                     )}
 
-                    {/* BACK HEADER  
-                {showBackHeader && (
-                    <HeaderWithBack
-                        title={pathname.includes("monie-lock") ? "Monie Lock" : "Monie Target"}
-                        subtitle="Secure your savings"
-                    />
-                )}*/}
-
-
                     <main className="flex-1 overflow-y-auto md:pb-4">
                         {children}
                     </main>
 
-
-                    {(showGeneralHeader || showBackHeader) && (
+                    {showBottomNav && (
                         <div className="md:hidden">
                             <BottomNav />
                         </div>
                     )}
-
                 </div>
             </div>
         </FeatureProvider>

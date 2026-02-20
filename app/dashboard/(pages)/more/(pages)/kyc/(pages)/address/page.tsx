@@ -44,8 +44,8 @@ function InputField({
         {label} <span className="text-red-500">*</span>
       </label>
       <div className={`flex items-center w-full border rounded-xl bg-card transition-all ${error
-          ? "border-red-500"
-          : "border-border focus-within:border-primary"
+        ? "border-red-500"
+        : "border-border focus-within:border-primary"
         }`}>
         <input
           {...registration}

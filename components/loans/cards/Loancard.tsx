@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Card() {
     const router = useRouter();
 
-    const [hasLoan, setHasLoan] = useState(false);
+    const [hasLoan, setHasLoan] = useState(true);
     const [showRepaymentModal, setShowRepaymentModal] = useState(false);
     const [showLoanBalance, setShowLoanBalance] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -31,7 +31,7 @@ export default function Card() {
                 src="/images/wave.png"
                 alt="wave overlay"
                 fill
-                className="absolute bottom-0 left-0 w-full h-auto object-contain opacity-30 pointer-events-none"
+                className="absolute bottom-5 left-0 w-full h-auto object-conver opacity-25 pointer-events-none"
             />
 
             <div className="relative z-10 h-full flex flex-col">
@@ -90,7 +90,7 @@ export default function Card() {
                     ) : (
                         <button
                             onClick={() => setShowRepaymentModal(true)}
-                            className="bg-white text-[#2A2D7C] px-6 py-2.5 rounded-xl font-bold text-xs shadow-md active:scale-95 transition-transform"
+                            className="bg-white text-[#2A2D7C] px-6 py-2.5 rounded-md font-bold text-xs shadow-md active:scale-95 transition-transform"
                         >
                             Repay Loan
                         </button>

@@ -83,8 +83,8 @@ export default function BVNPage() {
             </label>
 
             <div className={`flex items-center w-full border rounded-xl bg-card transition-all ${errors.bvn
-                ? "border-red-500"
-                : "border-border focus-within:border-primary"
+              ? "border-red-500"
+              : "border-border focus-within:border-primary"
               }`}>
               <input
                 {...register("bvn")}

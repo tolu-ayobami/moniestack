@@ -82,8 +82,8 @@ export default function NINPage() {
             </label>
 
             <div className={`flex items-center w-full border rounded-xl bg-card transition-all ${errors.nin
-                ? "border-red-500"
-                : "border-border focus-within:border-primary"
+              ? "border-red-500"
+              : "border-border focus-within:border-primary"
               }`}>
               <input
                 {...register("nin")}

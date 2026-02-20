@@ -18,6 +18,7 @@ export default function ConsentCheckbox({ register, error }: Props) {
           style={{
             accentColor: "#2A2D7C",
             borderRadius: "4px",
+            backgroundColor: "bg-card"
           }}
         />
 

@@ -8,7 +8,7 @@ export default function KYCSelectionPage() {
   const router = useRouter();
 
   return (
-    <div className="pt-2">
+    <div className="">
       <HeaderWithBack title="Verification" subtitle="" />
 
       <div className="mt-8 px-4">

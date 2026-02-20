@@ -1,0 +1,21 @@
+{
+    "request": {
+        "conversationId": "conversation_12345",
+        "text": "Please send repayment schedule",
+        "senderId": "user_1",
+        "senderRole": "user",
+        "attachment": null
+    },
+    "response": {
+        "success": true,
+        "data": {
+            "id": "msg_3",
+            "conversationId": "conversation_12345",
+            "senderId": "user_1",
+            "senderRole": "user",
+            "text": "Please send repayment schedule",
+            "createdAt": "2026-02-18T12:46:00Z",
+            "status": "sent"
+        }
+    }
+}

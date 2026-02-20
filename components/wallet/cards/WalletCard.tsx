@@ -33,7 +33,7 @@ export default function Card() {
                 src="/images/wave.png"
                 alt="wave overlay"
                 fill
-                className="absolute bottom-0 left-0 w-full mt-3 h-auto object-contain opacity-30 pointer-events-none"
+                className="absolute bottom-5 left-0 w-full mt-3 h-auto object-cover opacity-25 pointer-events-none"
             />
 
             <div className="flex justify-end">

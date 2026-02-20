@@ -279,3 +279,34 @@
 .dark .custom-select-dropdown .rc-virtual-list-scrollbar-thumb {
   background: rgb(var(--border)) !important;
 }
+
+/* Add this to your globals.css file */
+
+
+@keyframes messageHighlight {
+  0% {
+    box-shadow: 0 0 0 4px rgba(151, 181, 242, 0.2);
+    background-color: inherit;
+  }
+
+  20% {
+    box-shadow: 0 0 0 4px rgba(131, 169, 239, 0.3);
+    background-color: rgba(234, 179, 8, 0.15);
+  }
+
+  60% {
+    box-shadow: 0 0 0 4px rgba(151, 181, 242, 0.2);
+    background-color: rgba(163, 196, 247, 0.1);
+  }
+
+  100% {
+    box-shadow: 0 0 0 4px rgba(151, 181, 242, 0.2);
+    background-color: inherit;
+  }
+}
+
+.message-highlight {
+  animation: messageHighlight 1.5s ease-out forwards;
+  /*border-radius: 18px;
+  /* matches the bubble's border radius */
+}

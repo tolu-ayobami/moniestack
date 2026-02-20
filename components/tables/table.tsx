@@ -42,7 +42,7 @@ const RecentTransactionsTable = ({ transactions }: Props) => {
                         key={tx.id}
                         onClick={() => router.push(`/dashboard/wallet/transactions/${tx.id}`)}
                         data-testid="transaction-data"
-                        className="flex items-center mb-1 border-b justify-between p-3 rounded-lg shadow-sm"
+                        className="flex items-center mb-1  justify-between p-3 rounded-lg shadow-sm"
                     >
                         <div className="flex items-center gap-3">
                             <div className="">

@@ -1,11 +1,26 @@
 "use client";
 import { MessagesSquare } from "lucide-react";
-import { FiMessageSquare } from "react-icons/fi";
+import { Notification } from "iconsax-reactjs";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { getConversation } from "@/services/chat";
 
 export default function DashboardHeader() {
   const router = useRouter();
+  const [conversation, setConversation] = useState<any>(null);
+
+  useEffect(() => {
+    getConversation()
+      .then((res) => {
+        setConversation(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
+
+
   return (
     <div className="sticky top-0 z-50  border-b border-border flex items-center justify-between px-4 bg-background/80 backdrop-blur-md  mt-2 py-3 md:py-4">
 
@@ -29,9 +44,20 @@ export default function DashboardHeader() {
       <div className="flex items-center gap-2">
         <button
           data-testid="message"
-          className="p-2 rounded-full hover:bg-black/5 transition-colors relative"
+          onClick={() =>
+            router.push(`/dashboard/more/contact/chat/${conversation.conversationId}`)
+          }
+          className="p-2 rounded-full  hover:bg-black/5 transition-colors relative"
         >
           <MessagesSquare size={22} className="text-foreground" />
+          <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+        </button>
+
+        <button
+          data-testid="notification"
+          className="p-2 rounded-full  hover:bg-black/5 transition-colors relative"
+        >
+          <Notification size={22} className="text-foreground" />
           <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
         </button>
       </div>

@@ -19,8 +19,9 @@ export default function SplashPage() {
     }, [router]);
 
     return (
-        <div className="flex flex-col h-screen bg-white">
-            <div className="flex-1 flex items-center justify-center">
+        <div className="flex flex-col min-h-[100dvh] h-screen bg-white overflow-hidden">
+            {/* Center logo area - takes remaining space */}
+            <div className="flex-1 flex items-center justify-center px-4">
                 <div
                     className={`transition-transform duration-[2000ms] ease-out ${animate ? "scale-100" : "scale-50"
                         }`}
@@ -28,24 +29,25 @@ export default function SplashPage() {
                     <Image
                         src="/icons/logo3.png"
                         alt="logo"
-                        width={100}
-                        height={100}
+                        width={120}
+                        height={120}
                         priority
+                        className="w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px] lg:w-[120px] lg:h-[120px]"
                     />
                 </div>
             </div>
 
-
-            <div className="pb-12 text-center">
+            {/* Bottom branding */}
+            <div className="pb-6 sm:pb-8 md:pb-12 text-center flex-shrink-0">
                 <Image
                     src="/icons/monielogo.png"
                     alt="moniestack"
                     width={100}
                     height={40}
-                    className="mx-auto"
+                    className="mx-auto w-[80px] sm:w-[100px] h-auto"
                 />
 
-                <p className="text-gray-400 text-sm mt-2">
+                <p className="text-gray-400 text-xs sm:text-sm mt-1.5 sm:mt-2">
                     Welcome to Moniestack
                 </p>
             </div>
