@@ -8,6 +8,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { CreditCard } from "lucide-react";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 
 const bvnSchema = z.object({
   bvn: z
@@ -57,7 +58,7 @@ export default function BVNPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="flex flex-col h-dvh bg-background">
       <HeaderWithBack title="BVN Verification" subtitle="" />
 
       <div className="flex flex-col flex-1 px-5 pt-6 pb-10">
@@ -116,22 +117,11 @@ export default function BVNPage() {
             </p>
           </div>
 
-          {/* Submit Button */}
-          <div className="mt-auto pt-6">
-            <button
-              type="submit"
-              disabled={isLoading || bvnValue.length !== 11}
-              className="w-full py-4 bg-[#07187A] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-            >
-              {isLoading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Verifying...</span>
-                </>
-              ) : (
-                "Continue"
-              )}
-            </button>
+          <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+            <PrimaryButton type="submit" loading={isLoading} className="w-full">
+              Verify card
+            </PrimaryButton>
+
           </div>
         </form>
       </div>

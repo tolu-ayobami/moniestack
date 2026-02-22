@@ -52,21 +52,20 @@ export default function CardsPage() {
   const [actionModal, setActionModal] = useState(false);
   const [deactivateModal, setDeactivateModal] = useState(false);
   const [isDefault, setIsDefault] = useState(false);
-  const [hasCard, setHasCard] = useState(true);
+  const [hasCard, setHasCard] = useState(false);
 
   const router = useRouter();
 
   return (
-    <div className="min-h-screen flex flex-col">
+   <div className="flex flex-col h-dvh bg-moniestack-gradient">
       <HeaderWithBack title="Cards" subtitle="Manage your linked cards" />
 
       {hasCard ? (
         <>
-
-          <div className="px-5 mt-6 relative">
-            <div className="bg-card-gradient rounded-2xl p-6 text-white relative">
+             <div className="flex-1 overflow-y-auto px-4 mt-6 pb-24">
+            <div className=" mt-3 bg-card-gradient rounded-2xl p-6 text-white relative">
               {isDefault && (
-                <div className="absolute -top-3 -right-3 bg-green-500 rounded-full p-1">
+                <div className="absolute -top-2 -right-3 bg-green-500 rounded-full p-1">
                   <Check size={18} />
                 </div>
               )}
@@ -96,7 +95,7 @@ export default function CardsPage() {
             </div>
           </div>
 
-          <div className="mt-auto mb-10 p-5 flex gap-4">
+              <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
             <button
               onClick={() => router.push("/dashboard/more/link-card")}
               className="flex-1 bg-[#07187A] text-white py-3 rounded-lg flex items-center justify-center gap-2"
@@ -113,7 +112,7 @@ export default function CardsPage() {
         </>
       ) : (
         // ── Empty State ─────────────────────────────────────────────────────
-        <div className="flex flex-col flex-1 px-5">
+        <div className="flex overflow-y-auto flex-col flex-1 px-5">
 
           {/* Ghost card placeholder */}
           <motion.div
@@ -188,11 +187,12 @@ export default function CardsPage() {
           </motion.div>
 
           {/* CTA Buttons */}
+               <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-2 safe-area-bottom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.25 }}
-            className="mt-auto mb-10 flex gap-4"
+            className="mt-auto mb-4 flex gap-4"
           >
             <button
               onClick={() => router.push("/dashboard/more/link-card")}
@@ -207,6 +207,7 @@ export default function CardsPage() {
               <Landmark size={16} /> Link Bank
             </button>
           </motion.div>
+          </div>
         </div>
       )}
 

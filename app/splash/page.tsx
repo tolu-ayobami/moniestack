@@ -10,21 +10,20 @@ export default function SplashPage() {
 
     useEffect(() => {
         setAnimate(true);
-
         const timer = setTimeout(() => {
             router.replace("/onboarding");
         }, 2000);
-
         return () => clearTimeout(timer);
     }, [router]);
 
     return (
-        <div className="flex flex-col min-h-[100dvh] h-screen bg-white overflow-hidden">
-            {/* Center logo area - takes remaining space */}
-            <div className="flex-1 flex items-center justify-center px-4">
+        <div className="flex flex-col bg-white w-full h-dvh overflow-hidden">
+            {/* Center logo */}
+            <div className="flex-1 flex items-center justify-center">
                 <div
-                    className={`transition-transform duration-[2000ms] ease-out ${animate ? "scale-100" : "scale-50"
-                        }`}
+                    className={`transition-transform duration-[2000ms] ease-out ${
+                        animate ? "scale-100" : "scale-50"
+                    }`}
                 >
                     <Image
                         src="/icons/logo3.png"
@@ -32,22 +31,21 @@ export default function SplashPage() {
                         width={120}
                         height={120}
                         priority
-                        className="w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px] lg:w-[120px] lg:h-[120px]"
+                        className="w-[clamp(50px,15vw,120px)] h-[clamp(50px,15vw,120px)]"
                     />
                 </div>
             </div>
 
             {/* Bottom branding */}
-            <div className="pb-6 sm:pb-8 md:pb-12 text-center flex-shrink-0">
+            <div className="flex flex-col items-center gap-1 pb-[clamp(16px,5vh,48px)]">
                 <Image
                     src="/icons/monielogo.png"
                     alt="moniestack"
                     width={100}
                     height={40}
-                    className="mx-auto w-[80px] sm:w-[100px] h-auto"
+                    className="w-[clamp(60px,20vw,100px)] h-auto"
                 />
-
-                <p className="text-gray-400 text-xs sm:text-sm mt-1.5 sm:mt-2">
+                <p className="text-gray-400 text-[clamp(10px,2.5vw,14px)]">
                     Welcome to Moniestack
                 </p>
             </div>

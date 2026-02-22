@@ -37,24 +37,21 @@ export default function LoginForm() {
             onSuccess: (res) => {
                 const { user, token, requiresOtp, otpReference } = res.data;
 
+                if (requiresOtp && otpReference) {
+                    toast.success("Verification code sent to your email");
+                    setOtpReference(otpReference);
+                    setOtpModalOpen(true);
+                    return;
+                }
+
+                
                 if (user.role === "manager") {
                     router.push("/manager");
                 } else {
-                    router.push("/dashboard");
-                }
-
-                if (requiresOtp && otpReference) {
-                    toast.success("Verification code sent to your email");
-                    setOtpReference(res.data.otpReference);
-                    setOtpModalOpen(true);
-                    return;
-                } else {
                     toast.success("Login successful");
-                    router.push("/dashboard");
                     reset();
-                    return;
+                    router.push("/dashboard");
                 }
-
 
 
             },

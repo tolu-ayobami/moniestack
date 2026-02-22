@@ -24,10 +24,10 @@ export default function ContactScreen() {
 
 
   return (
-    <div className=" mx-auto bg-moniestack-gradient min-h-screen">
+    <div className="flex flex-col h-dvh bg-moniestack-gradient">
       <HeaderWithBack title="Contact Us" subtitle="Lorem ipsum dolor sit amet" />
 
-      <div className="px-4 mt-5">
+      <div className="flex-1 overflow-y-auto px-4 mt-6 pb-24">
         <div className="space-y-5">
           <div className="bg-card rounded-lg p-4 flex items-start gap-3">
             <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">

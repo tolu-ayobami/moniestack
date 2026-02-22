@@ -14,7 +14,7 @@ export default function MonieLockPage() {
     };
 
     return (
-        <div className="">
+        <div className="h-dvh">
 
             <HeaderWithBack
                 title="Monie Lock"

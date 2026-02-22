@@ -141,7 +141,7 @@ export default function AddSavingsForm() {
                         </div>
                     </div>
 
-                    <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+                         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
                         <PrimaryButton type="submit" loading={isSubmitting}>
                             Continue
                         </PrimaryButton>

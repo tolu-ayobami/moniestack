@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import Image from "next/image";
-import { ArrowRight } from "iconsax-reactjs";
+import { ArrowRight, Card } from "iconsax-reactjs";
 
 export default function KYCSelectionPage() {
   const router = useRouter();
@@ -18,16 +18,10 @@ export default function KYCSelectionPage() {
           className="p-4 border border-border bg-card rounded-lg cursor-pointer transition-colors"
         >
           <div className="flex flex-col gap-1">
-            <div className=" rounded-lg">
-              <Image
-                src="/icons/kycnin.svg"
-                alt="NIN"
-                width={24}
-                height={24}
-                className="w-fit"
-
-              />
-            </div>
+            <Card
+              size={24}
+              className="text-blue-500"
+            />
             <div className="flex ">
               <div className="flex-1 ">
                 <h3 className="text-sm font-semibold text-foreground">
@@ -48,15 +42,10 @@ export default function KYCSelectionPage() {
           className="p-4 border border-border bg-card rounded-lg cursor-pointer  transition-colors mt-4"
         >
           <div className="flex flex-col gap-1">
-            <div className=" rounded-lg">
-              <Image
-                src="/icons/kycbvn.svg"
-                alt="BVN"
-                width={24}
-                height={24}
-                className="w-fit"
-              />
-            </div>
+            <Card
+              size={24}
+              className="text-green-500"
+            />
             <div className="flex ">
               <div className="flex-1">
                 <h3 className="text-sm font-semibold text-foreground">

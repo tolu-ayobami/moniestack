@@ -7,6 +7,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import Otppage from "@/components/modals/OtpModal";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
+
 
 const cardSchema = z.object({
     cardNumber: z
@@ -185,14 +187,11 @@ export default function PaymentMethodsPage() {
 
                 {/* Button */}
 
-                <div className="pt-6">
-                    <button
-                        type="submit"
-                        disabled={!isValid || loading}
-                        className="mt-10 w-full bg-[#07187A] text-white py-3 rounded-lg font-medium disabled:opacity-50"
-                    >
-                        {loading ? "Verifying..." : "Verify card"}
-                    </button>
+                  <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+                    <PrimaryButton type="submit" loading={loading} className="w-full">
+                        Verify card
+                    </PrimaryButton>
+
                 </div>
 
             </form>
@@ -204,33 +203,6 @@ export default function PaymentMethodsPage() {
                 otpReference="1234"
                 type="signup"
             />
-
-            {/* OTP Bottom Sheet */}
-            {otpOpen && (
-                <div className="fixed inset-0 bg-black/30 flex items-end">
-                    <div className="bg-white w-full rounded-t-3xl p-6">
-                        <h2 className="text-center font-semibold text-lg">OTP Code</h2>
-                        <p className="text-center text-sm text-gray-500 mt-1">
-                            We sent the six(6) digit code to your mail
-                        </p>
-
-                        <div className="flex justify-center gap-3 mt-6">
-                            {[...Array(4)].map((_, i) => (
-                                <div
-                                    key={i}
-                                    className="w-12 h-12 border-2 border-blue-400 rounded-lg flex items-center justify-center"
-                                >
-                                    •
-                                </div>
-                            ))}
-                        </div>
-
-                        <button className="w-full bg-[#0B132B] text-white py-3 rounded-lg mt-6">
-                            Continue
-                        </button>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

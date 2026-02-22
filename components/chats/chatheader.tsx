@@ -35,7 +35,7 @@ function DropdownMenu({ items, onClose }: { items: MenuItem[]; onClose: () => vo
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92, y: -6 }}
                 transition={{ duration: 0.14 }}
-                className="absolute top-full right-0 mt-1 z-50 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden min-w-[200px]"
+                className="absolute top-full right-0 mt-1 z-50 bg-card rounded-xl shadow-2xl border border-border overflow-hidden min-w-[200px]"
             >
                 {items.map((item, i) => (
                     <button
@@ -43,10 +43,10 @@ function DropdownMenu({ items, onClose }: { items: MenuItem[]; onClose: () => vo
                         onClick={() => { item.onClick(); onClose(); }}
                         className={`
                             w-full text-left flex items-center gap-3 px-4 py-3 text-sm transition-colors
-                            ${i > 0 ? "border-t border-gray-50" : ""}
+                            ${i > 0 ? "border-t border-border" : ""}
                             ${item.danger
-                                ? "text-red-500 hover:bg-red-50"
-                                : "text-gray-700 hover:bg-[#F0F3FF]"
+                                ? "text-red-500 hover:bg-background"
+                                : "text-foreground hover:bg-background"
                             }
                         `}
                     >
@@ -86,15 +86,15 @@ function ConfirmDialog({
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 40, opacity: 0 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl"
+                className="bg-card rounded-3xl p-6 w-full max-w-sm shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
             >
-                <h3 className="text-base font-bold text-gray-900 mb-1">{title}</h3>
-                <p className="text-sm text-gray-500 mb-6">{message}</p>
+                <h3 className="text-base font-bold text-foreground mb-1">{title}</h3>
+                <p className="text-sm text-foreground mb-6">{message}</p>
                 <div className="flex gap-3">
                     <button
                         onClick={onCancel}
-                        className="flex-1 py-3 rounded-2xl border border-gray-200 text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-colors"
+                        className="flex-1 py-3 rounded-2xl border border-border text-sm font-semibold text-foreground transition-colors"
                     >
                         Cancel
                     </button>
@@ -219,7 +219,7 @@ export default function ChatHeader({
 
     return (
         <>
-            <div className="border-b py-3 bg-moniestack-gradient">
+             <div className="sticky top-0 z-50  border-b border-border bg-background/80 backdrop-blur-md  py-2 md:py-4">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -227,7 +227,7 @@ export default function ChatHeader({
                 >
                     <button
                         onClick={() => router.back()}
-                        className="p-2 hover:bg-muted rounded-lg transition-colors"
+                        className=" hover:bg-muted rounded-lg transition-colors"
                     >
                         <ArrowLeft size={20} className="text-foreground" />
                     </button>

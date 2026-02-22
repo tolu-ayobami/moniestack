@@ -199,7 +199,7 @@ export default function SavingsForm({
     }
 
     return (
-        <div className="pb-6 pt-4">
+        <div className="h-vh pb-6 pt-4">
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
                 <TextInput
                     label="Name your savings"
@@ -234,7 +234,7 @@ export default function SavingsForm({
                     </div>
                 )}
 
-                <div className="mb-6">
+                <div className="">
                     <label className="text-sm font-poppins text-foreground">How long</label>
                     <button
                         type="button"
@@ -275,7 +275,7 @@ export default function SavingsForm({
                 )}
 
                 {principal > 0 && selectedOption && (
-                    <div className="bg-[#E9EFF6] dark:bg-blue-950/30 mb-4 border border-[#2A2D7C] dark:border-blue-800 p-4 rounded-lg text-sm text-[#2A2D7C] dark:text-blue-300">
+                    <div className="bg-[#E9EFF6] mb-20 dark:bg-blue-950/30 mb-4 border border-[#2A2D7C] dark:border-blue-800 p-4 rounded-lg text-sm text-[#2A2D7C] dark:text-blue-300">
                         <p className="mb-3 font-poppins">
                             You will accrue <strong>₦{totalInterest.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> interest
                         </p>
@@ -292,10 +292,11 @@ export default function SavingsForm({
                         </p>
                     </div>
                 )}
-
-                <PrimaryButton type="submit" loading={isSubmitting}>
-                    Continue
-                </PrimaryButton>
+                <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+                    <PrimaryButton type="submit" loading={isSubmitting}>
+                        Continue
+                    </PrimaryButton>
+                </div>
             </form>
 
             <SelectModal

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDown, ShieldCheck } from "lucide-react";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { motion, AnimatePresence } from "framer-motion";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 
 const banks = [
     "Access Bank",
@@ -42,7 +43,7 @@ export default function LinkBankPage() {
         handleSubmit,
         watch,
         setValue,
-        formState: { errors, isValid },
+        formState: { errors, isValid, isSubmitting},
     } = useForm<FormValues>({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -211,14 +212,11 @@ export default function LinkBankPage() {
                 </div>
 
                 {/* Button — disabled until all fields valid */}
-                <div className="pb-10 pt-6">
-                    <button
-                        type="submit"
-                        disabled={!isValid}
-                        className="w-full bg-[#07187A] disabled:bg-muted disabled:text-muted-foreground text-white py-3 rounded-lg font-semibold font-poppins text-sm transition-all active:scale-[0.98]"
-                    >
-                        {showContinue ? "Continue" : "Verify"}
-                    </button>
+                <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+                    <PrimaryButton type="submit" loading={isSubmitting} className="w-full">
+                        Verify
+                    </PrimaryButton>
+
                 </div>
             </form>
         </div>

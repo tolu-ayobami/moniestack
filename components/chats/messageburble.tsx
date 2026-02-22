@@ -305,7 +305,7 @@ export default function MessageBubble({
             initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`flex w-full ${isOwn ? "justify-end" : "justify-start"}`}
+            className={`flex w-full ${isOwn ? "justify-end" : "justify-start"}  `}
         >
             <div className="relative max-w-[72%]">
                 <div

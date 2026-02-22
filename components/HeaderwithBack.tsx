@@ -14,7 +14,7 @@ export default function HeaderWithBack({ title, subtitle }: HeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="sticky top-0 z-50 flex items-center justify-between px-4 bg-background/80 backdrop-blur-md border-b border-border py-3 md:py-5">
+    <div className="sticky top-0 z-50  border-b border-border flex items-center justify-between px-4 bg-background/80 backdrop-blur-md mt-2  py-2 md:py-4">
       <div className="flex-1 flex items-center">
         <button
           onClick={() => router.back()}

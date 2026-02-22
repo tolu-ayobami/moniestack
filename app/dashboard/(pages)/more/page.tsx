@@ -26,10 +26,10 @@ export default function MoreList() {
 
 
   return (
-    <div className="h-vh bg-moniestack-gradient pb-10">
+    <div className="flex flex-col h-vh bg-moniestack-gradient">
       <HeaderWithBack title="More" subtitle="Account settings and support" />
 
-      <div className='px-4 mt-6'>
+       <div className="flex-1 overflow-y-auto px-4 mt-6 pb-24">
 
         {/* Dark Mode Toggle */}
         <div className="bg-card rounded-xl p-4 flex justify-between items-center shadow-sm border border-border mb-4">

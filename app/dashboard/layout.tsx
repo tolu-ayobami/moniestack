@@ -68,6 +68,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         // Check savings route ONLY if savings is enabled
         if (pathname === "/dashboard/savings" && combinedFeatures.savings) return true;
+        if (pathname === "/dashboard/savings/monie-lock" && combinedFeatures.savings) return true;
+        if (pathname === "/dashboard/savings/monie-target" && combinedFeatures.savings) return true;
 
         // Back header routes that also need bottom nav
         const backHeaderRoutes = [
@@ -103,7 +105,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     return (
         <FeatureProvider features={combinedFeatures}>
-            <div className="h-screen flex bg-moniestack-gradient">
+            <div className="h-dvh flex bg-moniestack-gradient">
                 <div className="hidden md:block w-64 border-r bg-white">
                     <Sidebar />
                 </div>

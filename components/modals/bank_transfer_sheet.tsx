@@ -28,12 +28,11 @@ export default function BankTransferSheet({ onClose }: BankTransferSheetProps) {
   return (
     <div
       //onClick={onClose}
-      className="fixed inset-0 z-[60] bg-black/40 flex items-end"
+      className="fixed inset-0 z-[60] bg-black/60 flex items-end"
     >
       <div
         onClick={(e) => e.stopPropagation()}
         className="w-full bg-card rounded-t-2xl p-5 flex flex-col"
-        style={{ height: "75vh" }}
       >
         {/* Drag handle */}
         <div className="mx-auto mb-5 h-1 w-10 rounded bg-border" />
@@ -72,7 +71,7 @@ export default function BankTransferSheet({ onClose }: BankTransferSheetProps) {
 
         <button
           onClick={handleDone}
-          className="w-full bg-[#07187A] mt-10 text-white py-4 rounded-lg font-medium hover:bg-[#1a1f3a] transition-colors"
+          className="w-full bg-[#07187A]  text-white py-4 rounded-lg font-medium hover:bg-[#1a1f3a] transition-colors"
         >
           Done
         </button>

@@ -160,7 +160,7 @@ export default function TransferToBankPage() {
   const isFormReady = form.formState.isValid && !!accountName
 
   return (
-    <div className="min-h-screen flex flex-col bg-moniestack-gradient">
+    <div className="h-vh flex flex-col bg-moniestack-gradient">
       <HeaderWithBack title="Send Money" subtitle="Transfer to any bank account" />
 
       <div className="flex-1 overflow-y-auto pb-28">

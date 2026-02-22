@@ -135,17 +135,19 @@ export default function ChatWindow({ conversationId, viewerRole }: Props) {
     }
 
     return (
-        <div className="flex flex-col h-screen bg-moniestack-gradient">
-            <ChatHeader
-                name={conversation.accountManager.name}
-                avatar={conversation.accountManager.avatar}
-                status={conversation.accountManager.status}
-                loanReference={conversation.loanReference}
-                viewerRole={viewerRole}
-                conversationId={conversationId}
-            />
+        <div className="flex flex-col h-dvh bg-moniestack-gradient">
+            <div className="flex-shrink-0">
+                <ChatHeader
+                    name={conversation.accountManager.name}
+                    avatar={conversation.accountManager.avatar}
+                    status={conversation.accountManager.status}
+                    loanReference={conversation.loanReference}
+                    viewerRole={viewerRole}
+                    conversationId={conversationId}
+                />
+            </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto px-4 py-2 pb-10 flex flex-col gap-2">
                 {messages.length === 0 ? (
                     <EmptyState />
                 ) : (
@@ -164,15 +166,17 @@ export default function ChatWindow({ conversationId, viewerRole }: Props) {
                 <div ref={messagesEndRef} />
             </div>
 
-            <ChatInput
-                conversationId={conversation.conversationId}
-                disabled={conversation.status === "closed"}
-                onMessageSent={handleMessageSent}
-                replyingTo={replyingTo}
-                onCancelReply={() => setReplyingTo(null)}
-                // Pass role so ChatInput sends correct senderRole
-                senderRole={viewerRole}
-            />
+            <div className="flex-shrink-0 p-4 border-t">
+                <ChatInput
+                    conversationId={conversation.conversationId}
+                    disabled={conversation.status === "closed"}
+                    onMessageSent={handleMessageSent}
+                    replyingTo={replyingTo}
+                    onCancelReply={() => setReplyingTo(null)}
+                    // Pass role so ChatInput sends correct senderRole
+                    senderRole={viewerRole}
+                />
+            </div>
         </div>
     );
 }

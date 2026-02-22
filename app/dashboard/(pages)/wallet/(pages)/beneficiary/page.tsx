@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import type { Beneficiary } from '@/interface/type'
 import HeaderWithBack from '@/components/HeaderwithBack'
 import { Bank } from 'iconsax-reactjs'
-import { CircleLoader } from 'react-spinners'
+import { CircleLoader, ClipLoader } from 'react-spinners'
 
 export default function BeneficiariesPage() {
     const router = useRouter()
@@ -35,14 +35,15 @@ export default function BeneficiariesPage() {
     }
     if (loading) {
         return (
-            <div className="flex justify-center items-center h-screen">
-                <CircleLoader />
-            </div>
+            <div className="absolute inset-0 z-10 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+            <ClipLoader size={40} color="#07187A" />
+            <p className="text-sm text-muted-foreground font-medium">loading...</p>
+          </div>
         )
     }
 
     return (
-        <div className='pt-3'>
+        <div className=''>
             <HeaderWithBack title='Saved Beneficiaries' subtitle='' />
 
             <div className="p-4 max-w-md mx-auto">
@@ -68,10 +69,10 @@ export default function BeneficiariesPage() {
                 </div>
 
 
-                <div className="fixed  bottom-10 left-0 right-0 p-4">
+                <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
                     <button
                         onClick={confirm}
-                        className=" w-full mt-20 bg-[#07187A]  px-4 text-white py-3 rounded-md"
+                        className=" w-full bg-[#07187A]  px-4 text-white py-3 rounded-md"
                     >
                         Continue
                     </button>

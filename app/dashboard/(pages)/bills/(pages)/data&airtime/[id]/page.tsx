@@ -144,10 +144,9 @@ export default function DataAirtimeFormPage() {
         </select>
 
 
-        {/* DATA SECTION – Flutter style */}
         {billType === "Data" && (
           <div className="mt-4">
-            {/* Tabs (Flutter TabBar look) */}
+            
             <div className="flex border-b mb-3">
               {["Daily", "Weekly", "Monthly"].map((tab) => {
                 const key = tab.toLowerCase();
@@ -157,7 +156,7 @@ export default function DataAirtimeFormPage() {
                     type="button"
                     onClick={() => setActiveTab(key as any)}
                     className={`flex-1 py-2 text-sm font-medium border-b-2 transition ${activeTab === key
-                      ? "border-black text-black"
+                      ? "border-black text-foreground"
                       : "border-transparent text-gray-400"
                       }`}
                   >
@@ -167,7 +166,6 @@ export default function DataAirtimeFormPage() {
               })}
             </div>
 
-            {/* Plan list (Flutter ListView style) */}
             <div className="space-y-3">
               {displayedPlans.map((plan) => {
                 const selected = selectedPlanId === plan.id;
@@ -180,7 +178,7 @@ export default function DataAirtimeFormPage() {
                       setValue("dataPlanId", plan.id, { shouldValidate: true });
                       setValue("amount", String(plan.price));
                     }}
-                    className={`w-full text-left bg-white rounded-xl p-4 border transition ${selected
+                    className={`w-full text-left bg-card rounded-xl p-4 border transition ${selected
                       ? "border-black"
                       : "border-gray-300"
                       }`}
@@ -211,17 +209,17 @@ export default function DataAirtimeFormPage() {
         )}
 
         {/* Amount */}
-        <label className="text-xs text-gray-500 mt-4 block">Amount</label>
+        <label className="text-xs text-gray-500 mt-4 block mb-1">Amount</label>
         <input
           {...register("amount")}
           disabled={billType === "Data"}
-          className="w-full  border border-border bg-card  py-3 px-3 rounded-lg disabled:bg-gray-100"
+          className="w-full border border-border bg-card  py-3 px-3 rounded-lg "
           placeholder="00.00"
         />
 
-        {/* Submit */}
-        <div className="fixed bottom-10 left-0 right-0 p-4">
-          <PrimaryButton type="submit" loading={loading}>
+       
+        <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+          <PrimaryButton type="submit" loading={loading} className="w-full">
             Continue
           </PrimaryButton>
         </div>

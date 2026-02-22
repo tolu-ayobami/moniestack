@@ -22,7 +22,7 @@ export default function DashboardHeader() {
 
 
   return (
-    <div className="sticky top-0 z-50  border-b border-border flex items-center justify-between px-4 bg-background/80 backdrop-blur-md  mt-2 py-3 md:py-4">
+    <div className="sticky top-0 z-50 mt-2  border-b border-border flex items-center justify-between px-4 bg-background/80 backdrop-blur-md  py-2 md:py-4">
 
       <div onClick={() => router.push("/dashboard/more/profile")} className="flex items-center gap-3">
         <div className="relative">

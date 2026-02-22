@@ -116,12 +116,12 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
   };
 
   return (
-    <div className="">
+   <div className="flex flex-col h-vh">
       <HeaderWithBack
         title={savingsType.replace("-", " ")}
         subtitle="Input saving amount"
       />
-      <div className="px-4 pb-6 pt-4">
+      <div className=" px-4 pb-6 pt-4">
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4 mt-4">
           <div>
@@ -148,7 +148,7 @@ export default function AddSavingsForm({ savingsType, savingsId }: Props) {
             </div>
           </div>
 
-          <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+              <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
             <PrimaryButton type="submit" loading={isSubmitting}>
               Continue
             </PrimaryButton>

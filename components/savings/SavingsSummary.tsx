@@ -40,7 +40,7 @@ export default function SavingsSummary({
     const isMonieLock = savingsType === "monie-lock";
 
     return (
-        <div className="min-h-screen  pb-8">
+        <div className="h-vh  pb-8">
             <div className="w-full">
                
                 <div className="mt-10 pb-6">
@@ -108,7 +108,7 @@ export default function SavingsSummary({
                     </div>
                 </div>
 
-                <div className="">
+                <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
                     <PrimaryButton onClick={onConfirm} loading={isSubmitting}>
                         Continue
                     </PrimaryButton>

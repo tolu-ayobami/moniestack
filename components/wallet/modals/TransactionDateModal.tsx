@@ -57,7 +57,7 @@ export default function TransactionFilterModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full rounded-t-3xl p-4 animate-slide-up flex flex-col"
+        className="bg-background w-full rounded-t-3xl p-4 animate-slide-up flex flex-col"
       >
         
         <div className="flex justify-center mb-3">
@@ -69,28 +69,28 @@ export default function TransactionFilterModal({
           <div className="space-y-4 p-2">
             <button
               onClick={applyLast7Days}
-              className="w-full py-2 text-md font-semibold text-[#2A2D7C] hover:bg-[#F2F2F7]"
+              className="w-full py-2 text-md font-semibold text-primary-text hover:bg-[#F2F2F7]"
             >
               Last 7 Days
             </button>
 
             <button
               onClick={applyCurrentMonth}
-              className="w-full py-2 text-md font-semibold text-[#2A2D7C] hover:bg-[#F2F2F7]"
+              className="w-full py-2 text-md font-semibold text-primary-text  hover:bg-[#F2F2F7]"
             >
               Current Month
             </button>
 
             <button
               onClick={applyPreviousMonth}
-              className="w-full py-2 text-md font-semibold text-[#2A2D7C] hover:bg-[#F2F2F7]"
+              className="w-full py-2 text-md font-semibold text-primary-text  hover:bg-[#F2F2F7]"
             >
               Previous Month
             </button>
 
             <button
               onClick={() => setShowCustom(true)}
-              className="w-full py-2 text-md font-semibold text-[#2A2D7C] hover:bg-[#F2F2F7]"
+              className="w-full py-2 text-md font-semibold text-primary-text  hover:bg-[#F2F2F7]"
             >
               Custom Date
             </button>

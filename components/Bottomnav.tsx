@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { IoHome, IoApps } from "react-icons/io5";
-import { CardPos } from "iconsax-reactjs";
+import { IoHome, IoApps, IoHomeOutline } from "react-icons/io5";
+import { CardPos, MoreSquare } from "iconsax-reactjs";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -23,7 +23,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   const navItems: NavItem[] = [
-    { name: "home", href: "/dashboard", type: "icon", icon: IoHome },
+    { name: "home", href: "/dashboard", type: "icon", icon: IoHomeOutline },
 
     loans && {
       name: "loans",
@@ -41,11 +41,11 @@ export default function BottomNav() {
       iconName: "streamline:piggy-bank",
     },
 
-    { name: "more", href: "/dashboard/more", type: "icon", icon: IoApps },
+    { name: "more", href: "/dashboard/more", type: "icon", icon: MoreSquare },
   ].filter(Boolean) as NavItem[];
 
   return (
-    <div className="fixed bottom-0 left-0 w-full bg-background/80 backdrop-blur-md border-t border-border px-5 py-3 pb-5 md:hidden z-40 flex justify-between items-center">
+    <div className="fixed bottom-0 left-0 w-full bg-background/80 backdrop-blur-md border-t border-border px-5 py-3  md:hidden z-40 flex justify-between items-center">
       {navItems.map((item) => {
         const isActive =
           item.href === "/dashboard"

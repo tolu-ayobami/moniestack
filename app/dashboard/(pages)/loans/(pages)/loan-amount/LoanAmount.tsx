@@ -87,124 +87,123 @@ const eligible = Number(searchParams.get("eligible"));
         setIsNoticeOpen(true)
     };
 
-    return (
-        <div className="">
-            <HeaderWithBack
-                title="Loan Amount"
-                subtitle="Input the amount of your loan"
-            />
-            <div className="max-w-md mx-auto px-4 pb-6">
+   return (
+    <div className="flex flex-col h-dvh">
+        <HeaderWithBack
+            title="Loan Amount"
+            subtitle="Input the amount of your loan"
+        />
 
-                <div className="relative bg-[#2A2D7C] rounded-lg shadow-md p-6 mt-10 mb-6">
-                    <div className="absolute top-[-20px] right-[100px] text-sm w-fit text-gray-600 bg-black p-2 rounded-3xl m-auto">
-                        <h2 className="font-medium text-sm text-center text-white">ELIGIBLE AMOUNT</h2>
-                    </div>
+        {/* Add overflow-y-auto and pb-24 so content scrolls above the fixed button */}
+        <div className="flex-1 overflow-y-auto max-w-md mx-auto w-full px-4 pb-28">
 
-                    <p className="text-gray-600 text-center text-2xl text-white font-poppins">
-                        <span className="font-medium">₦{eligible.toLocaleString()}</span>
-                    </p>
-                    <div className="text-sm w-fit text-gray-600 bg-white p-2 rounded-3xl m-auto">
-                        Minimum Entry - <span className="font-medium text-sm">₦{min.toLocaleString()}</span>
-                    </div>
+            <div className="relative bg-[#2A2D7C] rounded-lg shadow-md p-6 mt-10 mb-6">
+                <div className="absolute top-[-20px] right-[100px] text-sm w-fit text-gray-600 bg-black p-2 rounded-3xl m-auto">
+                    <h2 className="font-medium text-sm text-center text-white">ELIGIBLE AMOUNT</h2>
                 </div>
-
-                <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-
-                    <div className="flex flex-col gap-1">
-                        <label className="text-sm font-poppins">Loan Amount</label>
-                        <input
-                            type="number"
-                            min={min}
-                            max={max}
-                            placeholder={`₦${min.toLocaleString()} - ₦${max.toLocaleString()}`}
-                            className="border-border border bg-card px-3 py-3 rounded-lg outline-none"
-                            {...register("loanAmount")}
-                        />
-                        {errors.loanAmount && (
-                            <span className="text-red-500 text-sm">{errors.loanAmount.message}</span>
-                        )}
-                        {watchAmount &&
-                            Number(watchAmount) >= min &&
-                            Number(watchAmount) <= max &&
-                            !errors.loanAmount && (
-                                <span className="text-green-600 text-sm">
-                                    Amount is within your eligibility
-                                </span>
-                            )}
-                    </div>
-
-                    <div className="flex flex-col gap-1">
-                        <label className="text-sm font-poppins">Loan Duration</label>
-                        <button
-                            type="button"
-                            onClick={() => setIsDurationModalOpen(true)}
-                            className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card"
-                        >
-                            <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
-                                {watchDuration || "Select duration"}
-                            </span>
-                            <ChevronDownIcon className="w-5 h-5 text-foreground" />
-                        </button>
-                        {errors.duration && (
-                            <span className="text-red-500 text-sm">{errors.duration.message}</span>
-                        )}
-                    </div>
-
-
-                    <DateInput
-                        name="repaymentDate"
-                        label="Repayment Start Date"
-                        control={control}
-                        error={errors.repaymentDate}
-                        minDate={dayjs()}
-                    />
-
-
-                    <div className="flex flex-col gap-1">
-                        <label className="text-sm font-poppins">Repayment Schedule</label>
-                        <button
-                            type="button"
-                            onClick={() => watchDuration && setIsScheduleModalOpen(true)}
-                            disabled={!watchDuration}
-                            className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card "
-                        >
-                            <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
-                                {watchDuration ? `${watchDuration.split(' ')[0]} months` : "Select duration first"}
-                            </span>
-                            <ChevronDownIcon className="w-5 h-5 text-foreground" />
-                        </button>
-                    </div>
-
-                    <div className="mt-10">
-                        <PrimaryButton type="submit" loading={isSubmitting}>
-                            Continue
-                        </PrimaryButton>
-                    </div>
-                </form>
-
-
-                <SelectModal
-                    isOpen={isDurationModalOpen}
-                    onClose={() => setIsDurationModalOpen(false)}
-                    options={loanDurations}
-                    selected={watchDuration}
-                    onSelect={(duration) =>
-                        setValue("duration", duration, { shouldValidate: true })
-                    }
-                />
-
-
-                <ScheduleModal
-                    isOpen={isScheduleModalOpen}
-                    onClose={() => setIsScheduleModalOpen(false)}
-                    duration={watchDuration}
-                    schedule={repaymentSchedule}
-                />
+                <p className="text-gray-600 text-center text-2xl text-white font-poppins">
+                    <span className="font-medium">₦{eligible.toLocaleString()}</span>
+                </p>
+                <div className="text-sm w-fit text-gray-600 bg-white p-2 rounded-3xl m-auto">
+                    Minimum Entry - <span className="font-medium text-sm">₦{min.toLocaleString()}</span>
+                </div>
             </div>
 
-            <NoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1">
+                    <label className="text-sm font-poppins">Loan Amount</label>
+                    <input
+                        type="number"
+                        min={min}
+                        max={max}
+                        placeholder={`₦${min.toLocaleString()} - ₦${max.toLocaleString()}`}
+                        className="border-border border bg-card px-3 py-3 rounded-lg outline-none"
+                        {...register("loanAmount")}
+                    />
+                    {errors.loanAmount && (
+                        <span className="text-red-500 text-sm">{errors.loanAmount.message}</span>
+                    )}
+                    {watchAmount &&
+                        Number(watchAmount) >= min &&
+                        Number(watchAmount) <= max &&
+                        !errors.loanAmount && (
+                            <span className="text-green-600 text-sm">
+                                Amount is within your eligibility
+                            </span>
+                        )}
+                </div>
+
+                <div className="flex flex-col gap-1">
+                    <label className="text-sm font-poppins">Loan Duration</label>
+                    <button
+                        type="button"
+                        onClick={() => setIsDurationModalOpen(true)}
+                        className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card"
+                    >
+                        <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
+                            {watchDuration || "Select duration"}
+                        </span>
+                        <ChevronDownIcon className="w-5 h-5 text-foreground" />
+                    </button>
+                    {errors.duration && (
+                        <span className="text-red-500 text-sm">{errors.duration.message}</span>
+                    )}
+                </div>
+
+                <DateInput
+                    name="repaymentDate"
+                    label="Repayment Start Date"
+                    control={control}
+                    error={errors.repaymentDate}
+                    minDate={dayjs()}
+                />
+
+                <div className="flex flex-col gap-1">
+                    <label className="text-sm font-poppins">Repayment Schedule</label>
+                    <button
+                        type="button"
+                        onClick={() => watchDuration && setIsScheduleModalOpen(true)}
+                        disabled={!watchDuration}
+                        className="w-full border-border border px-3 py-3 rounded-lg text-left flex justify-between items-center bg-card"
+                    >
+                        <span className={watchDuration ? "text-foreground" : "text-gray-400"}>
+                            {watchDuration ? `${watchDuration.split(' ')[0]} months` : "Select duration first"}
+                        </span>
+                        <ChevronDownIcon className="w-5 h-5 text-foreground" />
+                    </button>
+                </div>
+            </form>
         </div>
-    );
+
+        {/* Fixed button stays at bottom */}
+        <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4">
+            <div className="max-w-md mx-auto">
+                <PrimaryButton type="submit" loading={isSubmitting} onClick={handleSubmit(onSubmit)}>
+                    Continue
+                </PrimaryButton>
+            </div>
+        </div>
+
+        <SelectModal
+            isOpen={isDurationModalOpen}
+            onClose={() => setIsDurationModalOpen(false)}
+            options={loanDurations}
+            selected={watchDuration}
+            onSelect={(duration) =>
+                setValue("duration", duration, { shouldValidate: true })
+            }
+        />
+
+        <ScheduleModal
+            isOpen={isScheduleModalOpen}
+            onClose={() => setIsScheduleModalOpen(false)}
+            duration={watchDuration}
+            schedule={repaymentSchedule}
+        />
+
+        <NoticeModal isOpen={isNoticeOpen} onClose={() => setIsNoticeOpen(false)} />
+    </div>
+)
 };
 
 export default LoanPage;

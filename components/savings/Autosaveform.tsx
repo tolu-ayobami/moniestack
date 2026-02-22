@@ -124,13 +124,13 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
 
   return (
 
-    <div className="">
+    <div className="flex flex-col h-vh">
       <HeaderWithBack
         title="Auto Save"
         subtitle="Set up automatic savings"
       />
 
-      <div className="px-4 pb-6 pt-4">
+      <div className="h-vh px-4 pb-6 pt-4">
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
 
@@ -165,7 +165,7 @@ export default function AutoSaveForm({ savingsType, savingsId }: Props) {
           />
           )}
 
-          <div className="fixed ixed bottom-10 left-0 right-0 p-4">
+               <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
             <PrimaryButton type="submit" loading={isSubmitting}>
               Continue
             </PrimaryButton>

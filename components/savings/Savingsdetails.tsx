@@ -48,7 +48,7 @@ export default function SavingsDetailsPage({
       <HeaderWithBack title={title} subtitle={subtitle} />
       <LayoutWithBottomNav>
 
-        <div className="px-4 pb-6">
+        <div className="px-4  pb-6">
 
           {cardComponent}
 

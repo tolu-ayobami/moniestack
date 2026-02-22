@@ -27,7 +27,7 @@ export default function SavingsChallenges({ challenges }: SavingsChallengesProps
           <div
             key={challenge.id}
             onClick={() => router.push(`/dashboard/savings/challenge/${challenge.id}`)}
-            className={`flex-shrink-0 w-64 rounded-lg p-4 shadow-md flex flex-col gap-4  ${isDark ? 'bg-card' : 'bg-[#E4F3F7]'} ${isDark ? 'border-border' : 'border-[#67C999]'}`}
+           className="flex-shrink-0 w-64 rounded-lg p-4 shadow-md flex flex-col gap-4 bg-[#E4F3F7] dark:bg-card border-[#67C999] dark:border-border"
           >
             <p className="font-poppins font-semibold text-foreground ">{challenge.title}</p>
             <div className="flex justify-between">

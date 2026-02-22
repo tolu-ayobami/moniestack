@@ -102,7 +102,7 @@ export default function ChatInput({
     };
 
     return (
-        <div className="border-t bg-background px-3 pt-2 pb-3 flex flex-col gap-2">
+        <div className="border-t fixed bottom-0 left-0 right-0 bg-background px-3 pt-2 pb-3 flex flex-col gap-2">
             {/* Reply Banner */}
             <AnimatePresence>
                 {replyingTo && (

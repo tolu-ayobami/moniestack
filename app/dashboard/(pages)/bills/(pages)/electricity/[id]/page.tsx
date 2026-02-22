@@ -93,8 +93,8 @@ export default function ElectricityFormPage() {
                 {errors.amount && <p className="text-xs text-red-500">{errors.amount.message}</p>}
 
 
-                <div className="fixed bottom-10 left-0 right-0 p-4">
-                    <PrimaryButton type="submit" loading={isSubmitting}>
+                <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+                    <PrimaryButton type="submit" loading={isSubmitting} className="w-full">
                         Continue
                     </PrimaryButton>
                 </div>

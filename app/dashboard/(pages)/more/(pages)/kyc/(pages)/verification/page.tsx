@@ -23,13 +23,9 @@ export default function FaceVerificationPage() {
         subtitle="Lorem ipsum dolor acrt"
       />
 
-      <div className="flex-1 flex flex-col items-center px-6 ">
+      <div className="flex-1 flex flex-col items-center px-4 ">
 
-        <div className="w-48 h-48 mb-6 flex items-center justify-center">
-          <Image src="/icons/pics.svg" alt="Face Icon" width={150} height={150} />
-        </div>
-
-        <h2 className="text-2xl font-bold text-foreground mb-3">Face Verification</h2>
+        <h2 className="text-2xl mt-10 font-bold text-foreground mb-3">Face Verification</h2>
         <p className="text-foreground text-center mb-8 px-4">
           Take a live selfie for secure matching.
         </p>
@@ -67,11 +63,11 @@ export default function FaceVerificationPage() {
         </div>
 
 
-        <div className="w-full flex gap-4 pt-5 pb-8">
+        <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
           <button
             onClick={() => router.back()}
             disabled={isLoading}
-            className="flex-1 py-4 bg-white border border-gray-300 rounded-lg text-black font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="flex-1 py-4  border border-blue-500 text-blue-600 rounded-lg  font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             Cancel
           </button>

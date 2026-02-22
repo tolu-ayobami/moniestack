@@ -91,7 +91,7 @@ const Dashboard = () => {
 
 
     return (
-        <div className=" text-foreground max-w-md mx-auto  min-h-screen pb-24 font-sans text-slate-800">
+        <div className="text-foreground max-w-md mx-auto  pb-24 font-sans text-slate-800">
             <section className="px-4 py-1">
                 <Swiper
                     modules={[Pagination, Autoplay]}

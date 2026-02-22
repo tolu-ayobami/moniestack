@@ -5,6 +5,7 @@ import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import HeaderWithBack from "@/components/HeaderwithBack";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 
 const contactSchema = z.object({
     amount: z
@@ -50,12 +51,15 @@ export default function SendToContactForm({
     };
 
     return (
-        <div className=" flex items-center justify-center px-4">
+        <div className="">
+
+            <HeaderWithBack title={title} subtitle={subtitle} />
+
             <form
                 onSubmit={handleSubmit(submit)}
-                className="w-full max-w-md space-y-6"
+                className="w-full max-w-md space-y-6 mt-10 px-4 "
             >
-                <HeaderWithBack title={title} subtitle={subtitle} />
+
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -65,7 +69,7 @@ export default function SendToContactForm({
                         type="number"
                         {...register("amount", { valueAsNumber: true })}
                         placeholder="₦0.00"
-                        className="w-full rounded-lg border px-3 py-3 text-sm outline-none focus:ring-0 border-gray-300"
+                        className="w-full rounded-lg bg-card border border-border px-3 py-3 text-sm outline-none focus:ring-0"
                     />
                     {errors.amount && (
                         <p className="text-red-500 text-sm mt-1">{errors.amount.message}</p>
@@ -81,20 +85,18 @@ export default function SendToContactForm({
                         type="text"
                         {...register("contact")}
                         placeholder="Enter contact"
-                        className="w-full rounded-lg border px-3 py-3 text-sm outline-none focus:ring-0 border-gray-300"
+                        className="w-full rounded-lg bg-card border border-border px-3 py-3 text-sm outline-none focus:ring-0"
                     />
                     {errors.contact && (
                         <p className="text-red-500 text-sm mt-1">{errors.contact.message}</p>
                     )}
                 </div>
 
-                <button
-                    type="submit"
-                    disabled={loading || isSubmitting}
-                    className="fixed bottom-6 left-4 right-4 bg-black text-white py-3 rounded-lg disabled:opacity-50"
-                >
-                    {loading ? "Processing..." : "Send Money"}
-                </button>
+                <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+                    <PrimaryButton type="submit" loading={isSubmitting}>
+                        Continue
+                    </PrimaryButton>
+                </div>
             </form>
         </div>
     );

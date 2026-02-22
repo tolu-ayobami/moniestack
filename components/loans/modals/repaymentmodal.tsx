@@ -152,7 +152,6 @@ export const RepayModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
             <div onClick={onClose} className="fixed inset-0 z-50 flex items-end justify-center z-50 backdrop-blur-sm px-1">
                 <div onClick={(e) => e.stopPropagation()} className="bg-background w-full max-w-md rounded-t-3xl p-4 animate-slide-up flex flex-col max-h-[85vh]">
 
-
                     <div className="flex justify-center mb-6">
                         <div className="w-16 h-1 bg-gray-300 rounded-full" />
                     </div>

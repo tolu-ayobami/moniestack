@@ -8,6 +8,7 @@ import { z } from "zod";
 import { toast } from "react-toastify";
 import HeaderWithBack from "@/components/HeaderwithBack";
 import { MapPin } from "lucide-react";
+import PrimaryButton from "@/features/(auth)/components/PrimaryButtons";
 
 const addressSchema = z.object({
   houseNo: z.string().min(1, "House number required"),
@@ -39,7 +40,7 @@ function InputField({
   disabled?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex  flex-col gap-1">
       <label className="text-sm font-medium text-foreground">
         {label} <span className="text-red-500">*</span>
       </label>
@@ -103,10 +104,10 @@ export default function ProofOfAddressPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className=" flex flex-col bg-background">
       <HeaderWithBack title="Proof of Address" subtitle="" />
 
-      <div className="flex flex-col flex-1 px-5 pt-6 pb-10">
+      <div className="flex overflow-y-auto flex-col flex-1 px-5 pt-6 pb-10">
 
         {/* Icon + Description */}
         <div className="flex flex-col items-center text-center mb-8">
@@ -174,28 +175,18 @@ export default function ProofOfAddressPage() {
           </div>
 
           {/* Info box */}
-          <div className="mt-4 bg-primary/5 border border-primary/10 rounded-xl p-4">
+          <div className="mt-4 mb-10 bg-primary/5 border border-primary/10 rounded-xl p-4">
             <p className="text-xs text-muted-foreground leading-relaxed">
               📍 Ensure your address matches your utility bill, bank statement, or any government-issued document.
             </p>
           </div>
 
           {/* Submit Button */}
-          <div className="mt-auto pt-6">
-            <button
-              type="submit"
-              disabled={isLoading || !isValid}
-              className="w-full py-4 bg-[#07187A] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-            >
-              {isLoading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Submitting...</span>
-                </>
-              ) : (
-                "Continue"
-              )}
-            </button>
+          <div className="fixed  flex gap-3 bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-4 safe-area-bottom">
+            <PrimaryButton type="submit" loading={isLoading} className="w-full">
+              Continue
+            </PrimaryButton>
+
           </div>
         </form>
       </div>
